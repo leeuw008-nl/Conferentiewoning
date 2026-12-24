@@ -1,0 +1,865 @@
+{
+ "gebouw": "Conferentiewoning Sterkamp (nr. 115), Ommen",
+ "assen": "glTF, meters, +Y omhoog; oorsprong = midden hoofdvolume op vloerpeil P; +X = rechts gezien vanaf de veranda, voorgevel (veranda) wijst naar +Z. Orientatie TIJDELIJK: +Z = zuid, -Z = noord.",
+ "assenstelsel": {
+  "intern": "Z omhoog. x langs de voorgevel: 0 = buitenkant linkergevel, +x naar rechts (gezien vanaf de veranda), 13.37 = buitenkant rechtergevel. y: 0 = buitenkant voorgevel, +y naar achteren, 7.86 = buitenkant achtergevel. z: 0 = vloerpeil P (bovenkant vloer).",
+  "links_rechts": "Links/rechts altijd gezien vanaf de veranda, ook bij de achtergevel en in p2 (p2 is 90 graden gedraaid).",
+  "gltf": "Y omhoog: X = x - anker.x, Y = z, Z = -(y - anker.y). De functie kern.Model.add doet die omzetting; bouwmodules werken alleen in interne coordinaten.",
+  "anker": {
+   "x": 6.685,
+   "y": 3.93,
+   "z": 0.0,
+   "beschrijving": "midden van het hoofdvolume op vloerpeil"
+  },
+  "orientatie": {
+   "tijdelijk": true,
+   "voorgevel_kijkt_naar": "zuid",
+   "rotatie_gr": 0.0,
+   "toelichting": "Echte plek en noordrichting zijn nog onbekend (besluit 21-12-2026). Tot dan: +X = oost, -Z = noord, voorgevel op het zuiden. Later alleen anker_wgs84 en rotatie aanpassen."
+  },
+  "anker_wgs84": null
+ },
+ "ruimtes": [
+  {
+   "node": "Ruimte_Badkamer",
+   "naam": "Badkamer",
+   "functie": "badkamer met ronde tobbe",
+   "oppervlak_m2": 2.09,
+   "bron": "p2 plattegrond (nr. 115), maten p1 (Hut 46)",
+   "vloer_gltf_xz": [
+    [
+     6.585,
+     -1.76
+    ],
+    [
+     5.575,
+     -1.76
+    ],
+    [
+     5.575,
+     -3.83
+    ],
+    [
+     6.585,
+     -3.83
+    ]
+   ],
+   "maat_m": [
+    1.01,
+    2.07
+   ],
+   "plafond": 2.5,
+   "deuren": [
+    "S13_Deur_Badkamer"
+   ],
+   "buitendeuren": [],
+   "buren": [
+    "Portaal"
+   ],
+   "oog": [
+    6.08,
+    1.6,
+    -2.795
+   ],
+   "details": [
+    147
+   ]
+  },
+  {
+   "node": "Ruimte_Douchehoek",
+   "naam": "Douchehoek",
+   "functie": "wasplaats/douche achterin het portaal (afvoerputje en twee kranen op p2)",
+   "oppervlak_m2": 1.33,
+   "bron": "p2 plattegrond (nr. 115), maten p1 (Hut 46)",
+   "vloer_gltf_xz": [
+    [
+     5.495,
+     -2.72
+    ],
+    [
+     4.295,
+     -2.72
+    ],
+    [
+     4.295,
+     -3.83
+    ],
+    [
+     5.495,
+     -3.83
+    ]
+   ],
+   "maat_m": [
+    1.2,
+    1.11
+   ],
+   "plafond": 2.5,
+   "deuren": [],
+   "buitendeuren": [],
+   "buren": [
+    "Portaal"
+   ],
+   "oog": [
+    4.895,
+    1.6,
+    -3.275
+   ],
+   "details": [
+    147
+   ]
+  },
+  {
+   "node": "Ruimte_Gang_Links",
+   "naam": "Gang links",
+   "functie": "gangetje tussen woonkamer en de linkerkamers; toegang tot WC, keuken en kamers",
+   "oppervlak_m2": 2.75,
+   "bron": "p2 plattegrond (nr. 115), maten p1 (Hut 46)",
+   "vloer_gltf_xz": [
+    [
+     -5.305,
+     0.36
+    ],
+    [
+     -5.305,
+     -0.65
+    ],
+    [
+     -2.585,
+     -0.65
+    ],
+    [
+     -2.585,
+     0.36
+    ]
+   ],
+   "maat_m": [
+    2.72,
+    1.01
+   ],
+   "plafond": 2.5,
+   "deuren": [
+    "S13_Deur_Gang_Links",
+    "S13_Deur_WC",
+    "S13_Deur_Kamer_Linksvoor",
+    "S13_Deur_Kamer_Linksachter",
+    "S13_Deur_Keuken"
+   ],
+   "buitendeuren": [],
+   "buren": [
+    "Kamer linksachter",
+    "Kamer linksvoor",
+    "Keuken",
+    "WC",
+    "Woonkamer"
+   ],
+   "oog": [
+    -3.945,
+    1.6,
+    -0.145
+   ],
+   "details": [
+    108
+   ]
+  },
+  {
+   "node": "Ruimte_Kamer_Linksachter",
+   "naam": "Kamer linksachter",
+   "functie": "slaapkamer met bed en wastafel; buitendeur naar het achterportiek",
+   "oppervlak_m2": 7.13,
+   "bron": "p2 plattegrond (nr. 115), maten p1 (Hut 46)",
+   "vloer_gltf_xz": [
+    [
+     -6.585,
+     -3.83
+    ],
+    [
+     -4.285,
+     -3.83
+    ],
+    [
+     -4.285,
+     -0.73
+    ],
+    [
+     -6.585,
+     -0.73
+    ]
+   ],
+   "maat_m": [
+    2.3,
+    3.1
+   ],
+   "plafond": 2.5,
+   "deuren": [
+    "S13_Deur_Kamer_Linksachter",
+    "S13_Deur_Kamer_Linksachter_Keuken"
+   ],
+   "buitendeuren": [
+    "buitendeur A6 (stap 10)"
+   ],
+   "buren": [
+    "Gang links",
+    "Keuken"
+   ],
+   "oog": [
+    -5.435,
+    1.6,
+    -2.28
+   ],
+   "details": [
+    105,
+    145
+   ],
+   "inbouwkast": {
+    "x": [
+     1.88,
+     2.4
+    ],
+    "y": [
+     5.64,
+     6.86
+    ],
+    "deur_y": 6.28,
+    "bron": "p2 (x 1,88-2,45; wandvlak op 2,40)",
+    "detail": 145,
+    "vloer_gltf_xz": [
+     [
+      -4.805,
+      -1.71
+     ],
+     [
+      -4.285,
+      -1.71
+     ],
+     [
+      -4.285,
+      -2.93
+     ],
+     [
+      -4.805,
+      -2.93
+     ]
+    ],
+    "toelichting": "plek voor de kast van stap 14 (geen wand in stap 13; plint hier onderbroken)"
+   }
+  },
+  {
+   "node": "Ruimte_Kamer_Linksvoor",
+   "naam": "Kamer linksvoor",
+   "functie": "slaapkamer met 4 bedden, wastafel en kast",
+   "oppervlak_m2": 13.56,
+   "bron": "p2 plattegrond (nr. 115), maten p1 (Hut 46)",
+   "vloer_gltf_xz": [
+    [
+     -6.585,
+     3.83
+    ],
+    [
+     -6.585,
+     0.44
+    ],
+    [
+     -2.585,
+     0.44
+    ],
+    [
+     -2.585,
+     3.83
+    ]
+   ],
+   "maat_m": [
+    4,
+    3.39
+   ],
+   "plafond": 2.5,
+   "deuren": [
+    "S13_Deur_Kamer_Linksvoor"
+   ],
+   "buitendeuren": [],
+   "buren": [
+    "Gang links"
+   ],
+   "oog": [
+    -4.585,
+    1.6,
+    2.135
+   ],
+   "details": [
+    110,
+    143
+   ]
+  },
+  {
+   "node": "Ruimte_Kamer_Rechtsachter",
+   "naam": "Kamer rechtsachter",
+   "functie": "slaapkamer met bed, wastafel en kast",
+   "oppervlak_m2": 7.48,
+   "bron": "p2 plattegrond (nr. 115), maten p1 (Hut 46)",
+   "vloer_gltf_xz": [
+    [
+     4.215,
+     -3.83
+    ],
+    [
+     4.215,
+     -0.75
+    ],
+    [
+     1.785,
+     -0.75
+    ],
+    [
+     1.785,
+     -3.83
+    ]
+   ],
+   "maat_m": [
+    2.43,
+    3.08
+   ],
+   "plafond": 2.5,
+   "deuren": [
+    "S13_Deur_Kamer_Rechtsachter",
+    "S13_Deur_Kamer_Rechtsachter_Portaal"
+   ],
+   "buitendeuren": [],
+   "buren": [
+    "Portaal",
+    "Woonkamer"
+   ],
+   "oog": [
+    3,
+    1.6,
+    -2.29
+   ],
+   "details": [
+    118,
+    147
+   ],
+   "inbouwkast": {
+    "x": [
+     10.5,
+     10.9
+    ],
+    "y": [
+     5.62,
+     6.68
+    ],
+    "deur_y": null,
+    "bron": "p2 (x 10,50-10,98; wandvlak op 10,90)",
+    "detail": 120,
+    "vloer_gltf_xz": [
+     [
+      3.815,
+      -1.69
+     ],
+     [
+      4.215,
+      -1.69
+     ],
+     [
+      4.215,
+      -2.75
+     ],
+     [
+      3.815,
+      -2.75
+     ]
+    ],
+    "toelichting": "plek voor de kast van stap 14 (geen wand in stap 13; plint hier onderbroken)"
+   }
+  },
+  {
+   "node": "Ruimte_Kamer_Rechtsvoor",
+   "naam": "Kamer rechtsvoor",
+   "functie": "slaapkamer met 4 bedden (3 naast elkaar), kast en wastafel",
+   "oppervlak_m2": 18,
+   "bron": "p2 plattegrond (nr. 115), maten p1 (Hut 46)",
+   "vloer_gltf_xz": [
+    [
+     6.585,
+     3.83
+    ],
+    [
+     2.585,
+     3.83
+    ],
+    [
+     2.585,
+     -0.67
+    ],
+    [
+     6.585,
+     -0.67
+    ]
+   ],
+   "maat_m": [
+    4,
+    4.5
+   ],
+   "plafond": 2.5,
+   "deuren": [
+    "S13_Deur_Kamer_Rechtsvoor",
+    "S13_Deur_Portaal"
+   ],
+   "buitendeuren": [],
+   "buren": [
+    "Portaal",
+    "Woonkamer"
+   ],
+   "oog": [
+    4.585,
+    1.6,
+    1.58
+   ],
+   "details": [
+    114,
+    146
+   ]
+  },
+  {
+   "node": "Ruimte_Keuken",
+   "naam": "Keuken",
+   "functie": "keuken met aanrecht en gootsteen; buitendeur naar het achterportiek",
+   "oppervlak_m2": 7.5,
+   "bron": "p2 plattegrond (nr. 115), maten p1 (Hut 46)",
+   "vloer_gltf_xz": [
+    [
+     -1.785,
+     -3.83
+    ],
+    [
+     -1.785,
+     -0.73
+    ],
+    [
+     -4.205,
+     -0.73
+    ],
+    [
+     -4.205,
+     -3.83
+    ]
+   ],
+   "maat_m": [
+    2.42,
+    3.1
+   ],
+   "plafond": 2.5,
+   "deuren": [
+    "S13_Deur_Keuken",
+    "S13_Deur_Kamer_Linksachter_Keuken"
+   ],
+   "buitendeuren": [
+    "buitendeur A4 (stap 10)"
+   ],
+   "buren": [
+    "Gang links",
+    "Kamer linksachter"
+   ],
+   "oog": [
+    -2.995,
+    1.6,
+    -2.28
+   ],
+   "details": [
+    99,
+    145
+   ]
+  },
+  {
+   "node": "Ruimte_Portaal",
+   "naam": "Portaal",
+   "functie": "portaal tussen de kamer rechtsvoor en de natte ruimtes",
+   "oppervlak_m2": 2.36,
+   "bron": "p2 plattegrond (nr. 115), maten p1 (Hut 46)",
+   "vloer_gltf_xz": [
+    [
+     5.495,
+     -0.75
+    ],
+    [
+     4.295,
+     -0.75
+    ],
+    [
+     4.295,
+     -2.72
+    ],
+    [
+     5.495,
+     -2.72
+    ]
+   ],
+   "maat_m": [
+    1.2,
+    1.97
+   ],
+   "plafond": 2.5,
+   "deuren": [
+    "S13_Deur_Portaal",
+    "S13_Deur_Kamer_Rechtsachter_Portaal",
+    "S13_Deur_Badkamer",
+    "S13_Deur_WC_Rechts"
+   ],
+   "buitendeuren": [],
+   "buren": [
+    "Badkamer",
+    "Kamer rechtsachter",
+    "Kamer rechtsvoor",
+    "WC rechts",
+    "Douchehoek"
+   ],
+   "oog": [
+    4.895,
+    1.6,
+    -1.735
+   ],
+   "details": [
+    122,
+    147
+   ]
+  },
+  {
+   "node": "Ruimte_WC",
+   "naam": "WC",
+   "functie": "toilet met fonteintje",
+   "oppervlak_m2": 1.21,
+   "bron": "p2 plattegrond (nr. 115), maten p1 (Hut 46)",
+   "vloer_gltf_xz": [
+    [
+     -6.585,
+     -0.65
+    ],
+    [
+     -5.385,
+     -0.65
+    ],
+    [
+     -5.385,
+     0.36
+    ],
+    [
+     -6.585,
+     0.36
+    ]
+   ],
+   "maat_m": [
+    1.2,
+    1.01
+   ],
+   "plafond": 2.5,
+   "deuren": [
+    "S13_Deur_WC"
+   ],
+   "buitendeuren": [],
+   "buren": [
+    "Gang links"
+   ],
+   "oog": [
+    -5.985,
+    1.6,
+    -0.145
+   ],
+   "details": [
+    109,
+    144
+   ]
+  },
+  {
+   "node": "Ruimte_WC_Rechts",
+   "naam": "WC rechts",
+   "functie": "toilet",
+   "oppervlak_m2": 0.94,
+   "bron": "p2 plattegrond (nr. 115), maten p1 (Hut 46)",
+   "vloer_gltf_xz": [
+    [
+     6.585,
+     -0.75
+    ],
+    [
+     5.575,
+     -0.75
+    ],
+    [
+     5.575,
+     -1.68
+    ],
+    [
+     6.585,
+     -1.68
+    ]
+   ],
+   "maat_m": [
+    1.01,
+    0.93
+   ],
+   "plafond": 2.5,
+   "deuren": [
+    "S13_Deur_WC_Rechts"
+   ],
+   "buitendeuren": [],
+   "buren": [
+    "Portaal"
+   ],
+   "oog": [
+    6.08,
+    1.6,
+    -1.215
+   ],
+   "details": [
+    147
+   ]
+  },
+  {
+   "node": "Ruimte_Woonkamer",
+   "naam": "Woonkamer",
+   "functie": "woonkamer, T-vormig met alkoof, loopt door in de uitbouw tot in de erker; hoekhaard rechtsachter, kachel in de uitbouw",
+   "oppervlak_m2": 47.53,
+   "bron": "p2 plattegrond (nr. 115), maten p1 (Hut 46)",
+   "vloer_gltf_xz": [
+    [
+     -2.505,
+     3.83
+    ],
+    [
+     -2.505,
+     -0.65
+    ],
+    [
+     -1.705,
+     -0.65
+    ],
+    [
+     -1.705,
+     -3.93
+    ],
+    [
+     -1.785,
+     -3.93
+    ],
+    [
+     -1.785,
+     -6.667
+    ],
+    [
+     -1.558,
+     -7.519
+    ],
+    [
+     -0.779,
+     -8.06
+    ],
+    [
+     0.779,
+     -8.06
+    ],
+    [
+     1.558,
+     -7.519
+    ],
+    [
+     1.785,
+     -6.667
+    ],
+    [
+     1.785,
+     -3.93
+    ],
+    [
+     1.705,
+     -3.93
+    ],
+    [
+     1.705,
+     -0.67
+    ],
+    [
+     2.505,
+     -0.67
+    ],
+    [
+     2.505,
+     3.83
+    ]
+   ],
+   "maat_m": [
+    5.01,
+    11.89
+   ],
+   "plafond": [
+    2.5,
+    2.8
+   ],
+   "deuren": [
+    "S13_Deur_Gang_Links",
+    "S13_Deur_Kamer_Rechtsvoor",
+    "S13_Deur_Kamer_Rechtsachter"
+   ],
+   "buitendeuren": [
+    "voordeur (V3, stap 10)"
+   ],
+   "buren": [
+    "Gang links",
+    "Kamer rechtsachter",
+    "Kamer rechtsvoor"
+   ],
+   "oog": [
+    0,
+    1.6,
+    -2.3
+   ],
+   "details": [
+    93,
+    148,
+    149
+   ]
+  }
+ ],
+ "deuren": [
+  {
+   "node": "S10_Deur_Kamer_Linksachter",
+   "scharnier": [
+    -6.175,
+    0.028,
+    -3.878
+   ],
+   "breedte": 0.71
+  },
+  {
+   "node": "S10_Deur_Keuken",
+   "scharnier": [
+    -1.985,
+    0.028,
+    -3.878
+   ],
+   "breedte": 0.68
+  },
+  {
+   "node": "S10_Deur_Voor_Links",
+   "scharnier": [
+    -0.765,
+    0.028,
+    3.878
+   ],
+   "breedte": 0.769
+  },
+  {
+   "node": "S10_Deur_Voor_Rechts",
+   "scharnier": [
+    0.775,
+    0.028,
+    3.878
+   ],
+   "breedte": 0.769
+  },
+  {
+   "node": "S13_Deur_Badkamer",
+   "scharnier": [
+    5.575,
+    0,
+    -2.557
+   ],
+   "breedte": 0.694
+  },
+  {
+   "node": "S13_Deur_Gang_Links",
+   "scharnier": [
+    -2.585,
+    0,
+    0.212
+   ],
+   "breedte": 0.724
+  },
+  {
+   "node": "S13_Deur_Kamer_Linksachter",
+   "scharnier": [
+    -5.107,
+    0,
+    -0.73
+   ],
+   "breedte": 0.724
+  },
+  {
+   "node": "S13_Deur_Kamer_Linksachter_Keuken",
+   "scharnier": [
+    -4.205,
+    0,
+    -1.572
+   ],
+   "breedte": 0.724
+  },
+  {
+   "node": "S13_Deur_Kamer_Linksvoor",
+   "scharnier": [
+    -3.653,
+    0,
+    0.44
+   ],
+   "breedte": 0.724
+  },
+  {
+   "node": "S13_Deur_Kamer_Rechtsachter",
+   "scharnier": [
+    1.785,
+    0,
+    -1.008
+   ],
+   "breedte": 0.724
+  },
+  {
+   "node": "S13_Deur_Kamer_Rechtsachter_Portaal",
+   "scharnier": [
+    4.215,
+    0,
+    -0.863
+   ],
+   "breedte": 0.724
+  },
+  {
+   "node": "S13_Deur_Kamer_Rechtsvoor",
+   "scharnier": [
+    2.585,
+    0,
+    0.358
+   ],
+   "breedte": 0.724
+  },
+  {
+   "node": "S13_Deur_Keuken",
+   "scharnier": [
+    -2.773,
+    0,
+    -0.73
+   ],
+   "breedte": 0.724
+  },
+  {
+   "node": "S13_Deur_Portaal",
+   "scharnier": [
+    4.393,
+    0,
+    -0.67
+   ],
+   "breedte": 0.724
+  },
+  {
+   "node": "S13_Deur_WC",
+   "scharnier": [
+    -5.305,
+    0,
+    -0.497
+   ],
+   "breedte": 0.694
+  },
+  {
+   "node": "S13_Deur_WC_Rechts",
+   "scharnier": [
+    5.495,
+    0,
+    -1.562
+   ],
+   "breedte": 0.694
+  }
+ ]
+}
