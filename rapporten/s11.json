@@ -1,0 +1,77 @@
+{
+ "stap": "11",
+ "titel": "Gevelafwerking",
+ "details": {
+  "40": {
+   "status": "gebouwd",
+   "toelichting": "liggend potdekselwerk op alle gevels (hoofdvolume, uitbouw, erker en de wangstukken boven het hoofddak): zichtbare plankhoogte 0,195 (p5: 14 gangen tussen plint en overstek), elke plank schuin van 0,025 (onderkant) naar 0,01 (bovenkant) buiten het wandvlak, schaduwlijn 0,015 met een afschuining van 0,005 aan de onderkant; van -0,13 (0,03 over de plint) tot het overstekbeschot/verandaplafond (+2,60) resp. de uitbouwgoot (+3,15; 16 gangen plus een smallere bovenste gang van 0,165); gangen lopen op alle gevels door; uitgesneden rond kozijnen en onder de waterdorpels; loopt onder het verandadak gewoon door"
+  },
+  "41": {
+   "status": "gebouwd",
+   "toelichting": "materiaal 'gevel' (afspraken 0,94/0,93/0,89, iets witter gezet na controle; kozijn 0,96/0,96/0,94): p5 toont bekleding en kozijnen in vrijwel dezelfde toon"
+  },
+  "42": {
+   "status": "gebouwd",
+   "toelichting": "witte hoekplanken 0,1 x 0,025 op de vier buitenhoeken van het hoofdvolume, op de bekleding, van -0,13 tot het overstekbeschot; niet op de erkerknikken en de knik uitbouw/erker: p5 toont daar doorlopende planken (onder) en de hoekstijlen van stap 09 (ramen). Let op: op p5 zijn ook op de hoeken van het hoofdvolume geen hoekplanken te zien (de planklijnen lopen door tot in de hoek); gebouwd volgens besluit 42, open vraag"
+  },
+  "54": {
+   "status": "andere stap",
+   "toelichting": "kozijnen en raamhout: stap 09/10 (afspraken gevelopbouw); de bekleding sluit erop aan"
+  },
+  "75": {
+   "status": "andere stap",
+   "toelichting": "witte kozijnen en ramen: stap 09/10"
+  },
+  "76": {
+   "status": "andere stap",
+   "toelichting": "waterdorpels: stap 09; de bekleding stopt onder de waterdorpels (onderkant kozijn - 0,04)"
+  },
+  "132": {
+   "status": "deels",
+   "toelichting": "witte borstwering van de erker gebouwd als potdekselwerk dat om de vijf erkerzijden doorloopt (verstek op de knikken) tot onder de doorlopende waterdorpel (0,81), plus de strook boven de erkerramen (2,66-3,15); het beschot en de gemetselde plint onder de vloer zijn stap 04"
+  }
+ },
+ "aannames": [
+  {
+   "tekst": "plankhoogte 0,195: p5 achtergevel 14 planken van plint tot overstek, 17,0 px per plank op 239 px (besluit hoofdthread na onafhankelijke controle; eerdere 0,18 telde de schaduwband van het overstek mee). Vaste steek vanaf -0,13: 14 gangen tot +2,60; uitbouw 16 gangen plus een bovenste gang van 0,165 tot +3,155; onder de erkerdorpel (0,81) blijft een gang van 0,16",
+   "details": [
+    40
+   ]
+  },
+  {
+   "tekst": "plankprofiel: schuin, 0,025 onder / 0,010 boven buiten het wandvlak (binnen de afspraak +0,025), geen aparte deklijst of waterlijst: p5 toont geen lijst tussen bekleding en plint of overstek",
+   "details": [
+    40
+   ]
+  },
+  {
+   "tekst": "hoekplanken op de bekleding (0,022-0,047 buiten het wandvlak), elk 0,05 voorbij de hoek zodat de twee planken elkaar overlappen; alleen op de vier hoeken van het hoofdvolume (p5)",
+   "details": [
+    42
+   ]
+  },
+  {
+   "tekst": "binnenhoeken uitbouw/achtergevel zonder hoeklat: daar staat de regenpijp (p5)",
+   "details": [
+    42
+   ]
+  },
+  {
+   "tekst": "wangstukken (uitbouwwand boven het hoofddak, stap 05) ook bekleed; de onderkant blijft 0,03 boven het hoofddakvlak, zodat de zinken loodslabbe van stap 05 achter de bekleding zit",
+   "details": [
+    40
+   ]
+  }
+ ],
+ "onderdelen": [
+  "S11_Bekleding_Achter",
+  "S11_Bekleding_Rechts",
+  "S11_Bekleding_Voor",
+  "S11_Bekleding_Links",
+  "S11_Bekleding_Uitbouw_Links",
+  "S11_Bekleding_Uitbouw_Rechts",
+  "S11_Bekleding_Erker",
+  "S11_Hoekplanken"
+ ],
+ "driehoeken": 3616
+}

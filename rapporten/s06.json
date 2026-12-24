@@ -1,0 +1,99 @@
+{
+ "stap": "06",
+ "titel": "Schoorstenen",
+ "details": {
+  "33": {
+   "status": "gebouwd",
+   "toelichting": "twee gemetselde schoorstenen op de nok (y 3.93), x 5.10 en 9.00; dakvlak gemeten op S05_Dak_Hoofdgebouw (afwijking t.o.v. afspraken max 0 mm)"
+  },
+  "34": {
+   "status": "gebouwd",
+   "toelichting": "romp 0.60 x 0.60 baksteen; afdekplaat 0.75 x 0.75, 0.12 dik, onderkant +4.20, bovenkant +4.32 (0.57 boven de nok, p1), licht afwaterend, met druiprand; rookopening (besluit) in alle vier de zijden 0.32 breed x 0.15 hoog (+4.05 tot +4.20) direct onder de plaat, schoon en open (romp waterdicht, snijders verenigd afgetrokken); de plaat rust op vier hoekpenanten van 0,14; rookkanaal 0.24 x 0.24 met berookte bodem op +3.85"
+  },
+  "35": {
+   "status": "gebouwd",
+   "toelichting": "linker schoorsteen op x 5.10 (besluit: boven het rookkanaal, +-5,1 uit de linkergevel; p1 gevels tekenen hem op 4,38-4,49)"
+  },
+  "36": {
+   "status": "gebouwd",
+   "toelichting": "rechter schoorsteen op x 9.00 (p1 voorgevel 8,89, achtergevel 9,01; plattegrond: ruitje in de hoekhaard op x 8,96)"
+  },
+  "37": {
+   "status": "gebouwd",
+   "toelichting": "zinken pijp 0.15 diam. door de afdekplaat met stormkraag en mof, top +4.98; kegelvormig regenkapje 0.34 diam. op drie beugels, top +5.10; pijp 0.66-0.78 boven de plaat (p2: +-0,8 boven de schoorsteentop; de foto's p4/p5 suggereren langer, open vraag); op beide schoorstenen (besluit: pijp erop)"
+  },
+  "38": {
+   "status": "gebouwd",
+   "toelichting": "romp in baksteen (materiaal 'schoorsteen', baksteentextuur), metalen (zinken) pijp erop; loodslabben: opstand 0.15 tegen de romp en slab 0.15 op het dakvlak, langs de nok geknikt, zonder kieren (romp loopt door tot +3.44 / +3.44, in het dakpakket)"
+  },
+  "103": {
+   "status": "deels",
+   "toelichting": "linker schoorsteen staat boven het kanaal (x 5.10); het kanaal zelf (p1 plattegrond: blokje op x 5,03-5,28, y +-4,6-4,8, dus achter de nok) binnen en onder het dak is stap 14 (gesleept naar de nok)"
+  }
+ },
+ "aannames": [
+  {
+   "tekst": "bovenkant afdekplaat +4.32 = nok + 0.57 (gemiddelde van p1 voor 0,59, achter 0,56, links 0,535, rechts 0,61); plaat 0,12 dik",
+   "details": [
+    34
+   ]
+  },
+  {
+   "tekst": "rookopening in alle vier de zijden (p1 tekent het rechthoekje in alle vier de gevels), 0,32 x 0,15, direct onder de plaat; de plaat rust daar op vier hoekpenanten van 0,14",
+   "details": [
+    34
+   ]
+  },
+  {
+   "tekst": "afdekplaat van grijs beton, bovenkant afwaterend (0,09 rand, 0,03 verloop): verbindt de vlakke kraag van p1 met de schuine top van p2",
+   "details": [
+    34
+   ]
+  },
+  {
+   "tekst": "pijp 0.15 diam. zink (p4/p5 +-0,15); top met kapje +5.10 volgens p2 (0,8 boven de schoorsteen); de foto's p4/p5 suggereren een langere pijp (+-1,1-1,3)",
+   "details": [
+    37
+   ]
+  },
+  {
+   "tekst": "kapje als kegelvormige regenkap op drie beugels (p2 tekent een kort haakje; p5 een verbreding bovenaan)",
+   "details": [
+    37
+   ]
+  },
+  {
+   "tekst": "beide schoorstenen krijgen dezelfde pijp (p2 toont er een; beide liggen in p2 achter elkaar)",
+   "details": [
+    37
+   ]
+  },
+  {
+   "tekst": "loodslabben: opstand 0,15 en slab 0,15 rondom, donkergrijs lood (op p5 niet te zien)",
+   "details": [
+    38
+   ]
+  },
+  {
+   "tekst": "rookkanaal 0,24 x 0,24 binnen de romp; de kanalen lopen in de kap schuin naar de nok (p1 plattegrond: kanaal keuken y +-4,7, haard y +-4,4): stap 14",
+   "details": [
+    103,
+    35,
+    36
+   ]
+  }
+ ],
+ "onderdelen": [
+  "S06_Schoorsteen_Links_Romp",
+  "S06_Schoorsteen_Links_Kanaal_Roet",
+  "S06_Schoorsteen_Links_Afdekplaat",
+  "S06_Schoorsteen_Links_Loodslab",
+  "S06_Schoorsteen_Links_Pijp",
+  "S06_Schoorsteen_Rechts_Romp",
+  "S06_Schoorsteen_Rechts_Kanaal_Roet",
+  "S06_Schoorsteen_Rechts_Afdekplaat",
+  "S06_Schoorsteen_Rechts_Loodslab",
+  "S06_Schoorsteen_Rechts_Pijp"
+ ],
+ "driehoeken": 1056
+}

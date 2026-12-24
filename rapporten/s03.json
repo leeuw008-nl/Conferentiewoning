@@ -1,0 +1,81 @@
+{
+ "stap": "03",
+ "titel": "Uitbouw en erker",
+ "details": {
+  "39": {
+   "status": "andere stap",
+   "toelichting": "rookpijp van de kachel op het erkerdak: stap 05/14"
+  },
+  "128": {
+   "status": "gebouwd",
+   "toelichting": "uitbouw x 4,80-8,57, 2,75 diep"
+  },
+  "129": {
+   "status": "gebouwd",
+   "toelichting": "erker met 5 zijden, 1,075 + 1,62 + 1,075; diepte 1,48 volgens de maat"
+  },
+  "130": {
+   "status": "deels",
+   "toelichting": "sparingen 0,85-2,66 in elke erkerzijde; kozijnen, kalf (2,11) en glas in stap 09"
+  },
+  "131": {
+   "status": "andere stap",
+   "toelichting": "onderbouw onder de erker tot het maaiveld: stap 04"
+  },
+  "132": {
+   "status": "andere stap",
+   "toelichting": "beschot en plint van de erker: stap 04/11"
+  },
+  "133": {
+   "status": "gebouwd",
+   "toelichting": "wanden van de uitbouw tot de goot +3,15"
+  },
+  "134": {
+   "status": "andere stap",
+   "toelichting": "dak van de uitbouw: stap 05"
+  },
+  "135": {
+   "status": "andere stap",
+   "toelichting": "erkerdak met boeiboord en overstek: stap 05"
+  },
+  "136": {
+   "status": "gebouwd",
+   "toelichting": "zijwanden zonder ramen"
+  },
+  "137": {
+   "status": "andere stap",
+   "toelichting": "kachel tegen de linker uitbouwwand: stap 14"
+  },
+  "149": {
+   "status": "gebouwd",
+   "toelichting": "geen wand tussen woonkamer en uitbouw"
+  }
+ },
+ "aannames": [
+  {
+   "tekst": "erkerdiepte 1,48 volgens de maat; in p2 plattegrond en gevel afgemeten ca. 1,58",
+   "details": [
+    129
+   ]
+  },
+  {
+   "tekst": "tussenhoekpunt van de schuine erkerzijden op (5,04 / 8,33 ; 11,51), afgeleid uit de vorm in p2",
+   "details": [
+    129
+   ]
+  },
+  {
+   "tekst": "hoekstijlen van de erker 0,12 (raamsparing begint 0,06 uit elke hoek)",
+   "details": [
+    130
+   ]
+  }
+ ],
+ "onderdelen": [
+  "S03_Gevel_Buitenkant",
+  "S03_Gevel_Binnenkant",
+  "S03_Gevel_Dagkanten",
+  "S03_Vloer"
+ ],
+ "driehoeken": 188
+}

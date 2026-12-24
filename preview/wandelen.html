@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferentiewoning Sterkamp – wandelen</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #cfdde6; font-family: system-ui, sans-serif; }
+  canvas { display: block; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .hud { position: absolute; left: 12px; top: 10px; background: #fffe; padding: 8px 12px; border-radius: 8px;
+         font-size: 13px; line-height: 1.5; max-width: 340px; box-shadow: 0 1px 4px #0002; }
+  .hud b { font-weight: 600; }
+  .hud .ruimte { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .hud .help { color: #444; }
+  .hud .status { margin-top: 4px; color: #225; }
+  kbd { background: #eee; border: 1px solid #ccc; border-radius: 3px; padding: 0 4px; font-size: 12px; }
+  #laden { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+           font-size: 18px; color: #234; background: #cfdde6; }
+  .links { position: absolute; right: 12px; top: 10px; background: #fffe; padding: 6px 10px; border-radius: 8px; font-size: 13px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="laden">Model laden…</div>
+<div class="hud">
+  <div class="ruimte" id="ruimte">Buiten</div>
+  <div class="help">
+    <kbd>↑</kbd><kbd>↓</kbd> vooruit / achteruit · <kbd>←</kbd><kbd>→</kbd> opzij (of <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>)<br>
+    muis slepen: rondkijken · <kbd>Shift</kbd> rennen<br>
+    <kbd>C</kbd> botsen aan/uit · <kbd>F</kbd> vliegen aan/uit (<kbd>Q</kbd>/<kbd>E</kbd> omhoog/omlaag)<br>
+    <kbd>I</kbd> interieur aan/uit · <kbd>R</kbd> terug naar start
+  </div>
+  <div class="status" id="status"></div>
+</div>
+<div class="links"><a href="viewer.html">← draaiviewer</a></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// ---- instellingen ---------------------------------------------------------------------------
+const MODELLEN = {
+  draco: '../output/oplevering/conferentiewoning_sterkamp_nr115_draco.glb',
+  meshopt: '../output/oplevering/conferentiewoning_sterkamp_nr115_meshopt.glb',
+  standaard: '../output/oplevering/conferentiewoning_sterkamp_nr115.glb',
+  ruw: '../output/sterkamp_ruw.glb',
+};
+const params = new URLSearchParams(location.search);
+const MODEL = (MODELLEN[params.get('model')] || MODELLEN.draco) + '?t=' + Date.now();   // altijd nieuwste versie
+const OOG = 1.65;            // ooghoogte boven de vloer (m)
+const KNIE = 0.55;           // max. opstap (drempel, traptrede)
+const LOOP = 2.2, REN = 6.0; // m/s
+const STRAAL = 0.3;          // afstand tot muren bij botsen
+// start: op het grasveld voor de verandatrap, kijkend naar de voorgevel (-Z)
+const START = { pos: new THREE.Vector3(0.0, -0.6, 10.5), yaw: 0, pitch: 0.02 };
+
+// ---- scène ---------------------------------------------------------------------------------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xcfdde6);
+scene.fog = new THREE.Fog(0xcfdde6, 40, 160);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+scene.add(new THREE.HemisphereLight(0xeef4ff, 0x6b5a40, 0.6));
+const zon = new THREE.DirectionalLight(0xffffff, 1.6);
+zon.position.set(-40, 60, 50);
+scene.add(zon);
+
+// vangnet onder het terrein van het model (het model heeft zelf maaiveld en bos tot ca. 45 m)
+const grond = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshStandardMaterial({ color: 0x5d4632, roughness: 1 }));
+grond.rotation.x = -Math.PI / 2;
+grond.position.y = -4.0;
+grond.name = '__grond';
+scene.add(grond);
+
+const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.05, 2000);
+camera.rotation.order = 'YXZ';
+
+// ---- model laden ----------------------------------------------------------------------------
+const loader = new GLTFLoader();
+const draco = new DRACOLoader();
+draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
+loader.setDRACOLoader(draco);
+loader.setMeshoptDecoder(MeshoptDecoder);
+
+let botsMeshes = [], vloerMeshes = [], interieur = null;
+const gltf = await loader.loadAsync(MODEL);
+scene.add(gltf.scene);
+gltf.scene.updateMatrixWorld(true);
+function inDeur(o) { for (let p = o; p; p = p.parent) if (p.userData && p.userData.type === 'deur') return true; return false; }
+gltf.scene.traverse(o => {
+  if (o.name === 'Interieur') interieur = o;
+  if (!o.isMesh) return;
+  const mat = (o.material && o.material.name) || '';
+  if (mat.includes('glas')) return;                 // glas: doorzichtig, geen vloer/botsing
+  if (inDeur(o)) return;                            // deuren: je loopt erdoor (ze gaan open)
+  if (o.name.includes('Kronen')) return;            // boomkronen: hoog, niet om op te staan
+  vloerMeshes.push(o);
+  if (!/Maaiveld|Vloer/.test(o.name)) botsMeshes.push(o);
+});
+// ruimtes: lege nodes met extras.type = 'ruimte' en een vloerpolygoon (glTF X/Z)
+const ruimtes = [];
+gltf.scene.traverse(o => { if (o.userData && o.userData.type === 'ruimte') ruimtes.push(o.userData); });
+function inPolygoon(x, z, poly) {
+  let binnen = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, zi] = poly[i], [xj, zj] = poly[j];
+    if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) binnen = !binnen;
+  }
+  return binnen;
+}
+function ruimteOp(p) {
+  if (p.y < -0.3 || p.y > 2.4) return null;
+  return ruimtes.find(r => r.vloer_gltf_xz && inPolygoon(p.x, p.z, r.vloer_gltf_xz)) || null;
+}
+// draaibare deuren (nodes met extras.type = 'deur', oorsprong in het scharnier)
+const deuren = [];
+gltf.scene.traverse(o => {
+  const x = o.userData;
+  if (!x || x.type !== 'deur') return;
+  const blad = new THREE.Vector2(x.blad_richting[0], x.blad_richting[2]);
+  const open = new THREE.Vector2(x.open_naar[0], x.open_naar[2]);
+  const teken = (blad.y * open.x - blad.x * open.y) > 0 ? 1 : -1;   // rotatie +90: (x,z) -> (z,-x)
+  const midden = new THREE.Vector2(x.scharnier[0] + blad.x * x.breedte / 2, x.scharnier[2] + blad.y * x.breedte / 2);
+  deuren.push({ obj: o, teken, midden, open: 0, doel: 0 });
+});
+function deurenBijwerken(dt, pos) {
+  for (const d of deuren) {
+    const afstand = Math.hypot(pos.x - d.midden.x, pos.z - d.midden.y);
+    if (afstand < 1.6) d.doel = 1;                              // dichtbij: open
+    else if (afstand > 2.6) d.doel = 0;                         // verder weg: weer dicht
+    const stap = dt / 0.9;                                      // ~0,9 s om helemaal open te gaan
+    d.open += THREE.MathUtils.clamp(d.doel - d.open, -stap, stap);
+    const e = d.open * d.open * (3 - 2 * d.open);               // zachte beweging
+    d.obj.rotation.y = d.teken * e * Math.PI / 2;
+  }
+}
+vloerMeshes.push(grond);
+document.getElementById('laden').remove();
+
+// ---- toestand -------------------------------------------------------------------------------
+const voeten = START.pos.clone();
+let yaw = START.yaw, pitch = START.pitch, vy = 0;
+let botsen = true, vliegen = false;
+const toetsen = new Set();
+
+function reset() { voeten.copy(START.pos); yaw = START.yaw; pitch = START.pitch; vy = 0; }
+
+addEventListener('keydown', e => {
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
+  const k = e.key.toLowerCase();
+  if (k === 'c') botsen = !botsen;
+  else if (k === 'f') { vliegen = !vliegen; vy = 0; }
+  else if (k === 'i' && interieur) interieur.visible = !interieur.visible;
+  else if (k === 'r') reset();
+  toetsen.add(e.key.length === 1 ? k : e.key);
+});
+addEventListener('keyup', e => toetsen.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key));
+addEventListener('blur', () => toetsen.clear());
+
+// rondkijken met slepen (muis en touch)
+let sleep = null;
+renderer.domElement.addEventListener('pointerdown', e => { sleep = { x: e.clientX, y: e.clientY }; renderer.domElement.setPointerCapture(e.pointerId); });
+renderer.domElement.addEventListener('pointermove', e => {
+  if (!sleep) return;
+  yaw -= (e.clientX - sleep.x) * 0.004;
+  pitch = THREE.MathUtils.clamp(pitch - (e.clientY - sleep.y) * 0.004, -1.45, 1.45);
+  sleep = { x: e.clientX, y: e.clientY };
+});
+renderer.domElement.addEventListener('pointerup', () => sleep = null);
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+// ---- hulpfuncties ---------------------------------------------------------------------------
+const ray = new THREE.Raycaster();
+const OMLAAG = new THREE.Vector3(0, -1, 0);
+
+function vloerOnder(p, vanaf) {
+  // hoogste vloer onder (p.x, p.z) die niet hoger ligt dan 'vanaf'
+  ray.set(new THREE.Vector3(p.x, vanaf, p.z), OMLAAG);
+  ray.far = 60;
+  const hit = ray.intersectObjects(vloerMeshes, false)[0];
+  return hit ? { y: hit.point.y, obj: hit.object } : null;
+}
+
+function vrij(van, richting, afstand) {
+  // botsing: stralen op knie- en borsthoogte
+  for (const h of [KNIE + 0.15, 1.2]) {
+    ray.set(new THREE.Vector3(van.x, van.y + h, van.z), richting);
+    ray.far = afstand + STRAAL;
+    if (ray.intersectObjects(botsMeshes, false).length) return false;
+  }
+  return true;
+}
+
+function ruimteVan(obj) {
+  for (let o = obj; o; o = o.parent) if (o.userData && o.userData.ruimte) return o.userData;
+  return null;
+}
+
+// ---- lus ------------------------------------------------------------------------------------
+const klok = new THREE.Clock();
+const hudRuimte = document.getElementById('ruimte');
+const hudStatus = document.getElementById('status');
+let laatsteRuimte = '';
+
+const route = null, OPNAME = null;
+
+renderer.setAnimationLoop(OPNAME ? null : () => stap(Math.min(klok.getDelta(), 0.05)));
+
+function stap(dt) {
+  if (route) routeStap(dt);
+  const snel = (route ? 0 : (toetsen.has('Shift') ? REN : LOOP)) * dt;
+  const voor = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw));
+  const rechts = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+  const stap = new THREE.Vector3();
+  if (toetsen.has('ArrowUp') || toetsen.has('w')) stap.add(voor);
+  if (toetsen.has('ArrowDown') || toetsen.has('s')) stap.sub(voor);
+  if (toetsen.has('ArrowRight') || toetsen.has('d')) stap.add(rechts);
+  if (toetsen.has('ArrowLeft') || toetsen.has('a')) stap.sub(rechts);
+
+  if (stap.lengthSq() > 0) {
+    stap.normalize().multiplyScalar(snel);
+    // per as proberen, zodat je langs een muur kunt glijden
+    for (const as of [new THREE.Vector3(stap.x, 0, 0), new THREE.Vector3(0, 0, stap.z)]) {
+      const d = as.length();
+      if (d < 1e-6) continue;
+      if (!botsen || vliegen || vrij(voeten, as.clone().normalize(), d)) voeten.add(as);
+    }
+  }
+
+  let onder = null;
+  if (vliegen) {
+    if (toetsen.has('q') || toetsen.has('PageUp')) voeten.y += snel;
+    if (toetsen.has('e') || toetsen.has('PageDown')) voeten.y -= snel;
+    onder = vloerOnder(voeten, voeten.y + 0.05);
+  } else {
+    onder = vloerOnder(voeten, voeten.y + KNIE);
+    const doel = onder ? onder.y : 0;
+    if (doel >= voeten.y - 0.02) { voeten.y = doel; vy = 0; }      // opstappen / blijven staan
+    else {                                                           // vallen (bijv. van een trede)
+      vy -= 9.81 * dt;
+      voeten.y = Math.max(doel, voeten.y + vy * dt);
+      if (voeten.y === doel) vy = 0;
+    }
+  }
+
+  deurenBijwerken(dt, voeten);
+  if (route) {                                                     // oog vloeiend laten volgen (traptreden)
+    const doelOog = voeten.y + OOG;
+    route.oogY = route.oogY === null ? doelOog : route.oogY + (doelOog - route.oogY) * Math.min(1, dt * 6);
+    camera.position.set(voeten.x, route.oogY, voeten.z);
+  } else {
+    camera.position.set(voeten.x, voeten.y + OOG, voeten.z);
+  }
+  camera.rotation.set(pitch, yaw, 0);
+  renderer.render(scene, camera);
+
+  const r = ruimteOp(voeten);
+  const naam = r ? r.naam + (r.oppervlak_m2 ? ` · ${r.oppervlak_m2} m²` : '') : (voeten.y > 2.6 ? 'Op het dak' : 'Buiten');
+  if (naam !== laatsteRuimte) { hudRuimte.textContent = naam; laatsteRuimte = naam; }
+  hudStatus.textContent = `${vliegen ? 'vliegen' : 'lopen'} · botsen ${botsen ? 'aan' : 'uit'} · ` +
+    `x ${voeten.x.toFixed(1)} m, z ${voeten.z.toFixed(1)} m, hoogte ${voeten.y.toFixed(2)} m` +
+    (route ? ` · route ${route.s.toFixed(0)}/${route.lengte.toFixed(0)} m` : '');
+}
+
+// voor tests
+window.deurenInfo = () => deuren.filter(d => d.open > 0.01).map(d => ({ naam: d.obj.name, open: +d.open.toFixed(2) }));
+// voor tests: positie en kijkrichting zetten
+window.zet = (x, y, z, yawGr = 180, pitchGr = 0) => { voeten.set(x, y, z); yaw = yawGr * Math.PI / 180; pitch = pitchGr * Math.PI / 180; };
+window.toestand = () => ({ voeten: voeten.toArray().map(v => +v.toFixed(2)), yaw: +(yaw * 180 / Math.PI).toFixed(1), ruimte: laatsteRuimte, botsen, vliegen });
+</script>
+</body>
+</html>

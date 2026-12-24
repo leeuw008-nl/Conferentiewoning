@@ -1,0 +1,35 @@
+{
+ "s05_p2_uitbouwdak.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "uitsnede_px": {
+   "x": 1300,
+   "y": 540,
+   "breedte": 1000,
+   "hoogte": 280
+  },
+  "bewerking": "200% vergroot",
+  "toelichting": "uitbouwdak in de rechterzijgevel: nok op lijn 365 tot y 10,59 (verticale hoeklijn), hoeklijnen naar y 11,6 en 12,6; goot op 315"
+ },
+ "s05_p2_schoorsteen_375.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "uitsnede_px": {
+   "x": 950,
+   "y": 560,
+   "breedte": 500,
+   "hoogte": 200
+  },
+  "bewerking": "300% vergroot",
+  "toelichting": "lijn 375 begint midden in de schoorsteen (y 3,94 = hoofdnok); lijn 365 begint rechts ervan bij de uitbouwnok (y 4,41)"
+ },
+ "s05_p5_erkerdak.jpg": {
+  "bron": "p5_foto_conferentiewoning_later_kleur.jpg",
+  "uitsnede_px": {
+   "x": 880,
+   "y": 180,
+   "breedte": 300,
+   "hoogte": 380
+  },
+  "bewerking": "300% vergroot",
+  "toelichting": "erkerdak en rookpijp van de kachel (p5, rechtsachter); boeiboord +-0,10, pijp +-0,12 diam."
+ }
+}

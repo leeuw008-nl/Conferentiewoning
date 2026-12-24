@@ -1,0 +1,62 @@
+{
+ "s12_p2_rechtsachter.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "eerst": "uitsnede px x 250-2150, y 1450-3300, 90 graden tegen de klok in gedraaid (veranda onderaan), grijs",
+  "uitsnede_px_in_gedraaid_beeld": {
+   "x": 1000,
+   "y": 580,
+   "breedte": 660,
+   "hoogte": 440
+  },
+  "daarna": "autocontrast, 200% vergroot",
+  "omrekening_gedraaid": "x = (rx - 47.6) / 118.7 ; y = (1540.5 - ry) / 118.7 (rx, ry = pixel in het gedraaide beeld)"
+ },
+ "s12_p2_linksachter.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "eerst": "uitsnede px x 250-2150, y 1450-3300, 90 graden tegen de klok in gedraaid (veranda onderaan), grijs",
+  "uitsnede_px_in_gedraaid_beeld": {
+   "x": 30,
+   "y": 580,
+   "breedte": 650,
+   "hoogte": 440
+  },
+  "daarna": "autocontrast, 200% vergroot",
+  "omrekening_gedraaid": "x = (rx - 47.6) / 118.7 ; y = (1540.5 - ry) / 118.7 (rx, ry = pixel in het gedraaide beeld)"
+ },
+ "s12_p2_linksvoor.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "eerst": "uitsnede px x 250-2150, y 1450-3300, 90 graden tegen de klok in gedraaid (veranda onderaan), grijs",
+  "uitsnede_px_in_gedraaid_beeld": {
+   "x": 30,
+   "y": 980,
+   "breedte": 590,
+   "hoogte": 580
+  },
+  "daarna": "autocontrast, 200% vergroot",
+  "omrekening_gedraaid": "x = (rx - 47.6) / 118.7 ; y = (1540.5 - ry) / 118.7 (rx, ry = pixel in het gedraaide beeld)"
+ },
+ "s12_p2_rechtsvoor.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "eerst": "uitsnede px x 250-2150, y 1450-3300, 90 graden tegen de klok in gedraaid (veranda onderaan), grijs",
+  "uitsnede_px_in_gedraaid_beeld": {
+   "x": 1000,
+   "y": 960,
+   "breedte": 660,
+   "hoogte": 600
+  },
+  "daarna": "autocontrast, 200% vergroot",
+  "omrekening_gedraaid": "x = (rx - 47.6) / 118.7 ; y = (1540.5 - ry) / 118.7 (rx, ry = pixel in het gedraaide beeld)"
+ },
+ "s12_p2_keuken_rechts.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "eerst": "uitsnede px x 250-2150, y 1450-3300, 90 graden tegen de klok in gedraaid (veranda onderaan), grijs",
+  "uitsnede_px_in_gedraaid_beeld": {
+   "x": 560,
+   "y": 590,
+   "breedte": 160,
+   "hoogte": 420
+  },
+  "daarna": "autocontrast, 300% vergroot",
+  "omrekening_gedraaid": "x = (rx - 47.6) / 118.7 ; y = (1540.5 - ry) / 118.7 (rx, ry = pixel in het gedraaide beeld)"
+ }
+}

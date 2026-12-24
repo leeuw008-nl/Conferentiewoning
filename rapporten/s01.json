@@ -1,0 +1,45 @@
+{
+ "stap": "01",
+ "titel": "Ligging en terrein",
+ "details": {
+  "11": {
+   "status": "gebouwd",
+   "toelichting": "open grasveld rond het huis in een dennenbos (170 dennen, eenvoudige vorm)"
+  },
+  "18": {
+   "status": "gebouwd",
+   "toelichting": "maaiveld -0,55 aan de voorgevel (p2)"
+  },
+  "19": {
+   "status": "gebouwd",
+   "toelichting": "maaiveld daalt naar -1,25 bij de erker (lineair)"
+  }
+ },
+ "aannames": [
+  {
+   "tekst": "tijdelijk ankerpunt en noordrichting: voorgevel op het zuiden (zie afspraken)",
+   "details": [
+    11
+   ]
+  },
+  {
+   "tekst": "maaiveld helt alleen van voor naar achter; buiten het grasveld lichte glooiing",
+   "details": [
+    19
+   ]
+  },
+  {
+   "tekst": "bos van grove dennen, 15-22 m hoog; achter het huis dichterbij (7 m) dan voor (14 m), naar p3-p5",
+   "details": [
+    11
+   ]
+  }
+ ],
+ "onderdelen": [
+  "S01_Maaiveld_Gras",
+  "S01_Maaiveld_Bosgrond",
+  "S01_Dennen_Stammen",
+  "S01_Dennen_Kronen"
+ ],
+ "driehoeken": 58216
+}

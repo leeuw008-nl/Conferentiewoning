@@ -1,0 +1,161 @@
+{
+  "_toelichting": "Gedeelde afspraken voor alle bouwstappen van het 3D-model Conferentiewoning Sterkamp (latere situatie, nr. 115). Lees ook AFSPRAKEN.md. Alle maten in meters. Wijzig dit bestand alleen in overleg met de hoofdthread.",
+  "versie": "2026-12-21",
+
+  "assenstelsel": {
+    "intern": "Z omhoog. x langs de voorgevel: 0 = buitenkant linkergevel, +x naar rechts (gezien vanaf de veranda), 13.37 = buitenkant rechtergevel. y: 0 = buitenkant voorgevel, +y naar achteren, 7.86 = buitenkant achtergevel. z: 0 = vloerpeil P (bovenkant vloer).",
+    "links_rechts": "Links/rechts altijd gezien vanaf de veranda, ook bij de achtergevel en in p2 (p2 is 90 graden gedraaid).",
+    "gltf": "Y omhoog: X = x - anker.x, Y = z, Z = -(y - anker.y). De functie kern.Model.add doet die omzetting; bouwmodules werken alleen in interne coordinaten.",
+    "anker": {"x": 6.685, "y": 3.93, "z": 0.0, "beschrijving": "midden van het hoofdvolume op vloerpeil"},
+    "orientatie": {"tijdelijk": true, "voorgevel_kijkt_naar": "zuid", "rotatie_gr": 0.0,
+                   "toelichting": "Echte plek en noordrichting zijn nog onbekend (besluit 21-12-2026). Tot dan: +X = oost, -Z = noord, voorgevel op het zuiden. Later alleen anker_wgs84 en rotatie aanpassen."},
+    "anker_wgs84": null
+  },
+
+  "hoofdvolume": {
+    "buitenwerk": [13.37, 7.86],
+    "buitenwand_dikte": 0.10,
+    "binnenwand_dikte": 0.08,
+    "vloer": {"bovenkant": 0.0, "dikte": 0.15, "toelichting": "aanname: houten vloer op balken, kruipruimte eronder"},
+    "gevel_onderkant": -0.10,
+    "plafond": {"hoogte": 2.50, "toelichting": "aanname; geen doorsnede beschikbaar"},
+    "bron": "p2 maatvoering 13,37 x 7,86 (besluit 21-12-2026); wanden 0,10 zodat de kamermaten van p1 kloppen"
+  },
+
+  "peilen": {
+    "P": 0.0,
+    "goot_hoofdgebouw": 2.60,
+    "goot_uitbouw": 3.15,
+    "nok_hoofdgebouw": 3.75,
+    "nok_uitbouw": 3.65,
+    "nok_veranda": 3.65,
+    "top_dak_uitbouw": 3.65,
+    "schoorsteen_kap_bovenkant": 4.32,
+    "schoorsteen_pijp_top": 5.10,
+    "maaiveld_voorgevel": -0.55,
+    "maaiveld_erker": -1.25,
+    "toelichting": "p2 gevel: 260 / 315 / 365 / 375 / P / -125. 'goot' = onderkant boeiboord aan de dakrand. Besluit 21-12-2026 (opdrachtgever): 375 = nok hoofddak (lijn begint in de schoorsteen, boven de hoofdnok), 365 = nok uitbouwdak; de nok van het verandadak ligt ook op 3,65. Schoorsteen: p1 kap ca. 0,6 boven de nok, p2 pijp tot ca. +5,0. Maaiveld voor: p2 -0,55 (p1 -0,47)."
+  },
+
+  "maaiveld": {
+    "formule": "z(y) = -0.55 - 0.0579 * y  voor 0 <= y <= 12.09 (lineair van voorgevel naar erker); voor y < 0: -0.55 + 0.02 * |y|; achter de erker: verder dalend met 0.04 per m",
+    "toelichting": "aanname: alleen helling van voor naar achter (p2, p5); in x-richting vlak. Functie: kern.maaiveld_z(x, y)."
+  },
+
+  "dak_hoofdgebouw": {
+    "type": "schilddak, rondom dezelfde helling",
+    "overstek": 0.43,
+    "boeiboord": {"onderkant": 2.60, "hoogte": 0.12},
+    "dakvlak_bovenkant_dakrand": 2.70,
+    "nok": {"z": 3.75, "y": 3.93, "x_van": 3.93, "x_tot": 9.44},
+    "helling_gr": 13.5,
+    "overstek_onderzijde": "horizontaal gesloten op +2,60 (aanname)",
+    "bedekking": "gladde grijze bitumen (mastiek), schoon (besluit 21-12-2026)",
+    "aansluiting_uitbouw": "de overstek van het hoofddak loopt niet door over de breedte van de uitbouw (x 4,80-8,57); daar sluit het uitbouwdak aan",
+    "bron": "p1 gevels (overstek 0,40-0,45, boeiboord ca. 0,10-0,12), p2 peilen"
+  },
+
+  "uitbouw": {
+    "x": [4.80, 8.57],
+    "y": [7.86, 10.61],
+    "wanden": "zijwanden zonder ramen, dikte 0,10, van -0,10 tot +3,15; de alkoofwanden springen 8-10 cm in t.o.v. de uitbouwwanden en liggen vlak met de binnenkant ervan (p2, besluit hoofdthread 21-12: Keuken_Woonkamer x 4,90-4,98, Alkoof_Rechtsachter x 8,39-8,47; keuken 2,42, kamer rechtsachter 2,43, alkoof 3,41). De achtergevel tussen x 4,80 en 8,57 is weg: de woonkamer loopt door tot in de erker.",
+    "erker_buitenkant": [[4.80, 10.61], [5.04, 11.51], [5.875, 12.09], [7.495, 12.09], [8.33, 11.51], [8.57, 10.61]],
+    "erker_toelichting": "5 zijden. Breedtes 1,075 + 1,62 + 1,075 (p2 maatvoering). Diepte 1,48 volgens de maat; afgemeten in plattegrond en gevel van p2 is het ca. 1,58: de maat is aangehouden.",
+    "erker_ramen": {"borstwering_tot": 0.85, "kalf": 2.11, "bovenlicht_tot": 2.66, "toelichting": "boven 2,66 dicht beschot tot de goot (+3,15); onder de vloer panelen/beschot op een gemetselde plint tot het maaiveld (p2, p5)"},
+    "dak": "eigen schilddak, goot +3,15 (onderkant boeiboord), zelfde helling als het hoofddak; nok +3,65 (p2), loopt vanaf het hoofddak door tot het begin van de erker; 5 schilden naar de erkerzijden. Uitbouwgoot loost op het hoofddak (besluit 21-12-2026).",
+    "kachel": {"x": [4.90, 5.40], "y": [8.35, 9.03], "toelichting": "zwart symbool in p2 = kachel tegen de linker uitbouwwand; rookpijp door het dak (p5). Bouwen in stap 14."}
+  },
+
+  "veranda": {
+    "vloer": {"x": [3.50, 9.84], "y": [-2.00, 0.0], "z": 0.0},
+    "palen_x": [3.62, 5.00, 8.35, 9.76],
+    "palen_y": -1.90,
+    "trap": {"x": [5.17, 8.17], "y": [-2.48, -2.00], "toelichting": "3,0 m breed, gecentreerd op 6,67 (besluit); open trap, 2 treden van 0,24 + maaiveld, 3 optreden van ca. 0,17. Trappalen 5,00/8,35 volgens foto p3/p4 (p2: 5,20/8,14): open vraag"},
+    "dak": {"goot": 2.60, "nok": 3.65, "helling_gr": 14.8, "eaves_x": [3.07, 10.27], "eaves_y": -2.43, "overstek": 0.43, "toelichting": "eigen schilddak (stap 07), nok haaks op de gevel, eindigt in het voorvlak van het hoofddak (y 3,51); het hoofddak laat aan de voorkant tussen x 3,095 en 10,245 boeiboord/goot weg (stap 05); regenpijp 47 op x 10,19 in de L-hoek"},
+    "bron": "p2 plattegrond (afgemeten, 118,7 px/m)"
+  },
+
+  "achterportiek": {
+    "plateau": {"x": [0.26, 4.80], "y": [7.86, 8.96], "z": 0.0, "palen_x": [0.46, 1.61, 2.69, 3.83, 4.69], "toelichting": "houten plateau op palen langs de buitenrand; begin x 0,26 gemeten op p2 (bouwer en controle)"},
+    "deuren": "deur kamer linksachter (x ca. 0,45-1,30, bij de hoek; volgorde raam/deur volgens p5, besluit 21-12-2026) en keukendeur (bij x ca. 4,2) komen uit op het plateau",
+    "steile_trap": {"x": [0.51, 1.52], "y": [8.96, 9.55], "toelichting": "steile trap of ladder tegenover de deur van de kamer linksachter"},
+    "trap_twee_delen": "tegenover de keukendeur: deel 1 langs de linker uitbouwwand naar achteren (ca. x 3,85-4,70, y 8,96 tot ca. 10,6), deel 2 haaks daarop van de uitbouw af (-x, ca. 1,7 m, tot op het maaiveld ca. -1,2). Uitwerking in stap 08.",
+    "bron": "p2 plattegrond + uitleg opdrachtgever 21-12-2026; zie bronnen/uitsneden/p2_achterportiek_trappen.jpg"
+  },
+
+  "gevelopbouw": {
+    "wand": "S02/S03: wand 0,10 dik, buitenvlak = footprint (x 0 / 13,37, y 0 / 7,86, uitbouw en erker volgens footprint_uitbouw)",
+    "bekleding": "stap 11: potdekselplanken (detail 40) OP het wandvlak; buitenvlak max. +0,025 buiten het wandvlak; overlapt de plint (stap 04) aan de onderkant met ca. 0,03",
+    "kozijnen": "stap 09/10: kozijnen in de sparing, buitenvlak 0,035 buiten het wandvlak zodat de bekleding erop aansluit; raamhout en glas terugliggend; waterdorpels (detail 76) en kozijnen (54, 75) horen bij 09/10, niet bij 11",
+    "hoekplanken": "stap 11: witte hoekplanken op de buitenhoeken, ca. 0,10 breed, 0,025 dik, op de bekleding",
+    "binnenwanden": "stap 12/13: binnenwanden 0,08 dik van vloer (0) tot plafond (2,50); plafond ook stap 12/13"
+  },
+
+  "schoorstenen": [
+    {"naam": "links", "x": 5.10, "y": 3.93, "toelichting": "boven het rookkanaal van de keuken (besluit)"},
+    {"naam": "rechts", "x": 9.00, "y": 3.93, "toelichting": "boven de hoekhaard"}
+  ],
+  "schoorsteen_vorm": {"romp": 0.60, "kap": 0.75, "kap_bovenkant": 4.32, "plaat_dikte": 0.12, "opening": [0.32, 0.15], "pijp_diameter": 0.15, "rookopening": "onder de afdekplaat (besluit)", "pijp": "zinken pijp met kegelkapje, top +5,10 (p2; foto's suggereren langer: open vraag)"},
+
+  "sparingen": {
+    "bestand": "data/sparingen.json",
+    "eigenaar": "stap 09 (ramen) en stap 10 (buitendeuren) verfijnen dit bestand; stap 02/03 snijden de gaten uit de wanden op basis ervan",
+    "conventie": "gevel = voor | achter | links | rechts | erker_<n>. 'van'/'tot' = positie langs de gevel in INTERNE coordinaten (x voor voor/achter, y voor links/rechts; voor erkerzijden: afstand vanaf het eerste hoekpunt van die zijde). onderkant/bovenkant = z van de buitenkant van het kozijn."
+  },
+
+  "kleuren_srgb": {
+    "gevel": [0.94, 0.93, 0.89],
+    "kozijn": [0.96, 0.96, 0.94],
+    "hoekplank": [0.96, 0.96, 0.94],
+    "boeiboord": [0.16, 0.27, 0.20],
+    "achterdeur": [0.44, 0.46, 0.24],
+    "dak": [0.45, 0.46, 0.47],
+    "plint": [0.25, 0.24, 0.23],
+    "zink": [0.55, 0.57, 0.58],
+    "schoorsteen": [0.24, 0.20, 0.19],
+    "glas": [0.10, 0.13, 0.15, 0.45],
+    "vloerhout": [0.60, 0.46, 0.32],
+    "binnenwand": [0.92, 0.90, 0.84],
+    "plafond": [0.95, 0.94, 0.90],
+    "verandahout": [0.55, 0.44, 0.32],
+    "gras": [1.0, 1.0, 1.0],
+    "bosgrond": [1.0, 1.0, 1.0],
+    "toelichting": "kleuren zoals foto p5 (besluit 21-12-2026): creme gevels, witte kozijnen en hoekplanken, donkergroen boeiboord, groene achterdeur. Nieuwe materialen eerst in kern.MATERIALEN toevoegen."
+  },
+
+  "naamgeving": {
+    "hierarchie": "Sterkamp / {Terrein, Gebouw, Interieur} / onderdeel",
+    "node": "S<stap>_<Onderdeel>[_<Plek>][_<nr>], bijv. S07_Paal_03, S09_Raam_Voor_Links, S10_Deur_Keuken. S01 -> Terrein, S12-S15 en Ruimte_ -> Interieur, de rest -> Gebouw.",
+    "deuren": "elke deurvleugel een eigen node met de oorsprong in het scharnier (kern.Model.deur); extras: type, scharnier, blad_richting, open_naar, breedte, hoogte",
+    "ruimtes": "elke ruimte een lege node Ruimte_<Naam> met extras (type ruimte, naam, functie, vloerpolygoon) - stap 12/13"
+  },
+
+  "driehoekbudget": {
+    "totaal": 400000,
+    "per_stap": {"01": 60000, "02": 10000, "03": 10000, "04": 10000, "05": 20000, "06": 5000, "07": 40000, "08": 20000,
+                 "09": 60000, "10": 30000, "11": 60000, "12": 15000, "13": 25000, "14": 35000},
+    "toelichting": "Ommerschans eindigde op ca. 505k; hier lager houden. Overschrijding melden in het rapport."
+  },
+
+  "bronregistratie": {
+    "_toelichting": "Omrekening van pixels in de bronbestanden (bronnen/) naar interne meters. Schaal 1:100, 300 dpi = 118,1 px/m; per aanzicht passend gemaakt op de buitenmaat 13,37 x 7,86.",
+    "p1_plattegrond": {"bestand": "p1_plan_hut46_sterkamp_mei1933.jpg", "x": "(px - 447) / 118.4", "y": "(1492 - py) / 120.6",
+                       "let_op": "p1 is Hut 46 (1933): 13,40 x 8,03 zonder uitbouw; de indeling wijkt af van nr. 115"},
+    "p1_voorgevel": {"x": "(px - 444) / 118.55", "z": "(2400 - py) / 118.3", "maaiveld_py": 2453},
+    "p1_achtergevel": {"x": "13.37 - (px - 447) / 118.25", "z": "(3172 - py) / 118.3", "maaiveld_py": 3235, "let_op": "gezien van achteren: links in het beeld = rechts in het gebouw"},
+    "p1_zijgevel_links": {"positie_op_blad": "onderste zijgevel (veranda rechts in beeld)", "y": "7.86 - (px - 2524.5) / 120.2", "z": "(2402 - py) / 118.3"},
+    "p1_zijgevel_rechts": {"positie_op_blad": "bovenste zijgevel (veranda links in beeld)", "y": "(px - 2699.8) / 119.8", "z": "(1425 - py) / 118.3",
+                           "let_op": "vervangen door p2 gevel (latere situatie)"},
+    "p2_plattegrond": {"bestand": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png", "x": "(py - 1497.6) / 118.7", "y": "(px - 608.5) / 118.7",
+                       "let_op": "p2 is 90 graden gedraaid: boven = linkergevel, links = voorgevel (veranda), rechts = achterkant"},
+    "p2_gevel_rechts": {"y": "(px - 602.4) / 118.96", "z": "(1082 - py) / 118.7", "let_op": "dit is de rechterzijgevel: veranda links in beeld, erker rechts"},
+    "foto_p3_p4": "zwart-wit ansichtkaarten, voorzijde met veranda",
+    "foto_p5": "kleurenfoto genomen van rechtsachter: links in beeld de rechterzijgevel (x = 13,37, met klepraam), midden de achtergevel met uitbouw en erker, rechts in beeld het achterportiek met de groene keukendeur (x < 4,80)"
+  },
+
+  "spreadsheet": {
+    "url": "https://claude.ai/artifact/SgZ9Ue1joerQHTtV6RkarS",
+    "lezen": "Claude Docs connector: read met ref {object: node, id: e8ef34eb-f11c}, container {kind: project, id: cffa48c7-aa12-4cf1-b100-ff71b8f41baf}, engine workbook, payload {kind: readCells, sheet: Details, range: A1:I153}. Kolommen: Nr, Bouwstap, Plek, Detail, Maat, Bron, Zekerheid, Opmerking/vraag, Besluit.",
+    "regel": "Subagents lezen alleen; alleen de hoofdthread schrijft in de spreadsheet."
+  }
+}

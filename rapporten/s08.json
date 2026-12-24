@@ -1,0 +1,81 @@
+{
+ "stap": "08",
+ "titel": "Achterportiek",
+ "details": {
+  "138": {
+   "status": "aanname",
+   "toelichting": "trap in twee delen tegenover de keukendeur: deel 1 x 3,89-4,62 van y 8,99 naar 10,56 (5 treden, optrede 0,127, aantrede 0,315, helling 22 gr); bordes 0,73 x 1,04 op -0,76; deel 2 haaks (-x) over y 10,56-11,60 tot x 2,95 (2 treden, aantrede 0,315, helling 22 gr) op een stoepplaat -1,14; hekwerk langs de blauwe lijn en schuin naar de erker"
+  },
+  "139": {
+   "status": "gebouwd",
+   "toelichting": "plateau x 0,26-4,78, y 7,86-8,96, bovenkant 0: 9 vloerdelen langs de gevel, muurplaat, randbalk, 9 binten, kantplank; 5 palen 0,12 op x 0,46, 1,61, 2,69, 3,83, 4,68 op betonpoeren (maaiveld -1,07); hekwerk 1,00 hoog"
+  },
+  "140": {
+   "status": "gebouwd",
+   "toelichting": "steile trap tussen de voetpalen x 0,51-1,52 (hart), y 8,99-9,55: 4 open treden, 5 optreden van 0,211, aantrede 0,14, helling 56 gr; twee voetpalen (p2) met handregels aan beide kanten"
+  },
+  "141": {
+   "status": "andere stap",
+   "toelichting": "21-12-2026: luifel = dakoverstek (opdrachtgever). Overstek hoofddak 0,43 op +2,60 (stap 05); op p5 onderkant ca. +2,55 met de deur als maat. Geen aparte luifel gebouwd."
+  },
+  "142": {
+   "status": "niet",
+   "toelichting": "gemetselde stoep/treden op p5 zijn een latere vervanging (besluit); houten plateau gebouwd"
+  }
+ },
+ "aannames": [
+  {
+   "tekst": "paal op x 4,69 tegen de uitbouw niet zichtbaar op p2 (aanname, draagt de hoek van het plateau en is de trappaal van deel 1); palen 0,12 x 0,12 op betonpoeren 0,26 x 0,26 (bij de uitbouw x 4,59-4,79)",
+   "details": [
+    139
+   ]
+  },
+  {
+   "tekst": "vloerdelen evenwijdig aan de gevel (lijnen op p2), muurplaat tegen de gevel/plint; planken en balken in 'verandahout', palen en regels wit, handregel donkergroen (kleuren p5)",
+   "details": [
+    139
+   ]
+  },
+  {
+   "tekst": "hekwerk 1,00 m hoog (3 witte regels + groene handregel, zoals de veranda) waar het plateau ca. 1.07 m boven het maaiveld ligt; niet op p2 getekend",
+   "details": [
+    139,
+    138
+   ]
+  },
+  {
+   "tekst": "steile trap recht tegenover de deur A6 (x 0,40-1,28, volgens p5): voetpalen op de stippen van p2 (x 0,51 en 1,52), trapbomen ertussen; bovenpalen 0,46 en 1,61 van het plateau",
+   "details": [
+    140
+   ]
+  },
+  {
+   "tekst": "trap in twee delen: banden volgen de looppijlen op p2 (deel 1 hart x 4,37, deel 2 hart y 11,1), de stippellijn y 10,54 en de blauwe dubbele lijn y 11,64; bordes in de hoek; gelijke optrede en aantrede over beide delen (besluit), voet daardoor op x ca. 2,95 i.p.v. het einde van de blauwe lijn (3,13); de blauwe lijn is gelezen als hekwerk aan de achterzijde van deel 2, met het schuine stuk naar de erker",
+   "details": [
+    138
+   ]
+  },
+  {
+   "tekst": "trapvoeten op betonnen stoepplaten (0,05 boven maaiveld)",
+   "details": [
+    138,
+    140
+   ]
+  }
+ ],
+ "onderdelen": [
+  "S08_Plateau_Vloer",
+  "S08_Plateau_Balklaag",
+  "S08_Plateau_Kantplank",
+  "S08_SteileTrap_Treden",
+  "S08_SteileTrap_Bomen",
+  "S08_Trap_Treden",
+  "S08_Trap_Bomen",
+  "S08_Bordes",
+  "S08_Palen",
+  "S08_Poeren",
+  "S08_Hekwerk_Regels",
+  "S08_Hekwerk_Handregel"
+ ],
+ "driehoeken": 1452
+}

@@ -1,0 +1,77 @@
+{
+ "stap": "04",
+ "titel": "Onderbouw en plint",
+ "details": {
+  "43": {
+   "status": "gebouwd",
+   "toelichting": "plint rondom van -0,10 (onderkant gevel) tot 0,15 onder het maaiveld; zichtbaar hoog: voorgevel 0,45 (tot maaiveld -0,55), achterhoeken 0,91, eind uitbouw 1,06; onderkant volgt kern.maaiveld_z. Steens (0,21), buitenkant gelijk met de buitenkant van de gevel. Let op: de zichtbare plint aan de voorkant (0,45) valt net onder de bandbreedte 0,47-0,55 van dit detail, omdat de gevel volgens de afspraken tot -0,10 doorloopt (p1: P tot ca. -0,46; p2: P tot -0,55, beide gemeten vanaf P)"
+  },
+  "44": {
+   "status": "gebouwd",
+   "toelichting": "baksteen, donker geverfd (besluit): materiaal 'plint' (baksteentextuur, metrische UV)"
+  },
+  "45": {
+   "status": "aanname",
+   "toelichting": "9 gietijzeren roosters 0,215 x 0,135 met 4 staande sleuven, in een nis van 0,06, bovenkant -0,155: Voor_Links (voor x = 2,15); Voor_Rechts (voor x = 11,32); Links_Voor (links y = 2,08); Links_WC (links y = 4,11); Links_Achter (links y = 7,06); Rechts_Voor (rechts y = 0,54); Achter_Links (achter x = 1,65); Achter_Keuken (achter x = 3,60); Achter_Rechts (achter x = 10,51). Geen roosters achter de veranda (onzichtbaar, stap 07), in de uitbouwwanden en onder R2/R3/A1 (p5 toont daar geen). Rechterzijgevel volgens p5: rooster bij de voorhoek (y 0,43-0,65). 21-12-2026: geen kruipluik (opdrachtgever)"
+  },
+  "46": {
+   "status": "gebouwd",
+   "toelichting": "de horizontale lijnen onder P in p2 (afstand ca. 0,07) gelezen als lagen metselwerk, niet als beschot (beschot erboven ca. 0,12): plint van baksteen tot het maaiveld, ook langs de uitbouw"
+  },
+  "131": {
+   "status": "gebouwd",
+   "toelichting": "onderbouw erker: doorlopende donkere steenlaag -0,10/-0,205, wit beschot van 3 planken tot -0,82, witte waterslag -0,785/-0,84 (onderregel p2 op -0,84), daaronder gemetselde plint tot het maaiveld (ca. -1,25)"
+  },
+  "132": {
+   "status": "deels",
+   "toelichting": "beschot en gemetselde plint onder de erker volgen de 5 erkerzijden (verstek op de hoeken); steenlaag, beschot en waterslag eindigen schuin in het vlak van de uitbouwwanden (x 4,80 / 8,57); de witte borstwering boven P is gevelbeschot van stap 11"
+  }
+ },
+ "aannames": [
+  {
+   "tekst": "plint steens (0,21) en 0,15 onder het maaiveld; buitenkant gelijk met de buitenkant van de gevel, zodat het gevelbeschot van stap 11 er iets overheen steekt (p5: geen waterslag of afdeklijst tussen gevel en plint)",
+   "details": [
+    43,
+    44
+   ]
+  },
+  {
+   "tekst": "onderbouw erker: p2 tekent panelen met een onderregel op -0,84; p5 toont drie liggende planken (ca. 0,18-0,19) op een donkere band. Gebouwd: band 0,105, 3 planken van 0,20 (potdekselwerk) en een waterslag op -0,84 (p2-maat aangehouden)",
+   "details": [
+    131,
+    132
+   ]
+  },
+  {
+   "tekst": "donkere band onder de erkergevel gelezen als doorlopende steenlaag (p5: zelfde steen en hoogte als de bovenkant van de plint langs de uitbouw), materiaal 'plint'",
+   "details": [
+    131,
+    132
+   ]
+  },
+  {
+   "tekst": "roosterplekken: waar p5 een rooster toont is dat gevolgd, elders een rooster onder elk raam (besluit 45); posities rekenen mee met data/sparingen.json",
+   "details": [
+    45
+   ]
+  }
+ ],
+ "onderdelen": [
+  "S04_Plint",
+  "S04_Erker_Plint",
+  "S04_Erker_Steenlaag",
+  "S04_Erker_Beschot",
+  "S04_Erker_Waterslag",
+  "S04_Rooster_Holtes",
+  "S04_Rooster_Voor_Links",
+  "S04_Rooster_Voor_Rechts",
+  "S04_Rooster_Links_Voor",
+  "S04_Rooster_Links_WC",
+  "S04_Rooster_Links_Achter",
+  "S04_Rooster_Rechts_Voor",
+  "S04_Rooster_Achter_Links",
+  "S04_Rooster_Achter_Keuken",
+  "S04_Rooster_Achter_Rechts"
+ ],
+ "driehoeken": 1462
+}

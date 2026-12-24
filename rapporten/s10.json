@@ -1,0 +1,102 @@
+{
+ "stap": "10",
+ "titel": "Buitendeuren",
+ "details": {
+  "52": {
+   "status": "gebouwd",
+   "toelichting": "dubbele voordeur in V3 (5.85-7.53), vleugels 0.77 x 2.18: glas boven (onderkant 0,87 = onderkant glas van de pui-ramen, zoals p1 en p3), verdiept paneel met 2 regels onder (p1); wit; elke vleugel een eigen node met scharnier"
+  },
+  "53": {
+   "status": "gebouwd",
+   "toelichting": "raam V2, dubbele deur V3 en raam V4 vormen een doorlopende pui van 4,40 tot 8,95 (p2-plattegrond, past op p4); hoogtes p1"
+  },
+  "55": {
+   "status": "gebouwd",
+   "toelichting": "glasdeur met glas boven, dicht paneel onder en een klink (zwart beslag, buiten en binnen, op 1,05) aan de middenstijl van de linker vleugel (p3)"
+  },
+  "58": {
+   "status": "aanname",
+   "toelichting": "naambordje 0,50 x 0,13 boven de voordeur (op ca. +2,36), wit met onleesbare donkere tekst (p3/p4)"
+  },
+  "63": {
+   "status": "gebouwd",
+   "toelichting": "keukendeur A4 (3.95-4.77): 3 ruiten boven elkaar, paneel met regels onder (p1), groen; smal raam A5 met 3 ruiten ernaast (stap 09); ligt tegenover deel 1 van de trap"
+  },
+  "64": {
+   "status": "gebouwd",
+   "toelichting": "deur kamer linksachter A6 (0.44-1.29), zelfde type als de keukendeur, bij de hoek (p5, besluit); smal raam A7 ernaast"
+  },
+  "66": {
+   "status": "gebouwd",
+   "toelichting": "groene achterdeur met glas boven en wit kozijn (p5) = A6; smal raam A7 met vitrage ernaast; de 'luifel' is het dakoverstek (besluit, stap 05/08)"
+  },
+  "54": {
+   "status": "gebouwd",
+   "toelichting": "deurkozijnen 0,067 breed met buitenaanslag en hardhouten drempel (wit), buitenvlak 0,035 buiten de wand"
+  }
+ },
+ "aannames": [
+  {
+   "tekst": "alle buitendeuren draaien naar binnen: de voordeur volgens p4 (rechter vleugel naar binnen open); de achterdeuren naar analogie (naar buiten zou op het plateau ook passen - open vraag); scharnieren: voordeur aan de buitenstijlen, A4 aan de uitbouwkant, A6 aan de hoekkant",
+   "details": [
+    52,
+    63,
+    64
+   ]
+  },
+  {
+   "tekst": "dubbele voordeur: linker vleugel actief (klink, p3); rechter vleugel passief met knop, kantschuiven boven en onder en de aanslaglat buiten over de naad",
+   "details": [
+    52,
+    55
+   ]
+  },
+  {
+   "tekst": "keukendeur A4 groen zoals de deur op p5 (A6): A4 is op geen foto te zien; extrapolatie van detail 66",
+   "details": [
+    63,
+    66
+   ]
+  },
+  {
+   "tekst": "deurbladen 0,04 dik; stijlen 0,095-0,105; klink op 1,05; drempel 0,025 boven de vloer",
+   "details": [
+    52,
+    55,
+    63
+   ]
+  },
+  {
+   "tekst": "voordeur wit zoals de kozijnen (p3/p4 zwart-wit: even licht als de kozijnen)",
+   "details": [
+    52
+   ]
+  },
+  {
+   "tekst": "p5: het metalen beslag aan de hoekkant van de groene deur gelezen als scharnier/overslag; deur toch naar binnen draaiend gebouwd",
+   "details": [
+    66
+   ]
+  }
+ ],
+ "onderdelen": [
+  "S10_Deurkozijn_Voor",
+  "S10_Deur_Voor_Links",
+  "S10_Deur_Voor_Links_Glas",
+  "S10_Deur_Voor_Links_Beslag",
+  "S10_Deur_Voor_Rechts",
+  "S10_Deur_Voor_Rechts_Glas",
+  "S10_Deur_Voor_Rechts_Beslag",
+  "S10_Naambord",
+  "S10_Naambord_Tekst",
+  "S10_Deurkozijn_Keuken",
+  "S10_Deur_Keuken",
+  "S10_Deur_Keuken_Glas",
+  "S10_Deur_Keuken_Beslag",
+  "S10_Deurkozijn_Kamer_Linksachter",
+  "S10_Deur_Kamer_Linksachter",
+  "S10_Deur_Kamer_Linksachter_Glas",
+  "S10_Deur_Kamer_Linksachter_Beslag"
+ ],
+ "driehoeken": 1860
+}

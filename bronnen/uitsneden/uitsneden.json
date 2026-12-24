@@ -1,0 +1,17 @@
+{
+  "p2_plattegrond_gedraaid_lezing.jpg": {
+    "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+    "uitsnede_px": {"x": 250, "y": 1450, "breedte": 1900, "hoogte": 1850},
+    "daarna": "90 graden tegen de klok in gedraaid (veranda onderaan); rode labels = interpretatie van de symbolen",
+    "schaal": "1:100, ca. 118 px per meter"
+  },
+  "p2_achterportiek_trappen.jpg": {
+    "bron": "p2_plattegrond_gedraaid_lezing.jpg zonder labels (dezelfde gedraaide uitsnede)",
+    "uitsnede_px_in_gedraaid_beeld": {"x": 0, "y": 100, "breedte": 680, "hoogte": 560},
+    "daarna": "grijs, contrast verhoogd, 150% vergroot (ca. 177 px per meter); rode labels = lezing achterportiek en trappen"
+  },
+  "open_vragen_symbool_schoorsteen.jpg": {
+    "bron": "A: p2 gedraaid, x 380 y 120 (420x480), 150%; B: p1 voorgevel, linker schoorsteen, 300%; C: p5 erkerdak",
+    "daarna": "samengevoegd voor de open vragen van 21-12-2026"
+  }
+}

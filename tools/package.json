@@ -1,0 +1,9 @@
+{
+  "name": "sterkamp-tools",
+  "private": true,
+  "description": "Hulpmiddelen voor optimalisatie en validatie van het GLB",
+  "dependencies": {
+    "@gltf-transform/cli": "4.5.1",
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}

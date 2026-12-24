@@ -1,0 +1,59 @@
+{
+ "stap": "12",
+ "titel": "Indeling nr. 115",
+ "details": {
+  "143": {
+   "status": "gebouwd",
+   "toelichting": "Ruimte_Kamer_Linksvoor 4,00 x 3,39 met deur naar de gang; bedden, wastafel en kast in stap 14 (plek vrijgehouden)"
+  },
+  "144": {
+   "status": "gebouwd",
+   "toelichting": "Ruimte_WC 1,20 x 1,00 in de gang links, deur vanuit de gang; fonteintje stap 14"
+  },
+  "145": {
+   "status": "gebouwd",
+   "toelichting": "Ruimte_Kamer_Linksachter 2,30 x 3,10 (plek inbouwkast x 1,88-2,40, y 5,64-6,86 in de extras) en Ruimte_Keuken 2,42 x 3,10 (aanrecht langs de tussenwand vrij van deuren); inrichting stap 14"
+  },
+  "146": {
+   "status": "gebouwd",
+   "toelichting": "Ruimte_Kamer_Rechtsvoor 4,00 x 4,50; deuren vrij van de bedden op p2"
+  },
+  "147": {
+   "status": "gebouwd",
+   "toelichting": "rechtsachter: Kamer rechtsachter 2,43 x 3,08 (plek kast 120 in de extras), Portaal 1,20 x 1,97 met Douchehoek 1,20 x 1,11, Badkamer (tobbe) 1,01 x 2,07 en WC rechts 1,01 x 0,93, elk met eigen deur vanuit het portaal (p2 streepjes)"
+  },
+  "148": {
+   "status": "andere stap",
+   "toelichting": "hoekhaard: stap 14; de hoek x 8,47-9,19 / y 3,8-4,60 van de woonkamer is vrij gehouden (geen wand of deur)"
+  },
+  "150": {
+   "status": "gebouwd",
+   "toelichting": "elke deuropening in stap 13 ligt op een dwarsstreepje van p2 (hart afgemeten)"
+  }
+ },
+ "aannames": [
+  {
+   "tekst": "ruimtes = vrije vloer tussen gevels en binnenwanden; de polygonen volgen dus exact de wanden van stap 13",
+   "details": [
+    143,
+    145,
+    146,
+    147
+   ]
+  },
+  {
+   "tekst": "de dunne lijn dwars door het portaal (p2, y 6,65) scheidt een douchehoek met putje en twee kranen af; geen wand, alleen een eigen ruimte-node",
+   "details": [
+    147
+   ]
+  },
+  {
+   "tekst": "rechterstrook (x 12,26-13,27): dubbele lijn op y 5,65 = wand tussen WC (voor) en badkamer met tobbe (achter); p1 had hier twee kleine ruimtes 1,00 en 1,10",
+   "details": [
+    147
+   ]
+  }
+ ],
+ "onderdelen": [],
+ "driehoeken": 0
+}

@@ -1,0 +1,101 @@
+{
+ "stap": "11",
+ "uitsneden": [
+  {
+   "bestand": "s11_p5_achtergevel_planken.jpg",
+   "bron": "p5_foto_conferentiewoning_later_kleur.jpg",
+   "pixelvak": [
+    300,
+    330,
+    800,
+    630
+   ],
+   "bewerking": "uitsnede, 2x vergroot (Lanczos)",
+   "toelichting": "p5 achtergevel (A1/A2) en rechterzijgevel: liggend potdekselwerk, planklijnen om de ca. 17 px op 253 px wandhoogte (plint -0,10 tot overstek +2,60) = ca. 0,18 m; rechterzijgevel ca. 0,175 m; creme geschilderd"
+  },
+  {
+   "bestand": "s11_p5_erker_borstwering.jpg",
+   "bron": "p5_foto_conferentiewoning_later_kleur.jpg",
+   "pixelvak": [
+    760,
+    280,
+    1380,
+    720
+   ],
+   "bewerking": "uitsnede, 2x vergroot (Lanczos)",
+   "toelichting": "p5 erker: planken lopen onder de ramen om de vijf knikken door (geen hoekplanken; hoekstijlen van de kozijnen), smalle strook beschot boven de ramen tot de goot, waterdorpel boven de borstwering"
+  },
+  {
+   "bestand": "s11_p5_hoek_rechtsachter.jpg",
+   "bron": "p5_foto_conferentiewoning_later_kleur.jpg",
+   "pixelvak": [
+    280,
+    340,
+    370,
+    620
+   ],
+   "bewerking": "uitsnede, 4x vergroot (Lanczos)",
+   "toelichting": "p5 hoek rechtsachter (x 13,37 / y 7,86): smalle lichte verticale strook op de hoek (hoekplank), planklagen lopen om de hoek door"
+  },
+  {
+   "bestand": "s11_p5_hoek_linksachter.jpg",
+   "bron": "p5_foto_conferentiewoning_later_kleur.jpg",
+   "pixelvak": [
+    1290,
+    380,
+    1380,
+    620
+   ],
+   "bewerking": "uitsnede, 4x vergroot (Lanczos)",
+   "toelichting": "p5 hoek linksachter naast de groene keukendeur: lichte verticale hoekafwerking en planklagen"
+  },
+  {
+   "bestand": "s11_p3_voorgevel_planken.jpg",
+   "bron": "p3_foto_conferentiewoning_ansichtkaart_a.jpg",
+   "pixelvak": [
+    640,
+    480,
+    1060,
+    800
+   ],
+   "bewerking": "uitsnede, 3x vergroot (Lanczos)",
+   "toelichting": "p3 voorgevel rechts van de veranda en onder de veranda: liggende planken met schaduwlijnen, kozijnen en waterdorpel steken voor de bekleding uit"
+  },
+  {
+   "bestand": "s11_p4_voorgevel_rechts.jpg",
+   "bron": "p4_foto_conferentiewoning_ansichtkaart_b.jpg",
+   "pixelvak": [
+    880,
+    470,
+    1250,
+    760
+   ],
+   "bewerking": "uitsnede, 3x vergroot (Lanczos)",
+   "toelichting": "p4 voorgevel rechts (raam V5): liggende planken met schaduwlijnen tot op de plint, kozijn en waterdorpel voor de bekleding; de hoek rechtsvoor zelf zit achter de boom"
+  },
+  {
+   "bestand": "s11_p2_gevel_beschotlijnen.jpg",
+   "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+   "pixelvak": [
+    540,
+    720,
+    900,
+    1110
+   ],
+   "bewerking": "uitsnede, 3x vergroot (Lanczos)",
+   "toelichting": "p2 rechterzijgevel voorste deel: horizontale beschotlijnen om de ca. 19-22 px (0,16-0,19 m)"
+  },
+  {
+   "bestand": "s11_p1_voorgevel_zonder_beschot.jpg",
+   "bron": "p1_plan_hut46_sterkamp_mei1933.jpg",
+   "pixelvak": [
+    380,
+    2040,
+    1000,
+    2470
+   ],
+   "bewerking": "uitsnede, 2x vergroot (Lanczos)",
+   "toelichting": "p1 voorgevel links (1933): geen bekleding en geen hoekplanken getekend (sheet detail 40: niet op p1)"
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "stap": "13",
+ "titel": "Binnenwanden en -deuren",
+ "details": {
+  "17": {
+   "status": "gebouwd",
+   "toelichting": "dwarsstreepjes gelezen als deuropeningen (p1 en p2); 12 binnendeuren"
+  },
+  "16": {
+   "status": "gebouwd",
+   "toelichting": "binnenwanden 0,08 dik, van 0 tot het plafond +2,50"
+  },
+  "126": {
+   "status": "aanname",
+   "toelichting": "plafond +2,50 in het hoofdgebouw (afspraken); uitbouw en erker +2,80 vanwege de bovenlichten tot +2,66; latei op de plek van de oude achtergevel"
+  },
+  "93": {
+   "status": "gebouwd",
+   "toelichting": "woonkamer voorin 5,01 breed (x 4,18-9,19), alkoof x 4,98-8,39 (3,41, p2); de alkoofwanden springen 8 cm in t.o.v. de uitbouw en eindigen met een kopse kant op de gevellijn"
+  },
+  "95": {
+   "status": "gebouwd",
+   "toelichting": "deur woonkamer - gang links, draait naar de gang (scharnier voorzijde)"
+  },
+  "96": {
+   "status": "gebouwd",
+   "toelichting": "deur woonkamer - kamer rechtsvoor, draait de kamer in, vrij van de bedden"
+  },
+  "97": {
+   "status": "gebouwd",
+   "toelichting": "deur alkoof - kamer rechtsachter, draait de kamer in"
+  },
+  "99": {
+   "status": "gebouwd",
+   "toelichting": "keuken 2,42 x 3,10 (p1 2,40 x 3,10); deur naar de gang en naar de kamer linksachter"
+  },
+  "105": {
+   "status": "gebouwd",
+   "toelichting": "kamer linksachter 2,30 x 3,10"
+  },
+  "106": {
+   "status": "gebouwd",
+   "toelichting": "deur kamer linksachter - keuken (p2 y 5,14), draait de keuken in, vrij van het aanrecht"
+  },
+  "107": {
+   "status": "gebouwd",
+   "toelichting": "deur gang - kamer linksachter, scharnier links (vrij van de keukendeur)"
+  },
+  "108": {
+   "status": "gebouwd",
+   "toelichting": "gangetje 2,72 x 1,01 met vijf deuren (woonkamer, WC, keuken, twee kamers)"
+  },
+  "109": {
+   "status": "gebouwd",
+   "toelichting": "WC 1,20 x 1,01, deur 0,80 vanuit de gang, draait naar de gang (p1)"
+  },
+  "110": {
+   "status": "gebouwd",
+   "toelichting": "kamer linksvoor 4,00 x 3,39"
+  },
+  "113": {
+   "status": "gebouwd",
+   "toelichting": "deur gang - kamer linksvoor tussen de bedden van p2 (x 2,25-3,09)"
+  },
+  "114": {
+   "status": "gebouwd",
+   "toelichting": "kamer rechtsvoor 4,00 x 4,50"
+  },
+  "117": {
+   "status": "gebouwd",
+   "toelichting": "deur kamer rechtsvoor - portaal (p2 x 11,37), draait naar de kamer zoals de draaicirkel van p1"
+  },
+  "118": {
+   "status": "gebouwd",
+   "toelichting": "kamer rechtsachter 2,43 x 3,08 (p1 2,43 x 3,10)"
+  },
+  "121": {
+   "status": "gebouwd",
+   "toelichting": "deur portaal - kamer rechtsachter, draait de kamer in (draaicirkel p1)"
+  },
+  "122": {
+   "status": "gebouwd",
+   "toelichting": "portaal 1,20 x 1,97 plus douchehoek 1,20 x 1,11 (p2)"
+  },
+  "123": {
+   "status": "niet",
+   "toelichting": "vervalt (besluit): indeling volgens nr. 115"
+  },
+  "124": {
+   "status": "niet",
+   "toelichting": "vervalt (besluit); p2: badkamer met tobbe en WC, elk met een deur vanuit het portaal"
+  },
+  "125": {
+   "status": "niet",
+   "toelichting": "vervalt (besluit)"
+  },
+  "103": {
+   "status": "andere stap",
+   "toelichting": "uitstekend blokje (rookkanaal) aan het eind van de keukenwand: stap 06/14"
+  }
+ },
+ "aannames": [
+  {
+   "tekst": "alkoofwanden volgens p2 (besluit hoofdthread): x 4,90-4,98 en 8,39-8,47, vlak met de binnenkant van de uitbouwwanden; sprong van 8 cm bij de gevellijn y 7,86 met kopse kant",
+   "details": [
+    93,
+    99,
+    118
+   ]
+  },
+  {
+   "tekst": "wanden en plafonds overlappen 2 mm met gevels, latei en elkaar (geen haarscheuren)",
+   "details": [
+    16
+   ]
+  },
+  {
+   "tekst": "wandposities: hartlijnen afgemeten op p2, afgerond op de kamermaten van p1 (4,00 / 3,40 / 1,20 / 2,30 / 4,50 / 1,20 / 1,01)",
+   "details": [
+    16,
+    108,
+    109,
+    110,
+    114,
+    122
+   ]
+  },
+  {
+   "tekst": "deuropeningen 0,83 (blad 0,72), WC/badkamer/WC rechts 0,80 (blad 0,69); ruwe opening 2,10, blad 2,04; hart op het p2-streepje (badkamer 3 cm en WC rechts 4,5 cm verschoven zodat het lijstwerk vrij is)",
+   "details": [
+    17,
+    150
+   ]
+  },
+  {
+   "tekst": "draairichting: naar de kamer toe, scharnier aan de kant waar het open blad niets blokkeert; beide WC-deuren draaien naar buiten (WC links naar de gang zoals p1; WC rechts naar het portaal, laat daar 0.51 vrij); deur woonkamer-gang links draait naar de gang",
+   "details": [
+    17
+   ]
+  },
+  {
+   "tekst": "paneeldeuren met 2 panelen, licht creme; witte kozijnen met lijstwerk; zwarte klink met schild (geen bron voor het binnenwerk)",
+   "details": [
+    17
+   ]
+  },
+  {
+   "tekst": "p2 tekent in de wand keuken/woonkamer (y 6,71-7,21) een raampje: gebouwd als open doorgeefluik z 0,95-1,55 met kozijn en vensterbank",
+   "details": [
+    99
+   ]
+  },
+  {
+   "tekst": "plafond uitbouw/erker op +2,80 in plaats van +2,50: een plafond op +2,50 zou door de bovenlichten van de erker (tot +2,66) snijden",
+   "details": [
+    126
+   ]
+  },
+  {
+   "tekst": "plinten 0,08 hoog, 0,015 dik, donker gebeitst; ook langs de binnenkant van de gevels",
+   "details": []
+  }
+ ],
+ "onderdelen": [
+  "S13_Binnenwanden",
+  "S13_Binnenkozijnen",
+  "S13_Deur_Gang_Links",
+  "S13_Klink_Gang_Links",
+  "S13_Deur_WC",
+  "S13_Klink_WC",
+  "S13_Deur_Kamer_Linksvoor",
+  "S13_Klink_Kamer_Linksvoor",
+  "S13_Deur_Kamer_Linksachter",
+  "S13_Klink_Kamer_Linksachter",
+  "S13_Deur_Keuken",
+  "S13_Klink_Keuken",
+  "S13_Deur_Kamer_Linksachter_Keuken",
+  "S13_Klink_Kamer_Linksachter_Keuken",
+  "S13_Deur_Kamer_Rechtsvoor",
+  "S13_Klink_Kamer_Rechtsvoor",
+  "S13_Deur_Kamer_Rechtsachter",
+  "S13_Klink_Kamer_Rechtsachter",
+  "S13_Deur_Portaal",
+  "S13_Klink_Portaal",
+  "S13_Deur_Kamer_Rechtsachter_Portaal",
+  "S13_Klink_Kamer_Rechtsachter_Portaal",
+  "S13_Deur_Badkamer",
+  "S13_Klink_Badkamer",
+  "S13_Deur_WC_Rechts",
+  "S13_Klink_WC_Rechts",
+  "S13_Plafond",
+  "S13_Plinten"
+ ],
+ "driehoeken": 6016
+}

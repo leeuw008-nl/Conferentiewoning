@@ -1,0 +1,35 @@
+{
+ "s06_p1_voorgevel_schoorstenen.jpg": {
+  "bron": "p1_plan_hut46_sterkamp_mei1933.jpg",
+  "uitsnede_px": {
+   "x": 850,
+   "y": 1780,
+   "breedte": 850,
+   "hoogte": 280
+  },
+  "bewerking": "200% vergroot",
+  "toelichting": "beide schoorstenen in de voorgevel p1: romp 0,56, kraag 0,75 x 0,13, rechthoekje 0,32 x 0,17 direct onder de plaat; bovenkant plaat 0,59 boven de nok; linker op x 4,38, rechter op 8,89"
+ },
+ "s06_p2_schoorsteen_pijp.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "uitsnede_px": {
+   "x": 900,
+   "y": 380,
+   "breedte": 350,
+   "hoogte": 340
+  },
+  "bewerking": "300% vergroot",
+  "toelichting": "rechterzijgevel p2: romp 0,57 breed, schuine top, dunne pijp met haakje/kapje tot +-1,3 boven de nok (registratie: +5,0)"
+ },
+ "s06_p5_schoorsteen_pijp.jpg": {
+  "bron": "p5_foto_conferentiewoning_later_kleur.jpg",
+  "uitsnede_px": {
+   "x": 550,
+   "y": 90,
+   "breedte": 100,
+   "hoogte": 210
+  },
+  "bewerking": "400% vergroot, contrast 1,5",
+  "toelichting": "rechter schoorsteen vanaf rechtsachter: lage donkere gemetselde romp, metalen pijp +-0,15 diam., +-1,3 lang, verbreding (kapje) bovenaan"
+ }
+}

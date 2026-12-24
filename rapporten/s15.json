@@ -1,0 +1,21 @@
+{
+ "stap": "15",
+ "titel": "Niet bouwkundig",
+ "details": {
+  "92": {
+   "status": "niet",
+   "toelichting": "losse tafel met kleed en stoelen voor de veranda (p4): besluit 21-12-2026, niet in het model"
+  },
+  "151": {
+   "status": "niet",
+   "toelichting": "mos/groene aanslag en bladeren (p5): besluit 21-12-2026, gebouw netjes onderhouden"
+  },
+  "152": {
+   "status": "niet",
+   "toelichting": "kamerplant achter het erkerraam (p5): besluit 21-12-2026, niet in het model"
+  }
+ },
+ "aannames": [],
+ "onderdelen": [],
+ "driehoeken": 0
+}

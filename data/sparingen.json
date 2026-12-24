@@ -1,0 +1,371 @@
+{
+ "_toelichting": "Sparingen in de gevels (buitenkant kozijn). Conventie: zie afspraken.json -> sparingen. Versie 2 (stap 09/10, 21-12-2026), gemaakt met scripts/meet_sparingen.py; eigenaar: stap 09/10. 'wijziging' = afwijking van de eerste opzet, met bron.",
+ "sparingen": [
+  {
+   "id": "V1",
+   "gevel": "voor",
+   "type": "raam",
+   "van": 1.129,
+   "tot": 3.167,
+   "onderkant": 0.744,
+   "bovenkant": 2.274,
+   "details": [
+    49
+   ],
+   "omschrijving": "raam kamer linksvoor: 2 vleugels, grote ruiten zonder roeden",
+   "opmerking": "p2 plattegrond 1,10-3,08 (verschil < 0,09; p1-gevel aangehouden)",
+   "bron": "p1_voor px 577.9-819.4, py 2131-2312"
+  },
+  {
+   "id": "V2",
+   "gevel": "voor",
+   "type": "raam",
+   "van": 4.4,
+   "tot": 5.85,
+   "onderkant": 0.744,
+   "bovenkant": 2.274,
+   "details": [
+    51,
+    53,
+    56,
+    57
+   ],
+   "omschrijving": "pui woonkamer: raam links van de deuren, 2 vleugels zonder roeden",
+   "opmerking": "besluit: indeling volgens de foto's. p4 toont links van de deur 'drie smalle vakken' = de twee vleugels van dit raam plus het glas van de linker deurvleugel; de rechter deurvleugel staat open. De p2-plattegrond (stijlen op 4,40 / 5,13 / 5,85) past precies op p4.",
+   "bron": "x: p2_plan py 2019.9-2192.0 (stijlen 4,40-5,13-5,85); z: p1_voor py 2131-2312",
+   "wijziging": "oud 4,345-5,906 (p1) -> nieuw 4,40-5,85 (p2 plattegrond, bevestigd met p4)"
+  },
+  {
+   "id": "V3",
+   "gevel": "voor",
+   "type": "deur",
+   "van": 5.85,
+   "tot": 7.53,
+   "onderkant": 0.0,
+   "bovenkant": 2.274,
+   "details": [
+    52,
+    53,
+    55
+   ],
+   "omschrijving": "pui woonkamer: dubbele glasdeur (voordeur), glas boven, paneel met regels onder",
+   "opmerking": "p3: linker vleugel dicht met klink aan de middenstijl; p4: rechter vleugel staat naar binnen open",
+   "bron": "x: p2_plan py 2192.0-2391.4 (stijlen 5,85 en 7,53); z: p1_voor py 2131-vloer",
+   "wijziging": "oud 5,906-7,528 (p1) -> nieuw 5,85-7,53 (p2 plattegrond, p4)"
+  },
+  {
+   "id": "V4",
+   "gevel": "voor",
+   "type": "raam",
+   "van": 7.53,
+   "tot": 8.95,
+   "onderkant": 0.744,
+   "bovenkant": 2.274,
+   "details": [
+    51,
+    53,
+    56
+   ],
+   "omschrijving": "pui woonkamer: raam rechts van de deuren, 2 vleugels zonder roeden",
+   "opmerking": "p2 plattegrond stijlen 7,53 / 8,28 / 8,95; p4 bevestigt het rechter eind bij ca. 8,95",
+   "bron": "x: p2_plan py 2391.4-2560.0; z: p1_voor py 2131-2312",
+   "wijziging": "oud 7,528-9,117 (p1) -> nieuw 7,53-8,95 (p2 plattegrond, p4)"
+  },
+  {
+   "id": "V5",
+   "gevel": "voor",
+   "type": "raam",
+   "van": 10.309,
+   "tot": 12.331,
+   "onderkant": 0.744,
+   "bovenkant": 2.274,
+   "details": [
+    50
+   ],
+   "omschrijving": "raam kamer rechtsvoor: 2 vleugels, grote ruiten zonder roeden",
+   "opmerking": "p2 plattegrond 10,26-12,25 (verschil < 0,09; p1-gevel aangehouden)",
+   "bron": "p1_voor px 1666.1-1905.8, py 2131-2312"
+  },
+  {
+   "id": "A1",
+   "gevel": "achter",
+   "type": "raam",
+   "van": 11.1,
+   "tot": 12.04,
+   "onderkant": 1.505,
+   "bovenkant": 2.164,
+   "details": [
+    60,
+    65
+   ],
+   "omschrijving": "laag liggend raam, 2 ruiten naast elkaar (rechtsachter)",
+   "opmerking": "p1 tekent een raam van 2,18 breed over beide kleine ruimtes; p2 (nr. 115) tekent 11,10-12,04 en op p5 is het liggende raam duidelijk smaller dan het dubbele raam ernaast. Bovenkant gelijk aan de andere ramen in de achtergevel (p5).",
+   "bron": "x: p2_plan py 2815.2-2926.7 (stijlen 11,13 / 12,02); z: p1_achter py 2916-2994",
+   "wijziging": "oud 10,978-13,156 / z 1,505-2,198 (p1) -> nieuw 11,10-12,04 / z 1,505-2,164 (p2, p5)"
+  },
+  {
+   "id": "A2",
+   "gevel": "achter",
+   "type": "raam",
+   "van": 8.901,
+   "tot": 10.379,
+   "onderkant": 0.642,
+   "bovenkant": 2.164,
+   "details": [
+    61,
+    65
+   ],
+   "omschrijving": "dubbel raam kamer rechtsachter, 2 vleugels x 3 ruiten",
+   "opmerking": "p5: hoog dubbel raam met oranje gordijn links en vitrage rechts",
+   "bron": "x: p2_plan py 2554.1-2729.6 (stijlen 8,90 / 10,37); z: p1_achter py 2916-3096",
+   "wijziging": "oud 8,766-10,406 (p1) -> nieuw 8,90-10,38 (p2 plattegrond)"
+  },
+  {
+   "id": "A4",
+   "gevel": "achter",
+   "type": "deur",
+   "van": 3.95,
+   "tot": 4.77,
+   "onderkant": 0.0,
+   "bovenkant": 2.164,
+   "details": [
+    63,
+    66
+   ],
+   "omschrijving": "keukendeur, 3 ruiten boven, paneel onder; groen (p5)",
+   "opmerking": "p2: deur 4,00-4,82 direct tegen de linker uitbouwwand (p2 tekent die wand ca. 0,05 te ver naar rechts); 0,03 vrij gehouden voor de gevelbekleding van de uitbouwwand. Ligt tegenover deel 1 van de trap (stap 08, x 3,85-4,70).",
+   "bron": "x: p2_plan py 1966.5-2063.8 (stijlen 3,98-4,02 / 4,80); z: p1_achter py 2916-vloer",
+   "wijziging": "oud 3,696-4,641 (p1) -> nieuw 3,95-4,77 (p2 plattegrond, besluit: tegenover trap deel 1)"
+  },
+  {
+   "id": "A5",
+   "gevel": "achter",
+   "type": "raam",
+   "van": 3.24,
+   "tot": 3.95,
+   "onderkant": 0.651,
+   "bovenkant": 2.164,
+   "details": [
+    63
+   ],
+   "omschrijving": "smal raam naast de keukendeur, 1 vleugel x 3 ruiten",
+   "opmerking": "p2 stijlen 3,26-3,31 / 3,98-4,02",
+   "bron": "x: p2_plan py 1882.2-1966.5; z: p1_achter py 2916-3095",
+   "wijziging": "oud 2,78-3,696 (p1) -> nieuw 3,24-3,95 (p2 plattegrond)"
+  },
+  {
+   "id": "A6",
+   "gevel": "achter",
+   "type": "deur",
+   "van": 0.44,
+   "tot": 1.29,
+   "onderkant": 0.0,
+   "bovenkant": 2.164,
+   "details": [
+    64,
+    66
+   ],
+   "omschrijving": "deur kamer linksachter naar het achterportiek (groen, p5)",
+   "opmerking": "besluit 21-12-2026: volgorde volgens p5 (deur bij de hoek, raam ernaast); p1 tekent ze omgekeerd. Dit is de groene deur die rechts op p5 te zien is.",
+   "bron": "x: p2_plan py 1549.8-1650.7 (stijlen 0,42-0,46 / 1,26-1,32); z: p1_achter py 2916-vloer",
+   "wijziging": "oud 0,402-1,285 -> nieuw 0,44-1,29 (p2 plattegrond)"
+  },
+  {
+   "id": "A7",
+   "gevel": "achter",
+   "type": "raam",
+   "van": 1.29,
+   "tot": 2.0,
+   "onderkant": 0.782,
+   "bovenkant": 2.164,
+   "details": [
+    64
+   ],
+   "omschrijving": "smal raam naast de deur van de kamer linksachter, 1 vleugel x 3 ruiten (vitrage, p5)",
+   "opmerking": "besluit 21-12-2026: volgorde volgens p5. Onderkant volgens p5: hoger dan p1 (0,651); A5 is op geen foto te zien en houdt de p1-hoogte",
+   "bron": "x: p2_plan py 1650.7-1735.0 (stijlen 1,29 / 1,97-2,03); onderkant: p5 py 546 met deur A6 als maat (py 440-606 = +2,164 - 0); bovenkant: p1_achter py 2916",
+   "wijziging": "oud x 1,285-2,164, onderkant 0,651 (p1) -> nieuw x 1,29-2,00 (p2 plattegrond), onderkant 0,78 (p5)"
+  },
+  {
+   "id": "L1",
+   "gevel": "links",
+   "type": "raam",
+   "van": 6.739,
+   "tot": 7.389,
+   "onderkant": 0.82,
+   "bovenkant": 2.24,
+   "details": [
+    70
+   ],
+   "omschrijving": "raam kamer linksachter, 1 vleugel x 3 ruiten",
+   "opmerking": "AANNAME/VRAAG: p1 (Hut 46) tekent hier een dubbel raam op y 5,37-6,80; de p2-plattegrond (nr. 115) tekent in deze kamer alleen een smal raam bij de achterhoek (y 6,74-7,39), naast het bed. Wij volgen p2 (latere situatie); hoogtes als L3 (zelfde gevel in p1).",
+   "bron": "y: p2_plan px 1408.4-1485.6 (stijlen 6,71-6,77 / 7,33-7,44); z: p1_links py 2137-2305 (als L3)",
+   "wijziging": "oud y 5,365-6,804, z 0,888-2,274 (p1) -> nieuw y 6,74-7,39, z 0,82-2,24 (p2 plattegrond)"
+  },
+  {
+   "id": "L2",
+   "gevel": "links",
+   "type": "raam",
+   "van": 3.66,
+   "tot": 4.562,
+   "onderkant": 1.568,
+   "bovenkant": 2.24,
+   "details": [
+    71
+   ],
+   "omschrijving": "klein hoog raam WC links, 1 ruit",
+   "opmerking": "begin volgens p2 (3,66): met p1 (3,57) lag het raam tegen de WC-wand (stap 13, eindigt op 3,57)",
+   "bron": "y van: p2_plan px 1042.9 (stijl 3,66); y tot: p1_links px 2920.9; z: p1_links py 2137-2216.5",
+   "wijziging": "oud 3,572-4,562 (p1) -> nieuw 3,66-4,562 (begin volgens p2 plattegrond)"
+  },
+  {
+   "id": "L3",
+   "gevel": "links",
+   "type": "raam",
+   "van": 1.358,
+   "tot": 2.808,
+   "onderkant": 0.82,
+   "bovenkant": 2.24,
+   "details": [
+    72
+   ],
+   "omschrijving": "dubbel raam kamer linksvoor, 2 vleugels x 3 ruiten",
+   "opmerking": "p2 plattegrond 1,40-2,81 met middenstijl 2,13: past",
+   "bron": "p1_links px 3131.8-3306.1, py 2137-2305"
+  },
+  {
+   "id": "R1",
+   "gevel": "rechts",
+   "type": "raam",
+   "van": 1.234,
+   "tot": 3.456,
+   "onderkant": 0.755,
+   "bovenkant": 2.136,
+   "details": [
+    73,
+    67
+   ],
+   "omschrijving": "raam kamer rechtsvoor, 3 vleugels x 3 ruiten",
+   "opmerking": "p2 gevel; p2 plattegrond 1,29-3,43 met stijlen 1,98 / 2,72: past",
+   "bron": "p2_rechts px 749.2-1013.5, py 828.5-992.4"
+  },
+  {
+   "id": "R2",
+   "gevel": "rechts",
+   "type": "raam",
+   "van": 4.7,
+   "tot": 5.5,
+   "onderkant": 1.491,
+   "bovenkant": 2.131,
+   "details": [
+    73,
+    69
+   ],
+   "omschrijving": "klein raam, 2 ruiten naast elkaar (op p5 het openstaande klepraam; hier dicht)",
+   "opmerking": "p2 gevel meet 4,625-5,464; de p2-plattegrond tekent de stijlen op 4,67-4,71 en 5,44-5,48 en de binnenwand WC/kamer rechtsvoor loopt tot y 4,68 (stap 13): raam vanaf 4,70 (vrij van die wand)",
+   "bron": "y: p2_plan px 1166.4-1261.4 (stijlen 4,67-4,71 / 5,44-5,48); z: p2_rechts py 829-905",
+   "wijziging": "oud 4,625-5,464 (p2 gevel) -> nieuw 4,70-5,50 (p2 plattegrond; binnenwand stap 13 tot 4,68)"
+  },
+  {
+   "id": "R3",
+   "gevel": "rechts",
+   "type": "raam",
+   "van": 6.083,
+   "tot": 6.932,
+   "onderkant": 1.491,
+   "bovenkant": 2.131,
+   "details": [
+    73,
+    69
+   ],
+   "omschrijving": "klein raam, 2 ruiten naast elkaar",
+   "opmerking": "p2 gevel",
+   "bron": "p2_rechts px 1326.0-1427.0, py 829-905"
+  },
+  {
+   "id": "E0",
+   "gevel": "erker_0",
+   "type": "raam",
+   "van": 0.06,
+   "tot": 0.871,
+   "onderkant": 0.85,
+   "bovenkant": 2.66,
+   "kalf": 2.11,
+   "details": [
+    130,
+    132
+   ],
+   "omschrijving": "erkerraam: groot vast glas met bovenlicht boven het kalf",
+   "opmerking": "hoekstijlen 0,12 breed op de knikken (aanname, p5); 1 ruit + 1 bovenlicht per zijde (p5)",
+   "bron": "p2 gevel (afgemeten), p5"
+  },
+  {
+   "id": "E1",
+   "gevel": "erker_1",
+   "type": "raam",
+   "van": 0.06,
+   "tot": 0.957,
+   "onderkant": 0.85,
+   "bovenkant": 2.66,
+   "kalf": 2.11,
+   "details": [
+    130,
+    132
+   ],
+   "omschrijving": "erkerraam: groot vast glas met bovenlicht boven het kalf",
+   "opmerking": "hoekstijlen 0,12 breed op de knikken (aanname, p5); 1 ruit + 1 bovenlicht per zijde (p5)",
+   "bron": "p2 gevel (afgemeten), p5"
+  },
+  {
+   "id": "E2",
+   "gevel": "erker_2",
+   "type": "raam",
+   "van": 0.06,
+   "tot": 1.56,
+   "onderkant": 0.85,
+   "bovenkant": 2.66,
+   "kalf": 2.11,
+   "details": [
+    130,
+    132
+   ],
+   "omschrijving": "erkerraam: groot vast glas met bovenlicht boven het kalf",
+   "opmerking": "hoekstijlen 0,12 breed op de knikken (aanname, p5); 1 ruit + 1 bovenlicht per zijde (p5)",
+   "bron": "p2 gevel (afgemeten), p5"
+  },
+  {
+   "id": "E3",
+   "gevel": "erker_3",
+   "type": "raam",
+   "van": 0.06,
+   "tot": 0.957,
+   "onderkant": 0.85,
+   "bovenkant": 2.66,
+   "kalf": 2.11,
+   "details": [
+    130,
+    132
+   ],
+   "omschrijving": "erkerraam: groot vast glas met bovenlicht boven het kalf",
+   "opmerking": "hoekstijlen 0,12 breed op de knikken (aanname, p5); 1 ruit + 1 bovenlicht per zijde (p5)",
+   "bron": "p2 gevel (afgemeten), p5"
+  },
+  {
+   "id": "E4",
+   "gevel": "erker_4",
+   "type": "raam",
+   "van": 0.06,
+   "tot": 0.871,
+   "onderkant": 0.85,
+   "bovenkant": 2.66,
+   "kalf": 2.11,
+   "details": [
+    130,
+    132
+   ],
+   "omschrijving": "erkerraam: groot vast glas met bovenlicht boven het kalf",
+   "opmerking": "hoekstijlen 0,12 breed op de knikken (aanname, p5); 1 ruit + 1 bovenlicht per zijde (p5)",
+   "bron": "p2 gevel (afgemeten), p5"
+  }
+ ]
+}

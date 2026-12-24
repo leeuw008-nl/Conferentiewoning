@@ -1,0 +1,64 @@
+{
+ "stap": "02",
+ "titel": "Hoofdvolume en maten",
+ "details": {
+  "12": {
+   "status": "gebouwd",
+   "toelichting": "buitenmaat 13,37 x 7,86 (p2), een bouwlaag"
+  },
+  "13": {
+   "status": "gebouwd",
+   "toelichting": "4,00 + 5,00 + 4,00 + wanden past binnen 13,37 bij wanden van 0,10; binnenwanden in stap 13"
+  },
+  "14": {
+   "status": "gebouwd",
+   "toelichting": "zie 13; indeling achter in stap 12/13"
+  },
+  "15": {
+   "status": "gebouwd",
+   "toelichting": "buitenwanden 0,10 dik, van -0,10 tot +2,60"
+  },
+  "16": {
+   "status": "andere stap",
+   "toelichting": "binnenwanden: stap 13 (dikte 0,08 in afspraken)"
+  },
+  "20": {
+   "status": "deels",
+   "toelichting": "P = 0 en goot +2,60 gebouwd; nok en uitbouw-goot via afspraken naar stap 03/05"
+  },
+  "21": {
+   "status": "gebouwd",
+   "toelichting": "goot +2,60 = bovenkant gevel / onderkant boeiboord"
+  },
+  "22": {
+   "status": "andere stap",
+   "toelichting": "nok +3,65: dak in stap 05 (placeholder in bouw.py)"
+  },
+  "126": {
+   "status": "andere stap",
+   "toelichting": "plafond +2,50 (aanname) bouwt stap 13"
+  }
+ },
+ "aannames": [
+  {
+   "tekst": "gevelwand loopt van -0,10 (bovenkant plint) tot +2,60; gesloten overstek op +2,60 sluit erop aan",
+   "details": [
+    15,
+    21
+   ]
+  },
+  {
+   "tekst": "vloer: houten vloer van 0,15 dik, bovenkant = P",
+   "details": [
+    12
+   ]
+  }
+ ],
+ "onderdelen": [
+  "S02_Gevel_Buitenkant",
+  "S02_Gevel_Binnenkant",
+  "S02_Gevel_Dagkanten",
+  "S02_Vloer"
+ ],
+ "driehoeken": 372
+}

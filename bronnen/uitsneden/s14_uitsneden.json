@@ -1,0 +1,278 @@
+{
+ "s14_p2_linksvoor.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "eerst": "uitsnede px x 250-2150, y 1450-3300, 90 graden tegen de klok in gedraaid (veranda onderaan), grijs, autocontrast",
+  "uitsnede_px_in_gedraaid_beeld": {
+   "x": 47,
+   "y": 1101,
+   "breedte": 511,
+   "hoogte": 439
+  },
+  "uitsnede_px_in_origineel": {
+   "x": 609,
+   "y": 1497,
+   "breedte": 439,
+   "hoogte": 511
+  },
+  "interne_meters": {
+   "x": [
+    0,
+    4.3
+   ],
+   "y": [
+    0,
+    3.7
+   ]
+  },
+  "daarna": "300% vergroot, raster per 0,1 m (rood = x, blauw = y; doorgetrokken per 0,5 m) uit de bronregistratie",
+  "omrekening_gedraaid": "x = (rx - 47.6) / 118.7 ; y = (1540.5 - ry) / 118.7 (rx, ry = pixel in het gedraaide beeld)",
+  "bewijs": "p2 kamer linksvoor: 4 bedden, kast linksvoor (x 0,10-0,64), wastafel tegen de woonkamerwand"
+ },
+ "s14_p2_linksachter_keuken.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "eerst": "uitsnede px x 250-2150, y 1450-3300, 90 graden tegen de klok in gedraaid (veranda onderaan), grijs, autocontrast",
+  "uitsnede_px_in_gedraaid_beeld": {
+   "x": 47,
+   "y": 596,
+   "breedte": 582,
+   "hoogte": 410
+  },
+  "uitsnede_px_in_origineel": {
+   "x": 1143,
+   "y": 1497,
+   "breedte": 410,
+   "hoogte": 582
+  },
+  "interne_meters": {
+   "x": [
+    0,
+    4.9
+   ],
+   "y": [
+    4.5,
+    7.95
+   ]
+  },
+  "daarna": "300% vergroot, raster per 0,1 m (rood = x, blauw = y; doorgetrokken per 0,5 m) uit de bronregistratie",
+  "omrekening_gedraaid": "x = (rx - 47.6) / 118.7 ; y = (1540.5 - ry) / 118.7 (rx, ry = pixel in het gedraaide beeld)",
+  "bewijs": "p2 kamer linksachter (bed, wastafel, inbouwkast) en keuken (aanrecht x 2,48-3,05, gootsteen)"
+ },
+ "s14_p2_rechtsvoor.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "eerst": "uitsnede px x 250-2150, y 1450-3300, 90 graden tegen de klok in gedraaid (veranda onderaan), grijs, autocontrast",
+  "uitsnede_px_in_gedraaid_beeld": {
+   "x": 1127,
+   "y": 970,
+   "breedte": 511,
+   "hoogte": 570
+  },
+  "uitsnede_px_in_origineel": {
+   "x": 609,
+   "y": 2577,
+   "breedte": 570,
+   "hoogte": 511
+  },
+  "interne_meters": {
+   "x": [
+    9.1,
+    13.4
+   ],
+   "y": [
+    0,
+    4.8
+   ]
+  },
+  "daarna": "300% vergroot, raster per 0,1 m (rood = x, blauw = y; doorgetrokken per 0,5 m) uit de bronregistratie",
+  "omrekening_gedraaid": "x = (rx - 47.6) / 118.7 ; y = (1540.5 - ry) / 118.7 (rx, ry = pixel in het gedraaide beeld)",
+  "bewijs": "p2 kamer rechtsvoor: 3+1 bedden, kast hoek, kast naast de haard, wastafel"
+ },
+ "s14_p2_rechtsachter_bad.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "eerst": "uitsnede px x 250-2150, y 1450-3300, 90 graden tegen de klok in gedraaid (veranda onderaan), grijs, autocontrast",
+  "uitsnede_px_in_gedraaid_beeld": {
+   "x": 1032,
+   "y": 596,
+   "breedte": 606,
+   "hoogte": 410
+  },
+  "uitsnede_px_in_origineel": {
+   "x": 1143,
+   "y": 2482,
+   "breedte": 410,
+   "hoogte": 606
+  },
+  "interne_meters": {
+   "x": [
+    8.3,
+    13.4
+   ],
+   "y": [
+    4.5,
+    7.95
+   ]
+  },
+  "daarna": "300% vergroot, raster per 0,1 m (rood = x, blauw = y; doorgetrokken per 0,5 m) uit de bronregistratie",
+  "omrekening_gedraaid": "x = (rx - 47.6) / 118.7 ; y = (1540.5 - ry) / 118.7 (rx, ry = pixel in het gedraaide beeld)",
+  "bewijs": "p2 rechtsachter: bed, kast, wastafel; douchehoek (putje, 2 kranen); tobbe; WC"
+ },
+ "s14_p2_hoekhaard.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "eerst": "uitsnede px x 250-2150, y 1450-3300, 90 graden tegen de klok in gedraaid (veranda onderaan), grijs, autocontrast",
+  "uitsnede_px_in_gedraaid_beeld": {
+   "x": 997,
+   "y": 947,
+   "breedte": 237,
+   "hoogte": 189
+  },
+  "uitsnede_px_in_origineel": {
+   "x": 1013,
+   "y": 2447,
+   "breedte": 189,
+   "hoogte": 237
+  },
+  "interne_meters": {
+   "x": [
+    8.0,
+    10.0
+   ],
+   "y": [
+    3.4,
+    5.0
+   ]
+  },
+  "daarna": "400% vergroot, raster per 0,1 m (rood = x, blauw = y; doorgetrokken per 0,5 m) uit de bronregistratie",
+  "omrekening_gedraaid": "x = (rx - 47.6) / 118.7 ; y = (1540.5 - ry) / 118.7 (rx, ry = pixel in het gedraaide beeld)",
+  "bewijs": "p2 hoekhaard: driehoek 8,40-9,20 / 3,76-4,56, ruitje (kanaal) 8,93-9,11 / 4,26-4,47"
+ },
+ "s14_p2_kanaal_keuken.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "eerst": "uitsnede px x 250-2150, y 1450-3300, 90 graden tegen de klok in gedraaid (veranda onderaan), grijs, autocontrast",
+  "uitsnede_px_in_gedraaid_beeld": {
+   "x": 510,
+   "y": 828,
+   "breedte": 226,
+   "hoogte": 213
+  },
+  "uitsnede_px_in_origineel": {
+   "x": 1108,
+   "y": 1960,
+   "breedte": 213,
+   "hoogte": 226
+  },
+  "interne_meters": {
+   "x": [
+    3.9,
+    5.8
+   ],
+   "y": [
+    4.2,
+    6.0
+   ]
+  },
+  "daarna": "400% vergroot, raster per 0,1 m (rood = x, blauw = y; doorgetrokken per 0,5 m) uit de bronregistratie",
+  "omrekening_gedraaid": "x = (rx - 47.6) / 118.7 ; y = (1540.5 - ry) / 118.7 (rx, ry = pixel in het gedraaide beeld)",
+  "bewijs": "p2 kanaalblokje aan het eind van de keukenwand x 5,01-5,17 / y 4,60-4,77; geen fornuis getekend"
+ },
+ "s14_p2_kachel.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "eerst": "uitsnede px x 250-2150, y 1450-3300, 90 graden tegen de klok in gedraaid (veranda onderaan), grijs, autocontrast",
+  "uitsnede_px_in_gedraaid_beeld": {
+   "x": 605,
+   "y": 270,
+   "breedte": 475,
+   "hoogte": 356
+  },
+  "uitsnede_px_in_origineel": {
+   "x": 1523,
+   "y": 2055,
+   "breedte": 356,
+   "hoogte": 475
+  },
+  "interne_meters": {
+   "x": [
+    4.7,
+    8.7
+   ],
+   "y": [
+    7.7,
+    10.7
+   ]
+  },
+  "daarna": "200% vergroot, raster per 0,1 m (rood = x, blauw = y; doorgetrokken per 0,5 m) uit de bronregistratie",
+  "omrekening_gedraaid": "x = (rx - 47.6) / 118.7 ; y = (1540.5 - ry) / 118.7 (rx, ry = pixel in het gedraaide beeld)",
+  "bewijs": "p2 kachelsymbool tegen de linker uitbouwwand x 4,92-5,46 / y 8,33-9,43"
+ },
+ "s14_p2_wc_links.jpg": {
+  "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+  "eerst": "uitsnede px x 250-2150, y 1450-3300, 90 graden tegen de klok in gedraaid (veranda onderaan), grijs, autocontrast",
+  "uitsnede_px_in_gedraaid_beeld": {
+   "x": 47,
+   "y": 970,
+   "breedte": 178,
+   "hoogte": 166
+  },
+  "uitsnede_px_in_origineel": {
+   "x": 1013,
+   "y": 1497,
+   "breedte": 166,
+   "hoogte": 178
+  },
+  "interne_meters": {
+   "x": [
+    0,
+    1.5
+   ],
+   "y": [
+    3.4,
+    4.8
+   ]
+  },
+  "daarna": "400% vergroot, raster per 0,1 m (rood = x, blauw = y; doorgetrokken per 0,5 m) uit de bronregistratie",
+  "omrekening_gedraaid": "x = (rx - 47.6) / 118.7 ; y = (1540.5 - ry) / 118.7 (rx, ry = pixel in het gedraaide beeld)",
+  "bewijs": "p2 WC links: pot x 0,20-0,77 / y 3,90-4,28, fonteintje x 0,93-1,33 / y 3,61-3,91"
+ },
+ "s14_p1_keuken_fornuis.jpg": {
+  "bron": "p1_plan_hut46_sterkamp_mei1933.jpg",
+  "uitsnede_px": {
+   "x": 719,
+   "y": 515,
+   "breedte": 438,
+   "hoogte": 494
+  },
+  "interne_meters": {
+   "x": [
+    2.3,
+    6.0
+   ],
+   "y": [
+    4.0,
+    8.1
+   ]
+  },
+  "daarna": "grijs, autocontrast, 300% vergroot, raster per 0,1 m uit de bronregistratie (p1_plattegrond)",
+  "omrekening": "x = (px - 447) / 118.4 ; y = (1492 - py) / 120.6",
+  "bewijs": "p1 keuken: aanrecht, gootsteen, fornuis met rookkap (x 4,25-4,92 / y 4,7-5,72), kanaalblokje"
+ },
+ "s14_p1_hoekhaard.jpg": {
+  "bron": "p1_plan_hut46_sterkamp_mei1933.jpg",
+  "uitsnede_px": {
+   "x": 1370,
+   "y": 864,
+   "breedte": 284,
+   "hoogte": 242
+  },
+  "interne_meters": {
+   "x": [
+    7.8,
+    10.2
+   ],
+   "y": [
+    3.2,
+    5.2
+   ]
+  },
+  "daarna": "grijs, autocontrast, 400% vergroot, raster per 0,1 m uit de bronregistratie (p1_plattegrond)",
+  "omrekening": "x = (px - 447) / 118.4 ; y = (1492 - py) / 120.6",
+  "bewijs": "p1 hoekhaard met ruitje en kast K ernaast"
+ }
+}

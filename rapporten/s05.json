@@ -1,0 +1,164 @@
+{
+ "stap": "05",
+ "titel": "Dak en afwatering",
+ "details": {
+  "20": {
+   "status": "gebouwd",
+   "toelichting": "peilen in het dak: goot (onderkant boeiboord) +2.60, goot uitbouw +3.15, hoofdnok +3.75 (p2 lijn 375, begint in de schoorsteen), uitbouwnok +3.65 (p2 lijn 365) (besluit)"
+  },
+  "21": {
+   "status": "gebouwd",
+   "toelichting": "onderkant boeiboord en overstekbeschot op +2.60 (= bovenkant gevel)"
+  },
+  "22": {
+   "status": "gebouwd",
+   "toelichting": "nok +3.75 (besluit), x 3.93-9.44 op y 3.93"
+  },
+  "23": {
+   "status": "gebouwd",
+   "toelichting": "schilddak rondom 13.5 graden (dakvlak +2.70 op de buitenkant boeiboord, nok +3.75); dakpakket met dikte, onderkant +2.615"
+  },
+  "24": {
+   "status": "gebouwd",
+   "toelichting": "nok 5,51 m lang (x 3,93-9,44); p1 afgemeten +-5,6"
+  },
+  "25": {
+   "status": "gebouwd",
+   "toelichting": "overstek 0.43 rondom (buitenkant boeiboord), gesloten beschot op +2.60; onderbroken boven de veranda (beschot en goot x 3,50-9,84, boeiboord en kraal x 3,07-10,27; stap 07) en de uitbouw (x 4,80-8,57)"
+  },
+  "26": {
+   "status": "gebouwd",
+   "toelichting": "boeiboord 0.12 hoog (+2.60 tot +2.72), 0.025 dik, met zinken kraal; hoeken in verstek gesloten. Bewuste afwijking van de afspraak (0,10): p1 toont +-0,12; voorstel boeiboord.hoogte = 0,12 in afspraken.json"
+  },
+  "27": {
+   "status": "gebouwd",
+   "toelichting": "bitumen (mastiek): materiaal 'dak', glad, zonder pannen"
+  },
+  "28": {
+   "status": "gebouwd",
+   "toelichting": "glad lichtgrijs dakvlak, schoon (geen mos)"
+  },
+  "29": {
+   "status": "aanname",
+   "toelichting": "zinken bakgoot achter het boeiboord: 0,11 breed (0,29-0,405 uit de gevel), bodem +2.635, achterkant tot +2.72; hoeken in verstek"
+  },
+  "30": {
+   "status": "gebouwd",
+   "toelichting": "boeiboorden donkergroen (materiaal 'boeiboord'), hoofdgebouw en uitbouw"
+  },
+  "47": {
+   "status": "gebouwd",
+   "toelichting": "regenpijp zink 80 mm op x 10.19 tegen de voorgevel, direct rechts van de veranda: uitloop in de L-hoek van hoofdgoot en zijgoot verandadak (p3, p4); zwanenhals, 3 beugels"
+  },
+  "48": {
+   "status": "gebouwd",
+   "toelichting": "regenpijp zink 80 mm tegen de achtergevel op x 8.68, in de hoek rechts naast de uitbouw (p5, genomen van rechtsachter). Bewijs onzeker: op p5 alleen een donkere streep in de hoek, mogelijk een algenstreep of klimplant"
+  },
+  "39": {
+   "status": "gebouwd",
+   "toelichting": "rookpijp kachel 0,13 diam. boven de kachel (x 5.15, y 8.69) door het linker dakvlak van de uitbouw tot +4,20, met loodslab en stormkraag; de pijp binnen (kachel tot +3,17) is stap 14"
+  },
+  "133": {
+   "status": "gebouwd",
+   "toelichting": "uitbouwgoot (onderkant boeiboord) +3.15, hoger dan de hoofdgoot"
+  },
+  "134": {
+   "status": "gebouwd",
+   "toelichting": "uitbouwnok +3.65 komt bij y 4.35 uit het hoofddak (p2 4,41) en loopt door tot y 10.61 (begin erker); zijvlakken 9.8 graden, zinken kilgoten, wangstukken boven het hoofddak"
+  },
+  "135": {
+   "status": "gebouwd",
+   "toelichting": "erkerdak: vijf driehoekige schilden vanuit het nokeinde naar de vijf erkerzijden, overstek 0,43, zelfde boeiboord en bakgoot als het hoofddak, hoeken in verstek"
+  },
+  "31": {
+   "status": "andere stap",
+   "toelichting": "verandadak: stap 07; hoofddakpakket, beschot en goot ontbreken tussen x 3,50 en 9,84 (y < 0), boeiboord en kraal tussen 3,095 en 10,245 (sluiten in de L-hoek op het zijboeiboord); het hoofddakvlak is heel"
+  },
+  "32": {
+   "status": "andere stap",
+   "toelichting": "verandagoot op +2,60: stap 07; de hoofdgoot loopt open door tot x 3,50 en 9,84, waar de zijgoten van het verandadak erop aansluiten"
+  },
+  "33": {
+   "status": "andere stap",
+   "toelichting": "schoorstenen: stap 06 (geen sparingen in het dak gemaakt)"
+  }
+ },
+ "aannames": [
+  {
+   "tekst": "zijvlakken uitbouwdak (nok +3,65, goot +3,15) flauwer (9.8 graden) dan het hoofddak (13.5); erkerschilden 10-12 graden",
+   "details": [
+    134,
+    135
+   ]
+  },
+  {
+   "tekst": "erkerdak als vijf schilden vanuit één nokpunt op y 10,61 (p2: verticale hoeklijn bij y 10,59, hoeklijnen naar y 11,6 en 12,6)",
+   "details": [
+    135
+   ]
+  },
+  {
+   "tekst": "overstek uitbouw/erker 0,43 en boeiboord 0,12, gelijk aan het hoofddak",
+   "details": [
+    135,
+    26
+   ]
+  },
+  {
+   "tekst": "bakgootprofiel: 0,11 breed, +-0,09 diep, zinken kraal over het boeiboord",
+   "details": [
+    29
+   ]
+  },
+  {
+   "tekst": "overstekbeschot horizontaal 0,02 dik, kleur als de gevel (creme, p5)",
+   "details": [
+    25
+   ]
+  },
+  {
+   "tekst": "de uitbouwgoot eindigt aan beide zijden bij y 6.45 met een zinken kopschot net boven het hoofddak en loost via een spuwer door het boeiboord op het hoofddak (besluit 21-12); ervoor een zinken afdekstrook over de rand van het uitbouwdakpakket",
+   "details": [
+    135
+   ]
+  },
+  {
+   "tekst": "wangstukken: de zijwanden van de uitbouw lopen boven het lagere hoofddak driehoekig door tot de uitbouwgoot (y 6.21-7,86), met een zinken aansluitstrook (0,12 op het dak, 0,10 opstand)",
+   "details": [
+    134
+   ]
+  },
+  {
+   "tekst": "regenpijpen zink 80 mm, hart 0,08 uit de gevel, tot in het maaiveld; derde regenpijp linksachter (linkergevel, y 7.70) voor de linker goot (bevestigd 21-12)",
+   "details": [
+    47,
+    48
+   ]
+  },
+  {
+   "tekst": "rookpijp kachel 0,13 diameter, top +4,20 (p5: +-0,6 boven het nokpunt)",
+   "details": [
+    39
+   ]
+  }
+ ],
+ "onderdelen": [
+  "S05_Dak_Hoofdgebouw",
+  "S05_Dakrand_Beschot_Hoofdgebouw",
+  "S05_Dakrand_Boeiboord_Hoofdgebouw",
+  "S05_Dakrand_Bakgoot_Hoofdgebouw",
+  "S05_Dak_Uitbouw",
+  "S05_Dakrand_Beschot_Uitbouw",
+  "S05_Dakrand_Boeiboord_Uitbouw",
+  "S05_Dakrand_Bakgoot_Uitbouw",
+  "S05_Wangstuk_Uitbouw_Links",
+  "S05_Wangstuk_Uitbouw_Rechts",
+  "S05_Dak_Aansluitstroken_Wangstuk",
+  "S05_Dak_Kilgoten",
+  "S05_Rookpijp_Kachel",
+  "S05_Regenpijp_Voor_Rechts",
+  "S05_Regenpijp_Achter_Uitbouw",
+  "S05_Regenpijp_Links_Achter"
+ ],
+ "driehoeken": 3280
+}

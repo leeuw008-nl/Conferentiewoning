@@ -1,0 +1,315 @@
+{
+ "stap": "14",
+ "titel": "Inrichting",
+ "details": {
+  "94": {
+   "status": "gebouwd",
+   "toelichting": "hoekhaard in de hoek woonkamer/alkoof rechts (x 8.39-9.19, y 3.80-4.60, benen 0,80; p2 driehoek 8,40-9,20 / 3,76-4,56): gemetselde boezem tot het plafond, stookopening 0.56 x 0.62 met roetwand en rooster, houten mantel op +1,12, hardstenen haardplaat; kanaal (p2-ruitje 9.02/4.37) door het plafond schuin naar de rechter schoorsteen"
+  },
+  "148": {
+   "status": "gebouwd",
+   "toelichting": "hoekhaard ook op p2 (zwarte driehoek met ruitje): zie 94"
+  },
+  "103": {
+   "status": "gebouwd",
+   "toelichting": "rookkanaal keuken: gemetseld kanaal 0,20 x 0,20 in de hoek van de alkoof (x 4.98-5.18, y 4.58-4.78; p2-blokje, p1 idem) van vloer tot plafond; op zolder schuin omhoog tot in de romp van de linker schoorsteen (onderkant romp +3.44, gemeten op S06_Schoorsteen_Links_Romp); de fornuispijp loopt door de keukenwand het kanaal in"
+  },
+  "98": {
+   "status": "aanname",
+   "toelichting": "stipjes p1 gelezen als lamppunten; het besluit zegt een hanglamp midden in elke kamer, maar de T-vormige woonkamer heeft er drie gekregen (voorkamer, alkoof, uitbouw/erker): open vraag"
+  },
+  "100": {
+   "status": "gebouwd",
+   "toelichting": "aanrecht x 2.48-3.05, y 5.76-7.76 (p2; p1 0,60 x 2,10) langs de wand met de kamer linksachter: onderkast met 4 deurtjes, granito blad +0,85, wandtegels, plank"
+  },
+  "101": {
+   "status": "gebouwd",
+   "toelichting": "gootsteen uitgespaard in het blad (x 2.61-2.98, y 7.16-7.69, p2) bij de achtergevel, twee wandkranen op de p2-kruisjes"
+  },
+  "102": {
+   "status": "aanname",
+   "toelichting": "fornuis met rookkap volgens p1 (p2 tekent het niet, maar wel het kanaal): betegelde fornuisbank x 4,30-4,90 / y 4,66-5,70, gietijzeren fornuis met twee pitten, zinken rookkap en pijp door de wand naar het kanaal (103)"
+  },
+  "104": {
+   "status": "gebouwd",
+   "toelichting": "hanglamp midden in de keuken (besluit)"
+  },
+  "111": {
+   "status": "gebouwd",
+   "toelichting": "kast in de linkervoorhoek x 0,10-0,64 / y 0,10-1,08 (p2), deuren naar de kamer"
+  },
+  "112": {
+   "status": "gebouwd",
+   "toelichting": "wastafel tegen de wand met de woonkamer (p2 y 0,58-1,23), met kranen, spiegel en planchet"
+  },
+  "115": {
+   "status": "gebouwd",
+   "toelichting": "wastafel in de rechterachterhoek tegen de wand met het portaal (p2 x 12,41-13,05)"
+  },
+  "116": {
+   "status": "gebouwd",
+   "toelichting": "kast naast de hoekhaard x 9,27-10,97 / y 3,98-4,60 (p2 9,27-11,04; 7 cm ingekort zodat het lijstwerk en de draaicirkel van de portaaldeur vrij zijn), drie deuren naar de kamer"
+  },
+  "119": {
+   "status": "gebouwd",
+   "toelichting": "wastafel bij de achtergevel tegen de wand met het portaal (p2 y 6,70-7,51)"
+  },
+  "120": {
+   "status": "gebouwd",
+   "toelichting": "inbouwkast x 10,50-10,90 / y 5,62-6,68 (plek stap 12) tot het plafond, twee deuren en bovenkastje"
+  },
+  "127": {
+   "status": "gebouwd",
+   "toelichting": "elektrische verlichting: 13 hanglampen (kap of opaalglazen bol) met rozet, snoer en peertje; lichtpunt in de extras van elke S14_*_Hanglamp; de verandalamp is S07_Lamp_Bol (stap 07)"
+  },
+  "137": {
+   "status": "gebouwd",
+   "toelichting": "kachel tegen de linker uitbouwwand: gietijzeren romp 0.40 x 0.48 (x 4.96-5.36 / y 8.45-8.93) op pootjes, hart 5.15 / 8.69 = pijp stap 05 (afspraken x 4,90-5,40 / y 8,35-9,03); hardstenen plaat over het hele p2-symbool (x 4,92-5,46 / y 8,33-9,43), in het derde vakje (y 9,03-9,43) een kolenkit; pijp 0,13 door het plafond +2,80 tot +3,17 (daar sluit S05_Rookpijp_Kachel aan)"
+  },
+  "39": {
+   "status": "gebouwd",
+   "toelichting": "binnendeel van de rookpijp: van de kachel door het plafond tot +3,17, sluit daar aan op S05_Rookpijp_Kachel (boven het dak: stap 05)"
+  },
+  "143": {
+   "status": "gebouwd",
+   "toelichting": "inrichting kamer linksvoor: 4 bedden (p2), wastafel, kast"
+  },
+  "144": {
+   "status": "gebouwd",
+   "toelichting": "WC links: toilet met laag reservoir tegen de gevel, fonteintje tegen de wand met de kamer"
+  },
+  "145": {
+   "status": "gebouwd",
+   "toelichting": "kamer linksachter: bed, wastafel, inbouwkast (x 1,88-2,40); keuken: aanrecht en gootsteen"
+  },
+  "146": {
+   "status": "gebouwd",
+   "toelichting": "kamer rechtsvoor: 4 bedden (3 naast elkaar + 1 langs de gevel), 2 kasten, wastafel"
+  },
+  "147": {
+   "status": "gebouwd",
+   "toelichting": "rechtsachter: bed, wastafel, inbouwkast; badkamer met ronde zinken tobbe (besluit) en wandkraan; WC rechts met toilet; douchehoek met tegelvloer, putje, twee kranen en douchekop"
+  }
+ },
+ "aannames": [
+  {
+   "tekst": "meubelmaten afgemeten op p2 (bronregistratie); bedden 0,80-0,87 x 1,88-2,00, matras +0,45, hoofdstijlen 0,72 en voetstijlen 0,55 hoog: alles minstens 2 cm onder de laagste borstwering (V1 0,744; R1 0,755; L3 0,82)",
+   "details": [
+    143,
+    146
+   ]
+  },
+  {
+   "tekst": "hoofdeinde van de bedden: tegen een wand; in de kamer rechtsachter aan de deurkant zodat het hoofdbord niet voor raam A2 staat",
+   "details": [
+    143,
+    145,
+    146,
+    147
+   ]
+  },
+  {
+   "tekst": "losse kasten 1,95 hoog, licht creme geschilderd, met paneeldeuren en zwarte knopjes; inbouwkasten tot het plafond met bovenkastje",
+   "details": [
+    111,
+    116,
+    120
+   ]
+  },
+  {
+   "tekst": "wastafels porselein, bovenkant +0,82, op consoles, met twee kranen, spiegel en planchet; fonteintje 0,28 x 0,24 (p2 0,40 x 0,30): ingekort zodat het vrij blijft van de wand WC/gang (x 1,30) en het lijstwerk van de WC-deur; die deur draait naar de gang",
+   "details": [
+    112,
+    115,
+    119,
+    144
+   ]
+  },
+  {
+   "tekst": "toiletten: staande pot met laag reservoir (een hoog reservoir zou voor de hoge ramen L2/R2 hangen), 0,60 diep vanaf de gevel (binnen de p2-omtrek) zodat de loopruimte voor de pot zo groot mogelijk is",
+   "details": [
+    144,
+    147
+   ]
+  },
+  {
+   "tekst": "de ronde tobbe is van zink, diameter 0,62, 0,48 hoog (p2-cirkel 0,58); wandkraan boven de tobbe",
+   "details": [
+    147
+   ]
+  },
+  {
+   "tekst": "kachel: hart uit de afspraken (vak x 4,90-5,40 / y 8,35-9,03 = pijp stap 05), romp 0,40 x 0,48; het p2-symbool (x 4,92-5,46 / y 8,33-9,43, 1,10 lang, 3 vakjes) gelezen als kachelplaat met kachel in de eerste twee vakjes en een kolenkit (open bak 0,35 x 0,30, 0,38 hoog) in het derde",
+   "details": [
+    137
+   ]
+  },
+  {
+   "tekst": "hoekhaard van rode baksteen (geen bron voor het materiaal); boezem tot het plafond; schoorsteenmantel hout",
+   "details": [
+    94
+   ]
+  },
+  {
+   "tekst": "rookkanalen op zolder als gemetselde kanalen 0,24-0,32 breed, van het plafond (+2.50) schuin tot 0,25 in de schoorsteenromp (onderkant links +3.44, rechts +3.44, gemeten op S06_Schoorsteen_Rechts_Romp)",
+   "details": [
+    103,
+    94
+   ]
+  },
+  {
+   "tekst": "hanglampen: onderkant kap +2,10 (bol +2,18; uitbouw +2,20), midden in elke ruimte; in de T-vormige woonkamer drie lampen; geen lamp in de douchehoek (hoort bij het portaal)",
+   "details": [
+    98,
+    104,
+    127
+   ]
+  },
+  {
+   "tekst": "douchehoek: tegelvloer met putje, twee kranen en douchekop op de wand met de badkamer (p2: putje en twee kruisjes)",
+   "details": [
+    147
+   ]
+  }
+ ],
+ "onderdelen": [
+  "S14_Kamer_Linksvoor_Bed_1",
+  "S14_Kamer_Linksvoor_Bed_1_Beddengoed",
+  "S14_Kamer_Linksvoor_Bed_1_Deken",
+  "S14_Kamer_Linksvoor_Bed_2",
+  "S14_Kamer_Linksvoor_Bed_2_Beddengoed",
+  "S14_Kamer_Linksvoor_Bed_2_Deken",
+  "S14_Kamer_Linksvoor_Bed_3",
+  "S14_Kamer_Linksvoor_Bed_3_Beddengoed",
+  "S14_Kamer_Linksvoor_Bed_3_Deken",
+  "S14_Kamer_Linksvoor_Bed_4",
+  "S14_Kamer_Linksvoor_Bed_4_Beddengoed",
+  "S14_Kamer_Linksvoor_Bed_4_Deken",
+  "S14_Kamer_Rechtsvoor_Bed_1",
+  "S14_Kamer_Rechtsvoor_Bed_1_Beddengoed",
+  "S14_Kamer_Rechtsvoor_Bed_1_Deken",
+  "S14_Kamer_Rechtsvoor_Bed_2",
+  "S14_Kamer_Rechtsvoor_Bed_2_Beddengoed",
+  "S14_Kamer_Rechtsvoor_Bed_2_Deken",
+  "S14_Kamer_Rechtsvoor_Bed_3",
+  "S14_Kamer_Rechtsvoor_Bed_3_Beddengoed",
+  "S14_Kamer_Rechtsvoor_Bed_3_Deken",
+  "S14_Kamer_Rechtsvoor_Bed_4",
+  "S14_Kamer_Rechtsvoor_Bed_4_Beddengoed",
+  "S14_Kamer_Rechtsvoor_Bed_4_Deken",
+  "S14_Kamer_Linksachter_Bed",
+  "S14_Kamer_Linksachter_Bed_Beddengoed",
+  "S14_Kamer_Linksachter_Bed_Deken",
+  "S14_Kamer_Rechtsachter_Bed",
+  "S14_Kamer_Rechtsachter_Bed_Beddengoed",
+  "S14_Kamer_Rechtsachter_Bed_Deken",
+  "S14_Kamer_Linksvoor_Kast",
+  "S14_Kamer_Linksvoor_Kast_Deuren",
+  "S14_Kamer_Linksvoor_Kast_Panelen",
+  "S14_Kamer_Linksvoor_Kast_Knoppen",
+  "S14_Kamer_Rechtsvoor_Hoek_Kast",
+  "S14_Kamer_Rechtsvoor_Hoek_Kast_Deuren",
+  "S14_Kamer_Rechtsvoor_Hoek_Kast_Panelen",
+  "S14_Kamer_Rechtsvoor_Hoek_Kast_Knoppen",
+  "S14_Kamer_Rechtsvoor_Haard_Kast",
+  "S14_Kamer_Rechtsvoor_Haard_Kast_Deuren",
+  "S14_Kamer_Rechtsvoor_Haard_Kast_Panelen",
+  "S14_Kamer_Rechtsvoor_Haard_Kast_Knoppen",
+  "S14_Kamer_Linksachter_Inbouw_Kast",
+  "S14_Kamer_Linksachter_Inbouw_Kast_Deuren",
+  "S14_Kamer_Linksachter_Inbouw_Kast_Panelen",
+  "S14_Kamer_Linksachter_Inbouw_Kast_Knoppen",
+  "S14_Kamer_Rechtsachter_Inbouw_Kast",
+  "S14_Kamer_Rechtsachter_Inbouw_Kast_Deuren",
+  "S14_Kamer_Rechtsachter_Inbouw_Kast_Panelen",
+  "S14_Kamer_Rechtsachter_Inbouw_Kast_Knoppen",
+  "S14_Kamer_Linksvoor_Wastafel",
+  "S14_Kamer_Linksvoor_Wastafel_Kranen",
+  "S14_Kamer_Linksvoor_Wastafel_Spiegel",
+  "S14_Kamer_Linksvoor_Wastafel_Planchet",
+  "S14_Kamer_Linksachter_Wastafel",
+  "S14_Kamer_Linksachter_Wastafel_Kranen",
+  "S14_Kamer_Linksachter_Wastafel_Spiegel",
+  "S14_Kamer_Linksachter_Wastafel_Planchet",
+  "S14_Kamer_Rechtsvoor_Wastafel",
+  "S14_Kamer_Rechtsvoor_Wastafel_Kranen",
+  "S14_Kamer_Rechtsvoor_Wastafel_Spiegel",
+  "S14_Kamer_Rechtsvoor_Wastafel_Planchet",
+  "S14_Kamer_Rechtsachter_Wastafel",
+  "S14_Kamer_Rechtsachter_Wastafel_Kranen",
+  "S14_Kamer_Rechtsachter_Wastafel_Spiegel",
+  "S14_Kamer_Rechtsachter_Wastafel_Planchet",
+  "S14_WC_Fonteintje",
+  "S14_WC_Fonteintje_Kranen",
+  "S14_WC_Toilet",
+  "S14_WC_Toilet_Bril",
+  "S14_WC_Toilet_Beslag",
+  "S14_WC_Rechts_Toilet",
+  "S14_WC_Rechts_Toilet_Bril",
+  "S14_WC_Rechts_Toilet_Beslag",
+  "S14_Keuken_Aanrecht_Onderkast",
+  "S14_Keuken_Aanrecht_Deuren",
+  "S14_Keuken_Aanrecht_Panelen",
+  "S14_Keuken_Aanrecht_Blad",
+  "S14_Keuken_Kranen",
+  "S14_Keuken_Tegels",
+  "S14_Keuken_Plank",
+  "S14_Keuken_Fornuisbank",
+  "S14_Keuken_Fornuis",
+  "S14_Keuken_Rookkap",
+  "S14_Woonkamer_Rookkanaal_Keuken",
+  "S14_Zolder_Rookkanaal_Links",
+  "S14_Woonkamer_Haardplaat",
+  "S14_Woonkamer_Hoekhaard",
+  "S14_Woonkamer_Hoekhaard_Roet",
+  "S14_Woonkamer_Hoekhaard_Rooster",
+  "S14_Woonkamer_Hoekhaard_Mantel",
+  "S14_Zolder_Rookkanaal_Rechts",
+  "S14_Woonkamer_Kachelplaat",
+  "S14_Woonkamer_Kolenkit",
+  "S14_Woonkamer_Kolenkit_Kolen",
+  "S14_Woonkamer_Kachel",
+  "S14_Woonkamer_Kachel_Rozet",
+  "S14_Woonkamer_Kachel_Mica",
+  "S14_Badkamer_Tobbe",
+  "S14_Badkamer_Kranen",
+  "S14_Douchehoek_Vloer",
+  "S14_Douchehoek_Kranen",
+  "S14_Woonkamer_Hanglamp",
+  "S14_Woonkamer_Hanglamp_Peer",
+  "S14_Woonkamer_Hanglamp_Snoer",
+  "S14_Woonkamer_Alkoof_Hanglamp",
+  "S14_Woonkamer_Alkoof_Hanglamp_Peer",
+  "S14_Woonkamer_Alkoof_Hanglamp_Snoer",
+  "S14_Woonkamer_Uitbouw_Hanglamp",
+  "S14_Woonkamer_Uitbouw_Hanglamp_Peer",
+  "S14_Woonkamer_Uitbouw_Hanglamp_Snoer",
+  "S14_Kamer_Linksvoor_Hanglamp",
+  "S14_Kamer_Linksvoor_Hanglamp_Peer",
+  "S14_Kamer_Linksvoor_Hanglamp_Snoer",
+  "S14_Kamer_Linksachter_Hanglamp",
+  "S14_Kamer_Linksachter_Hanglamp_Peer",
+  "S14_Kamer_Linksachter_Hanglamp_Snoer",
+  "S14_Keuken_Hanglamp",
+  "S14_Keuken_Hanglamp_Peer",
+  "S14_Keuken_Hanglamp_Snoer",
+  "S14_Kamer_Rechtsvoor_Hanglamp",
+  "S14_Kamer_Rechtsvoor_Hanglamp_Peer",
+  "S14_Kamer_Rechtsvoor_Hanglamp_Snoer",
+  "S14_Kamer_Rechtsachter_Hanglamp",
+  "S14_Kamer_Rechtsachter_Hanglamp_Peer",
+  "S14_Kamer_Rechtsachter_Hanglamp_Snoer",
+  "S14_Gang_Links_Hanglamp",
+  "S14_Gang_Links_Hanglamp_Snoer",
+  "S14_WC_Hanglamp",
+  "S14_WC_Hanglamp_Snoer",
+  "S14_Portaal_Hanglamp",
+  "S14_Portaal_Hanglamp_Snoer",
+  "S14_Badkamer_Hanglamp",
+  "S14_Badkamer_Hanglamp_Snoer",
+  "S14_WC_Rechts_Hanglamp",
+  "S14_WC_Rechts_Hanglamp_Snoer"
+ ],
+ "driehoeken": 10832,
+ "bedden": 10
+}

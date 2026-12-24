@@ -1,0 +1,205 @@
+{
+ "stap": "09",
+ "titel": "Ramen",
+ "details": {
+  "49": {
+   "status": "gebouwd",
+   "toelichting": "V1 2.04 x 1.53 (p1), 2 vaste vleugels met tussenstijl, grote ruiten zonder roeden; vitrage (p4)"
+  },
+  "50": {
+   "status": "gebouwd",
+   "toelichting": "V5 2.02 x 1.53 (p1), zelfde type als V1"
+  },
+  "51": {
+   "status": "gebouwd",
+   "toelichting": "V2 1.45 x 1.53 en V4 1.42 x 1.53: 2 vleugels zonder roeden; verdeling volgens de foto's (p4 past precies op de stijlen in de p2-plattegrond: 4,40 / 5,13 / 5,85 en 7,53 / 8,28 / 8,95)"
+  },
+  "56": {
+   "status": "gebouwd",
+   "toelichting": "witte kozijnen met grote ruiten onder de veranda; de 'kleine ruitjes' links op p3 horen bij V1 (kamer linksvoor) en zijn gelezen als vitrage/gordijn, niet als roeden (detail 49: zonder roeden)"
+  },
+  "57": {
+   "status": "gebouwd",
+   "toelichting": "foto's gevolgd: de 'drie smalle vakken' links van de deur op p4 zijn de 2 vleugels van V2 plus het glas van de dichte linker deurvleugel; de rechter vleugel staat open (zie stap 10)"
+  },
+  "60": {
+   "status": "gebouwd",
+   "toelichting": "A1 0.94 x 0.66: laag liggend raam met 2 vleugels naast elkaar en een tussenstijl van 0,07 (p5); breedte volgens p2 (11,10-12,04), niet de 2,18 van p1"
+  },
+  "61": {
+   "status": "gebouwd",
+   "toelichting": "A2 1.48 x 1.52: 2 vleugels x 3 ruiten (2 liggende roeden), positie p2"
+  },
+  "62": {
+   "status": "niet",
+   "toelichting": "alkoofraam vervalt (besluit): daar zit de uitbouw"
+  },
+  "65": {
+   "status": "gebouwd",
+   "toelichting": "links van de uitbouw (gezien vanaf p5): liggend raam A1 en hoog dubbel raam A2 met oranje gordijn en vitrage (p5)"
+  },
+  "67": {
+   "status": "niet",
+   "toelichting": "p1-raam rechtsvoor vervangen door het 3-vleugelraam R1 van p2 (besluit bij 73)"
+  },
+  "68": {
+   "status": "niet",
+   "toelichting": "klein hoog p1-raam rechts vervangen door R2/R3 van p2 (besluit bij 73)"
+  },
+  "69": {
+   "status": "gebouwd",
+   "toelichting": "R2 en R3: kleine ramen met 2 ruiten naast elkaar; het klepraam van p5 (R2) is dicht gebouwd (besluit 78: ramen vast)"
+  },
+  "70": {
+   "status": "aanname",
+   "toelichting": "kamer linksachter: smal raam L1 0.65 x 1.42 op y 6,74-7,39 volgens de p2-plattegrond (nr. 115); p1 tekent een dubbel raam op y 5,37-6,80. 1 vleugel x 3 ruiten, hoogtes als L3"
+  },
+  "71": {
+   "status": "gebouwd",
+   "toelichting": "L2 0.90 x 0.67: klein hoog raam, 1 ruit; begin op y 3,66 volgens p2 (vrij van de WC-wand), verder p1"
+  },
+  "72": {
+   "status": "gebouwd",
+   "toelichting": "L3 1.45 x 1.42: 2 vleugels x 3 ruiten (p1, p2 plattegrond past)"
+  },
+  "73": {
+   "status": "gebouwd",
+   "toelichting": "rechterzijgevel volgens p2: R1 2.22 x 1.38 met 3 vleugels x 3 ruiten, R2/R3 0.80 x 0.64 met 2 ruiten naast elkaar"
+  },
+  "74": {
+   "status": "gebouwd",
+   "toelichting": "zij- en achtergevels: 2 liggende roeden (3 ruiten boven elkaar) in de gewone ramen; voorgevel zonder roeden; uitzonderingen volgens eigen details: L2 (1 ruit), A1 (2 vleugels), R2/R3 (2 ruiten naast elkaar), erker"
+  },
+  "77": {
+   "status": "aanname",
+   "toelichting": "eenvoudige geplooide vitrage/gordijnen binnen achter A2 (oranje + vitrage, p5), A7 (vitrage, p5), R1 (oranje, p5) en V1 (rechter vleugel, p3/p4); het oranje gordijn van A2 hangt aan de buitenkant en bedekt ca. 45 %"
+  },
+  "78": {
+   "status": "gebouwd",
+   "toelichting": "alle ramen vast (besluit): geen draaiende vleugels; klepraam dicht"
+  },
+  "54": {
+   "status": "gebouwd",
+   "toelichting": "kozijn + raamhout dubbel: kozijn 0,067 breed (0,10 diep, buitenvlak 0,035 buiten de wand) met aanslag; raamhout 0,055 breed, 0,013 terugliggend, met stopverfkant (stap 09/10 volgens afspraken gevelopbouw)"
+  },
+  "75": {
+   "status": "gebouwd",
+   "toelichting": "kozijnen, raamhout, roeden en waterdorpels wit (kleur 'kozijn', p5)"
+  },
+  "76": {
+   "status": "gebouwd",
+   "toelichting": "waterdorpels onder alle ramen: 0,08 uit het wandvlak, 0,04 hoog, schuine bovenkant met neus, 0,035 breder dan het kozijn; erker: doorlopend met verstek"
+  },
+  "130": {
+   "status": "gebouwd",
+   "toelichting": "erkerkozijnen in alle 5 zijden: borstwering tot 0.85, kalf op 2,11, bovenlicht tot 2,66; 1 groot vast glas + 1 bovenlicht per zijde (p5); hoekstijlen op de knikken"
+  }
+ },
+ "aannames": [
+  {
+   "tekst": "kozijnmaten 0,067 x 0,10, raamhout 0,055, roeden 0,024, tussenstijl 0,06 (gangbare maten, niet gemaat)",
+   "details": [
+    54,
+    74
+   ]
+  },
+  {
+   "tekst": "vleugels van een raam even breed; tussenstijl in het midden (p1/p2 tekenen de stijl ongeveer in het midden)",
+   "details": [
+    49,
+    50,
+    51,
+    61,
+    72,
+    73
+   ]
+  },
+  {
+   "tekst": "waterdorpel 0,04 hoog, 0,08 uit het wandvlak; de bekleding van stap 11 stopt onder de waterdorpel",
+   "details": [
+    76
+   ]
+  },
+  {
+   "tekst": "erker: kalf 0,09 hoog met hart op 2,11; hoekstijlen vullen 0,06 + 0,06 tussen de sparingen",
+   "details": [
+    130
+   ]
+  },
+  {
+   "tekst": "L1 (kamer linksachter) volgens de p2-plattegrond i.p.v. p1; hoogtes als L3",
+   "details": [
+    70
+   ]
+  },
+  {
+   "tekst": "A1 en A2: posities volgens de p2-plattegrond; bovenkant A1 gelijk aan A2 (p5)",
+   "details": [
+    60,
+    61
+   ]
+  },
+  {
+   "tekst": "A7: onderkant 0,78 volgens p5 (deur A6 als maat); A5 is op geen foto te zien en houdt de p1-hoogte 0,651",
+   "details": [
+    63,
+    64
+   ]
+  },
+  {
+   "tekst": "gordijnen/vitrage als eenvoudig geplooid doek 0,13-0,15 achter het wandvlak (binnen)",
+   "details": [
+    77
+   ]
+  }
+ ],
+ "onderdelen": [
+  "S09_Raam_Voor_Kamer_Linksvoor",
+  "S09_Raam_Voor_Kamer_Linksvoor_Glas",
+  "S09_Gordijn_Voor_Kamer_Linksvoor_Vitrage",
+  "S09_Raam_Voor_Pui_Links",
+  "S09_Raam_Voor_Pui_Links_Glas",
+  "S09_Raam_Voor_Pui_Rechts",
+  "S09_Raam_Voor_Pui_Rechts_Glas",
+  "S09_Raam_Voor_Kamer_Rechtsvoor",
+  "S09_Raam_Voor_Kamer_Rechtsvoor_Glas",
+  "S09_Raam_Achter_Liggend",
+  "S09_Raam_Achter_Liggend_Glas",
+  "S09_Raam_Achter_Kamer_Rechtsachter",
+  "S09_Raam_Achter_Kamer_Rechtsachter_Glas",
+  "S09_Gordijn_Achter_Kamer_Rechtsachter_Gordijn",
+  "S09_Gordijn_Achter_Kamer_Rechtsachter_Vitrage",
+  "S09_Raam_Achter_Keuken",
+  "S09_Raam_Achter_Keuken_Glas",
+  "S09_Raam_Achter_Kamer_Linksachter",
+  "S09_Raam_Achter_Kamer_Linksachter_Glas",
+  "S09_Gordijn_Achter_Kamer_Linksachter_Vitrage",
+  "S09_Raam_Links_Kamer_Linksachter",
+  "S09_Raam_Links_Kamer_Linksachter_Glas",
+  "S09_Raam_Links_WC",
+  "S09_Raam_Links_WC_Glas",
+  "S09_Raam_Links_Kamer_Linksvoor",
+  "S09_Raam_Links_Kamer_Linksvoor_Glas",
+  "S09_Raam_Rechts_Kamer_Rechtsvoor",
+  "S09_Raam_Rechts_Kamer_Rechtsvoor_Glas",
+  "S09_Gordijn_Rechts_Kamer_Rechtsvoor_Gordijn",
+  "S09_Raam_Rechts_Klein_Voor",
+  "S09_Raam_Rechts_Klein_Voor_Glas",
+  "S09_Raam_Rechts_Klein_Achter",
+  "S09_Raam_Rechts_Klein_Achter_Glas",
+  "S09_Erker_Raam_0",
+  "S09_Erker_Raam_0_Glas",
+  "S09_Erker_Raam_1",
+  "S09_Erker_Raam_1_Glas",
+  "S09_Erker_Raam_2",
+  "S09_Erker_Raam_2_Glas",
+  "S09_Erker_Raam_3",
+  "S09_Erker_Raam_3_Glas",
+  "S09_Erker_Raam_4",
+  "S09_Erker_Raam_4_Glas",
+  "S09_Erker_Hoekstijlen",
+  "S09_Erker_Waterdorpel",
+  "S09_Erker_Vensterbank"
+ ],
+ "driehoeken": 6316
+}

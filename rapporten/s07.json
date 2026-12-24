@@ -1,0 +1,188 @@
+{
+ "stap": "07",
+ "titel": "Veranda",
+ "details": {
+  "31": {
+   "status": "gebouwd",
+   "toelichting": "eigen schilddak, drie vlakken met dezelfde helling (14.8 gr); nok haaks op de voorgevel op +3,65 (afspraken nok_veranda, p2 '365'), van y 1,17 tot y 3,51 waar hij het voorste vlak van het hoofddak (13,5 gr, nok +3,75) raakt; kilgoten van de binnenhoeken (3,07/10,27, -0,43) naar dat eindpunt. Nok 1,05 boven de goot"
+  },
+  "32": {
+   "status": "gebouwd",
+   "toelichting": "goot (onderkant boeiboord) op +2,60 zoals het hoofddak; dakrand gelijk aan stap 05: boeiboord donkergroen 0,12 x 0,025 met zinken kraal, zinken bakgoot 0,11 breed (bodem +2,635), dakpakket tot 0,29 uit de vloerrand; overstek 0,43 voor en opzij; de zijgoten lopen in de binnenhoeken door tot de hoofdgoot (L-hoek), die loost op regenpijp 47 (x 10,19)"
+  },
+  "59": {
+   "status": "gebouwd",
+   "toelichting": "witte bollamp (globe 0,17) met rozet en kraag vrijwel tegen het plafond, onderkant ca. +2,40, x 6,70 y -0,80 (boven de voordeur; p3/p4)"
+  },
+  "79": {
+   "status": "gebouwd",
+   "toelichting": "veranda x 3,50-9,84 (6,34 breed), 2,00 diep (besluit, p2)"
+  },
+  "80": {
+   "status": "gebouwd",
+   "toelichting": "midden voor de gevel: 3,50 uit links, 3,53 uit rechts"
+  },
+  "81": {
+   "status": "gebouwd",
+   "toelichting": "palen 0,15 x 0,15, wit, van vloer tot balklaag (+2,49); lichte balklaag 0,12 x 0,11 tot +2,60 (foto's)"
+  },
+  "82": {
+   "status": "gebouwd",
+   "toelichting": "vier palen op y -1,90: hoekpalen x 3,62 / 9,76 (p2), trappalen x 5,00 / 8,35 volgens de foto's p3/p4 (p2 meet 5,20 / 8,14; open vraag); tussenafstanden 1,38 / 3,35 / 1,41"
+  },
+  "83": {
+   "status": "gebouwd",
+   "toelichting": "50 losse planken van 0,12 haaks op de gevel, met naden en overstekende koppen; randbalk eronder"
+  },
+  "84": {
+   "status": "gebouwd",
+   "toelichting": "open trap x 5,17-8,17 (3,0 breed, gecentreerd op x 6,67) tussen twee trapbomen: 3 gelijke optreden van 0,17 van vloerpeil tot het maaiveld (ca. -0,50), 2 treden van 0,24 diep (p2: lijnen op y -2,19 / -2,42) van elk twee planken, het maaiveld als derde; geen stootborden (p3), steunpootjes onder de onderste trede"
+  },
+  "85": {
+   "status": "gebouwd",
+   "toelichting": "hekwerk tussen hoekpaal en trappaal: 4 witte planken onder een brede dichte bovenregel (+0,68 tot +0,90), zoals de foto's p3/p4 (en p2) tonen; voor licht van kleur (p3)"
+  },
+  "86": {
+   "status": "gebouwd",
+   "toelichting": "zijkanten met hetzelfde hekwerk van de hoekpaal tot de gevel, met tussenstijl"
+  },
+  "87": {
+   "status": "gebouwd",
+   "toelichting": "donkere bloembakken (0,22 x 0,22) als bovenregel van de zijhekken, met aarde en lage planten met bloemetjes (tot ca. +1,0); voor een lichte dichte bovenregel zonder planten, zoals p3 (op p3 heeft alleen de zijkant een donkere bak)"
+  },
+  "88": {
+   "status": "gebouwd",
+   "toelichting": "4 witte planken van 0,10 met 0,06 tussenruimte (+0,04 tot +0,62), zoals de foto's p3/p4 tonen (besluit 2e ronde), brede bovenregel 0,22 hoog (voor licht, opzij donkere bloembak); onderbroken bij de trap"
+  },
+  "89": {
+   "status": "gebouwd",
+   "toelichting": "gemetselde poer 0,24 x 0,24 onder de paal rechtsvoor, van het maaiveld tot onder de randbalk (-0,20); ook linksvoor (aanname)"
+  },
+  "90": {
+   "status": "gebouwd",
+   "toelichting": "dichte donkere onderbouw van losse verticale delen (0,12 met naden van 8 mm) met een achterwand, tussen randbalk en maaiveld, voor en opzij"
+  },
+  "91": {
+   "status": "gebouwd",
+   "toelichting": "beschot van delen van ca. 0,09 evenwijdig aan de gevel, onderkant +2,60, onder het hele verandadak tot de boeiboorden"
+  }
+ },
+ "aannames": [
+  {
+   "tekst": "nok verandadak +3,65 (besluit, afspraken nok_veranda); hij eindigt waar hij het voorste hoofddakvlak raakt (y ca. 3,5), 0,10 onder de hoofdnok",
+   "details": [
+    31
+   ]
+  },
+  {
+   "tekst": "verandadak: alle drie de vlakken dezelfde helling (14,8 gr, iets steiler dan het hoofddak 13,5 gr); de twee kilgoten komen samen in het eindpunt van de verandanok",
+   "details": [
+    31
+   ]
+  },
+  {
+   "tekst": "overstek verandadak 0,43 voor en opzij (p1; past op p3 met teruggerekende camera; p2 tekent voor bijna geen overstek) - akkoord als aanname (2e ronde)",
+   "details": [
+    31,
+    32
+   ]
+  },
+  {
+   "tekst": "palen 0,15 x 0,15 op +0 tot +2,49 onder een witte balklaag 0,12 x 0,11",
+   "details": [
+    81
+   ]
+  },
+  {
+   "tekst": "vloerplanken 0,12 breed, 0,028 dik; randbalk 0,035 x 0,17",
+   "details": [
+    83
+   ]
+  },
+  {
+   "tekst": "hekwerk: 4 planken 0,10 hoog op +0,04/+0,20/+0,36/+0,52; bloembak +0,68 tot +0,90 als brede bovenregel; planken aan de buitenkant van tussenstijlen",
+   "details": [
+    85,
+    88
+   ]
+  },
+  {
+   "tekst": "poeren van kale baksteen (akkoord als aanname, 2e ronde); ook onder de paal linksvoor (op p4 vaag zichtbaar); onder de trappalen verborgen poeren",
+   "details": [
+    89
+   ]
+  },
+  {
+   "tekst": "onderbouw en randbalk donker hout (verticale delen), zoals p3",
+   "details": [
+    90
+   ]
+  },
+  {
+   "tekst": "binnenhoeken: de zijgoot van het verandadak loopt door tot y -0,29 en vormt met de hoofdgoot een L-hoek met regenpijp 47 (stap 05, x 10,19); het verandadakpakket ligt over het restje hoofdgoot tussen x 3,50/9,84 en de L-hoek (geen uitsparing meer)",
+   "details": [
+    32
+   ]
+  },
+  {
+   "tekst": "beschot verandaplafond in materiaal 'overstek' (= gevelkleur), 0,02 dik, net als het overstekbeschot van stap 05; delen van ca. 0,09 met verspringende stuiknaden",
+   "details": [
+    91
+   ]
+  },
+  {
+   "tekst": "trappalen op x 5,00 en 8,35 volgens de foto's p3/p4 (de foto's zijn leidend bij de veranda; p2 meet 5,20 / 8,14; open vraag); trap van 3,0 m gecentreerd op x 6,67 (5,17-8,17) zodat hij netjes tussen de trappalen past (afspraken.veranda.trap: 5,23-8,22)",
+   "details": [
+    82,
+    84
+   ]
+  },
+  {
+   "tekst": "bovenregel voor licht grijs-wit en zonder planten (p3); donkere bloembakken met planten alleen opzij",
+   "details": [
+    85,
+    87
+   ]
+  },
+  {
+   "tekst": "bloembakken met lage planten: groene pollen met rode bloemetjes (niet op de foto's te zien, wel getekend op p2) - akkoord als aanname (2e ronde)",
+   "details": [
+    87
+   ]
+  }
+ ],
+ "onderdelen": [
+  "S07_Vloer_Planken",
+  "S07_Vloer_Balklaag",
+  "S07_Vloer_Randbalk",
+  "S07_Onderbouw_Delen",
+  "S07_Onderbouw_Achterwand",
+  "S07_Poer_Rechtsvoor",
+  "S07_Poer_Linksvoor",
+  "S07_Poer_Trappalen",
+  "S07_Paal_01",
+  "S07_Paal_02",
+  "S07_Paal_03",
+  "S07_Paal_04",
+  "S07_Balklaag",
+  "S07_Trap_Treden",
+  "S07_Trap_Steunen",
+  "S07_Trap_Bomen",
+  "S07_Hek_Planken",
+  "S07_Hek_Stijlen",
+  "S07_Hek_Bovenregel_Voor",
+  "S07_Hek_Bloembakken",
+  "S07_Hek_Bloembakken_Aarde",
+  "S07_Hek_Beplanting",
+  "S07_Hek_Bloemen",
+  "S07_Plafond_Beschot",
+  "S07_Plafond_Achterplaat",
+  "S07_Lamp_Armatuur",
+  "S07_Lamp_Bol",
+  "S07_Dak",
+  "S07_Dak_Boeiboord",
+  "S07_Dak_Bakgoot",
+  "S07_Dak_Kilgoten"
+ ],
+ "driehoeken": 7532
+}

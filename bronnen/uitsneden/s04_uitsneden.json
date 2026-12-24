@@ -1,0 +1,53 @@
+{
+ "stap": "04",
+ "uitsneden": [
+  {
+   "bestand": "s04_p2_onderbouw_erker.jpg",
+   "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+   "pixelvak": [
+    1700,
+    950,
+    2150,
+    1260
+   ],
+   "bewerking": "uitsnede, 3x vergroot (Lanczos)",
+   "toelichting": "p2 rechterzijgevel: onderbouw erker (regel 0/-0,11, panelen tot -0,84, plint tot -1,25)"
+  },
+  {
+   "bestand": "s04_p2_plint_lagen.jpg",
+   "bron": "p2_conferentiewoning_nr115_plattegrond_gevel_1-100.png",
+   "pixelvak": [
+    330,
+    1000,
+    1000,
+    1260
+   ],
+   "bewerking": "uitsnede, 2x vergroot (Lanczos)",
+   "toelichting": "p2 rechterzijgevel voorste deel: horizontale lijnen onder P (lagen metselwerk, ca. 0,07)"
+  },
+  {
+   "bestand": "s04_p5_onderbouw_erker.jpg",
+   "bron": "p5_foto_conferentiewoning_later_kleur.jpg",
+   "pixelvak": [
+    760,
+    520,
+    1420,
+    740
+   ],
+   "bewerking": "uitsnede, 2x vergroot (Lanczos)",
+   "toelichting": "p5: erker-onderbouw (donkere band, 3 witte planken, lijst, metselwerk) en rooster bij de keukendeur"
+  },
+  {
+   "bestand": "s04_p5_plint_rooster.jpg",
+   "bron": "p5_foto_conferentiewoning_later_kleur.jpg",
+   "pixelvak": [
+    120,
+    560,
+    800,
+    700
+   ],
+   "bewerking": "uitsnede, 2x vergroot (Lanczos)",
+   "toelichting": "p5: plint rechterzijgevel en achtergevel met rooster (4 sleuven) naast het dubbele raam"
+  }
+ ]
+}

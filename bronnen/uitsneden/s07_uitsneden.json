@@ -1,0 +1,24 @@
+{
+ "s07_p3_veranda.jpg": {
+  "bron": "p3_foto_conferentiewoning_ansichtkaart_a.jpg",
+  "uitsnede_px": {
+   "x": 40,
+   "y": 380,
+   "breedte": 780,
+   "hoogte": 470
+  },
+  "daarna": "grijs, autocontrast 1%, 200% vergroot",
+  "gebruik": "stap 07: palen, poer rechtsvoor, hekwerk, onderbouw, trap, lamp, plafond"
+ },
+ "s07_p4_hekwerk.jpg": {
+  "bron": "p4_foto_conferentiewoning_ansichtkaart_b.jpg",
+  "uitsnede_px": {
+   "x": 660,
+   "y": 600,
+   "breedte": 280,
+   "hoogte": 200
+  },
+  "daarna": "grijs, autocontrast 1%, 400% vergroot",
+  "gebruik": "stap 07: hekwerk rechtsvoor (aantal planken, bovenregel/bloembak), poer"
+ }
+}
