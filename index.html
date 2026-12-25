@@ -1,0 +1,838 @@
+<!doctype html><html lang="nl"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta name="theme-color" content="#1d4ed8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Conferentiewoning Sterkamp">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conferentiewoning Sterkamp - Herleef</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f6f0e2;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+canvas{display:block;touch-action:none}
+#pwaHeader{position:fixed;top:0;left:0;right:0;height:48px;background:#1d4ed8;color:#fff;z-index:30;display:flex;align-items:center;gap:12px;padding:0 12px;font-weight:700;font-size:17px}
+#pwaHeader button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;padding:4px 8px}
+#pwaHeader .loginstate{margin-left:auto;font-size:12px;font-weight:400;opacity:.9}
+#menu{position:fixed;top:48px;left:0;width:min(280px,86vw);background:#fff;border:1px solid #c3d2e8;border-radius:0 0 12px 0;box-shadow:0 4px 16px #0003;z-index:31;display:none;padding:4px 0}
+#menu button{display:block;width:100%;text-align:left;margin:0;padding:11px 12px;background:transparent;border:0;border-bottom:1px solid #e3ebf7;border-radius:0;color:#1d4ed8;font-size:15px;font-weight:500;cursor:pointer}
+#menu button:hover{background:#eef3fb}
+#menu button.actief{background:#1d4ed8;color:#fff}
+#menu button.sec{color:#5b6b82}
+#menu hr{border:0;border-top:1px solid #eee;margin:8px 0}
+#beheer{position:fixed;top:48px;left:0;right:0;bottom:0;background:#f6f0e2;z-index:29;display:none;overflow:auto;padding:14px}
+#beheer .card{max-width:720px;margin:0 auto 12px}
+#beheer input,#beheer textarea{width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;margin-top:4px}
+#beheer textarea{min-height:56px}
+#beheer .stop{border-top:1px solid #eee;padding:10px 0}
+#beheer .schuif{display:flex;align-items:center;gap:10px;margin:10px 0}
+#beheer .schuif label{flex:0 0 110px;font-size:13px}
+#beheer .schuif input{flex:1}
+#beheer .schuif output{flex:0 0 48px;text-align:right;font-weight:700;font-size:13px}
+#pickBanner{position:fixed;top:48px;left:50%;transform:translateX(-50%);background:#1d4ed8;color:#fff;z-index:32;display:none;gap:8px;align-items:center;padding:8px 12px;border-radius:0 0 12px 12px;font-size:13px;font-weight:600;max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center}
+#pickBanner button{background:#fff;color:#1d4ed8;padding:4px 10px;font-size:12px}
+#tourNav{position:fixed;top:50%;left:0;right:0;transform:translateY(-50%);display:none;justify-content:space-between;padding:0 10px;z-index:12;pointer-events:none}
+#tourNav button{pointer-events:auto;width:52px;height:52px;border-radius:50%;font-size:20px;background:#ffffffe8;color:#1e3a2a;box-shadow:0 2px 10px #0003;padding:0}
+#panelStop{padding:6px 12px;font-size:12px}
+#overCtrl{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:12;display:none;gap:6px;align-items:center;background:#ffffffe8;border:1px solid #d8cdb4;border-radius:999px;padding:6px 8px;box-shadow:0 2px 10px #0003;font-size:12px}
+#overCtrl button{width:38px;height:38px;border-radius:50%;font-size:18px;padding:0}
+#overCtrl .hint{color:#555;max-width:150px;line-height:1.2}
+#joy,#sens,#overCtrl,#tourNav{transition:opacity .4s}
+body.controls-hidden #joy,body.controls-hidden #sens,body.controls-hidden #overCtrl,body.controls-hidden #tourNav{opacity:0;pointer-events:none}
+#sbsBar{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;z-index:40;display:none;gap:6px;align-items:center;background:#000c;color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;white-space:nowrap}
+#sbsBar button{padding:6px 10px;font-size:12px}
+#sbsBar input{width:70px}
+body.sbs3d #pwaHeader,body.sbs3d #top,body.sbs3d #panel,body.sbs3d #ruimtes,body.sbs3d #sens,body.sbs3d #overCtrl,body.sbs3d #tourNav,body.sbs3d #pickBanner,body.sbs3d #beheer{display:none!important}
+body.sbs3d #joy{opacity:.55}
+body.sbs3d #sbsBar{display:flex}
+#ruimtes .zoekrij{display:flex;gap:6px;align-items:center}
+#ruimtes .zoekrij input{flex:1;width:auto;min-width:0}
+#ruimtes .zoekrij button{flex:0 0 auto;padding:8px 11px}
+#top{position:absolute;left:12px;top:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;z-index:10;pointer-events:none}
+.card{background:#ffffffe8;border:1px solid #d8cdb4;border-radius:12px;padding:10px 12px;box-shadow:0 2px 12px #0002;pointer-events:auto}
+h1{margin:0;font-family:Georgia,serif;color:#1e3a2a;font-size:20px;line-height:1.1}
+.sub{color:#6b5a3e;font-size:12px;margin-top:3px}
+button{border:0;background:#1e3a2a;color:#fff;padding:9px 12px;border-radius:999px;font-weight:600;cursor:pointer}
+button.sec{background:#fff;color:#1e3a2a;border:1px solid #1e3a2a}
+button.warn{background:#9a3b2e}
+#ruimte{font-weight:700;color:#1e3a2a}
+#status{font-size:12px;color:#444;margin-top:4px}
+#panel{position:absolute;right:12px;top:56px;max-height:52vh;width:min(340px,calc(100vw - 24px));max-height:62vh;overflow:auto;z-index:11;display:none}
+#panel h2{font-family:Georgia,serif;color:#1e3a2a;margin:0 0 6px}
+#panel p{font-size:14px;line-height:1.55;color:#333}
+#panel .bron{font-size:12px;color:#777}
+#ruimtes{position:absolute;left:12px;bottom:12px;width:min(320px,calc(100vw - 24px));z-index:11;display:none;max-height:44vh;overflow:auto}
+#ruimtes input{width:100%;padding:9px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.rrow{padding:8px 6px;border-bottom:1px solid #eee;cursor:pointer;font-size:13px}
+.rrow:hover{background:#f6f0e2}
+#joy{position:absolute;left:14px;bottom:14px;width:120px;height:120px;border-radius:50%;background:#0002;border:1px solid #fff8;z-index:12;display:none;touch-action:none}
+#knob{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:#ffffffe8;box-shadow:0 2px 8px #0003}
+#sens{position:absolute;right:14px;bottom:30px;z-index:12;width:210px;font-size:13px}#sens label{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:6px}#sens input[type=range]{width:120px}#sens .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+#tour{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:12;display:none;gap:8px}
+#laden{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:#f6f0e2;z-index:20;text-align:center;padding:20px}
+kbd{background:#eee;border:1px solid #ccc;border-radius:4px;padding:0 5px}
+@media(max-width:640px){#top{top:8px;left:8px;right:8px}h1{font-size:17px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<header id="pwaHeader"><button id="burger" aria-label="Menu">☰</button><span>AR - Conferentiewoning</span><span class="loginstate" id="loginState"></span></header>
+<div id="sbsBar">🥽 3D &nbsp; <label>Oogafstand <input id="sbsIpd" type="range" min="50" max="75" step="1" value="64"> <span id="sbsIpdVal">64 mm</span></label> <button id="sbsCal" class="sec">◎ Kalibreer kijkrichting</button> <button id="sbsStop">✕ Stop 3D</button></div><div id="pickBanner">📍 Tik op een punt in het model om daar een stop toe te voegen <button id="pickCancel">Annuleren</button></div>
+<nav id="menu"><button id="mInfo">ℹ Informatie</button><button id="mWalk" class="actief">🚶 Lopen</button><button id="mWalk3D">🥽 Lopen-3D</button><button id="mTour">▶ Rondleiding</button><button id="mOver">🗺 Overzicht</button><button id="mRuimtes">🏠 Ruimtes (12)</button><button id="mKwaliteit">🖥️ Kwaliteit: 4K</button><hr><button id="menuLogin">🔑 Inloggen</button><button id="menuTour" style="display:none">🗺 Rondleiding beheren</button><button class="sec" id="menuSluit">Sluiten</button></nav>
+<div id="beheer"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">Beheer</h2><div style="display:flex;gap:6px"><button class="sec" id="beheerSluit">Sluiten</button><button class="sec" id="beheerSluitX">✕</button></div></div><p style="font-size:13px;color:#555">Voorbereiding PWA-beheer. Log in om de rondleiding te muteren.</p></div><div class="card" id="beheerLogin"><h2>🔑 Inloggen</h2><label>Gebruikersnaam<input id="loginUser" placeholder="gebruikersnaam"></label><label>Wachtwoord<input id="loginPass" type="password" placeholder="wachtwoord"></label><button id="loginBtn" style="margin-top:8px">Inloggen</button><button class="sec" id="logoutBtn" style="margin-top:8px">Uitloggen</button><div id="loginMsg" style="font-size:13px;margin-top:6px"></div></div><div class="card" id="beheerBeeld"><h2>🎛 Beeld: contrast &amp; licht</h2><p style="font-size:13px;color:#555">Schuif om live te bekijken. Klik op Opslaan om de waarden te bewaren op dit apparaat.</p><div class="schuif"><label>Contrast</label><input id="beeldContrast" type="range" min="50" max="150" step="5" value="110"><output id="beeldContrastVal">110%</output></div><div class="schuif"><label>Lichtsterkte</label><input id="beeldLicht" type="range" min="50" max="150" step="5" value="90"><output id="beeldLichtVal">90%</output></div><button id="beeldOpslaan" style="margin-top:6px">Opslaan</button><button class="sec" id="beeldReset" style="margin-top:6px">Herstel standaard (100% / 100%)</button><span id="beeldMsg" style="font-size:13px;margin-left:8px"></span></div><div class="card" id="beheerTour"><h2>🗺 Rondleiding beheren</h2><p id="beheerTourHint" style="font-size:13px;color:#555"></p><div id="beheerStops"></div><button id="beheerAdd" style="margin-top:8px">＋ Stop toevoegen</button><button id="beheerPick" style="margin-top:8px">📍 Stop toevoegen via model</button><button id="beheerSave" style="margin-top:8px">Opslaan</button><button class="sec" id="beheerReset" style="margin-top:8px">Herstel origineel</button><div id="beheerMsg" style="font-size:13px;margin-top:6px"></div></div></div>
+<div id="laden"><h1 style="font-family:Georgia,serif;color:#1e3a2a">Conferentiewoning Sterkamp — nr. 115</h1><div id="laadtekst">Model wordt geladen…</div><div style="font-size:13px;color:#666">Eén moment, het model wordt geladen.</div></div>
+<div id="panel" class="card"><div style="display:flex;justify-content:flex-end;gap:6px"><button id="panelStop" class="warn" style="display:none">■ Stop</button><button class="sec" onclick="document.getElementById('panel').style.display='none'">✕</button></div><div id="panelInhoud"></div></div>
+<div id="overCtrl"><button id="overUit" aria-label="Uitzoomen">−</button><button id="overIn" aria-label="Inzoomen">＋</button><button class="sec" id="overReset" style="width:auto;height:38px;border-radius:999px;padding:0 12px;font-size:12px">⟲ Opnieuw</button><span class="hint">Slepen: draaien · 2 vingers: schuiven + zoomen</span></div>
+<div id="tourNav"><button id="tPrev" aria-label="Vorige stop">◀</button><button id="tNext" aria-label="Volgende stop">▶</button></div>
+<div id="ruimtes" class="card"><div class="zoekrij"><input id="zoek" placeholder="Zoek ruimte… bijv. keuken, woonkamer, badkamer"><button class="sec" onclick="document.getElementById('ruimtes').style.display='none'">✕</button></div><div id="rlijst"></div><button class="sec" style="margin-top:8px;width:100%" onclick="document.getElementById('ruimtes').style.display='none'">Sluiten</button></div>
+<div id="joy"><div id="knob"></div></div>
+<div id="sens" class="card"><b>🎛 Gevoeligheid</b><label>🕹 Joystick <input id="joySens" type="range" min="0.3" max="2" step="0.1" value="1"></label><label>👀 Rondkijken <input id="lookSens" type="range" min="0.3" max="2" step="0.1" value="1"></label></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+/* GLB staat nu los in model.glb (naast index.html) */
+const RUIMTES = [{"ruimte": "Badkamer", "functie": "badkamer met ronde tobbe", "opp": 2.09, "vloer": 0, "oost": 6.08, "noord": 2.795}, {"ruimte": "Douchehoek", "functie": "wasplaats/douche achterin het portaal (afvoerputje en twee kranen op p2)", "opp": 1.33, "vloer": 0, "oost": 4.895, "noord": 3.275}, {"ruimte": "Gang links", "functie": "gangetje tussen woonkamer en de linkerkamers; toegang tot WC, keuken en kamers", "opp": 2.75, "vloer": 0, "oost": -3.945, "noord": 0.145}, {"ruimte": "Kamer linksachter", "functie": "slaapkamer met bed en wastafel; buitendeur naar het achterportiek", "opp": 7.13, "vloer": 0, "oost": -5.435, "noord": 2.28}, {"ruimte": "Kamer linksvoor", "functie": "slaapkamer met 4 bedden, wastafel en kast", "opp": 13.56, "vloer": 0, "oost": -4.585, "noord": -2.135}, {"ruimte": "Kamer rechtsachter", "functie": "slaapkamer met bed, wastafel en kast", "opp": 7.48, "vloer": 0, "oost": 3, "noord": 2.29}, {"ruimte": "Kamer rechtsvoor", "functie": "slaapkamer met 4 bedden (3 naast elkaar), kast en wastafel", "opp": 18, "vloer": 0, "oost": 4.585, "noord": -1.58}, {"ruimte": "Keuken", "functie": "keuken met aanrecht en gootsteen; buitendeur naar het achterportiek", "opp": 7.5, "vloer": 0, "oost": -2.995, "noord": 2.28}, {"ruimte": "Portaal", "functie": "portaal tussen de kamer rechtsvoor en de natte ruimtes", "opp": 2.36, "vloer": 0, "oost": 4.895, "noord": 1.735}, {"ruimte": "WC", "functie": "toilet met fonteintje", "opp": 1.21, "vloer": 0, "oost": -5.985, "noord": 0.145}, {"ruimte": "WC rechts", "functie": "toilet", "opp": 0.94, "vloer": 0, "oost": 6.08, "noord": 1.215}, {"ruimte": "Woonkamer", "functie": "woonkamer, T-vormig met alkoof, loopt door in de uitbouw tot in de erker; hoekhaard rechtsachter, kachel in de uitbouw", "opp": 47.53, "vloer": 0, "oost": 0, "noord": 2.3}];
+const ROUTE = [[18, 20], [8, 16], [-2, 14], [-12, 12], [-14, 6], [-8, 7], [0, 6], [0, 2], [2.6, 0.7], [4.6, 1.6], [4.9, -0.7], [4.9, -2.8], [4.2, -1.2], [3, -2.3], [1.8, -1.4], [0, -6.5], [0, -1], [-2.6, -0.15], [-4.6, 2.1], [-4, -0.15], [-6, -0.15], [-5.4, -2.3], [-4.2, -1.9], [-3, -2.3], [-2.3, -5], [2, -9], [10, -8], [16, 2], [20, 16]];
+const isTouch = matchMedia('(pointer: coarse)').matches;
+document.getElementById('joy').style.display='block';
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+let vliegKwaliteit='4k';try{vliegKwaliteit=localStorage.getItem('wandeling_kwaliteit')||'4k';}catch(e){}
+function vliegPixelRatio(){if(vliegKwaliteit==='4k'){return Math.min(3,Math.max(1,3840/innerWidth,2160/innerHeight));}return 1;}
+function vliegZetKwaliteit(k){vliegKwaliteit=(k==='4k')?'4k':'hd';try{localStorage.setItem('wandeling_kwaliteit',vliegKwaliteit);}catch(e){}renderer.setPixelRatio(vliegPixelRatio());renderer.setSize(innerWidth,innerHeight);const b=document.getElementById('mKwaliteit');if(b)b.textContent=(vliegKwaliteit==='4k'?'🖥️ Kwaliteit: 4K':'🖥️ Kwaliteit: HD');}
+window.vliegZetKwaliteit=vliegZetKwaliteit;
+renderer.setPixelRatio(vliegPixelRatio());renderer.setSize(innerWidth,innerHeight);
+const kb=document.getElementById('mKwaliteit');if(kb){kb.textContent=(vliegKwaliteit==='4k'?'🖥️ Kwaliteit: 4K':'🖥️ Kwaliteit: HD');kb.onclick=()=>{vliegZetKwaliteit(vliegKwaliteit==='4k'?'hd':'4k');};}
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xcfdde6);scene.fog=new THREE.Fog(0xcfdde6,60,240);
+const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(renderer),0.04).texture;
+const hemi=new THREE.HemisphereLight(0xeef4ff,0x6b5a40,0.6);scene.add(hemi);
+const zon=new THREE.DirectionalLight(0xffffff,1.6);zon.position.set(-25,35,20);scene.add(zon);
+const grond=new THREE.Mesh(new THREE.PlaneGeometry(300,300),new THREE.MeshStandardMaterial({color:0x8a9a62,roughness:1}));
+grond.rotation.x=-Math.PI/2;grond.position.y=-0.60;grond.name='__grond';scene.add(grond);
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,0.05,2000);camera.rotation.order='YXZ';
+const OOG=1.65,KNIE=0.55,LOOP=2.2,REN=6.0,STRAAL=0.3;
+const START={pos:new THREE.Vector3(0,0,14),yaw:0,pitch:0.02}; // start voor de veranda
+let pos=START.pos.clone(),yaw=START.yaw,pitch=START.pitch,keys={},botsMeshes=[],vloerMeshes=[],interieur=null,deuren=[],routeLine=null,routeOn=false;
+/* b64ToBuf niet meer nodig: model staat los in model.glb */
+let STOPS=[{"t": "1 · Vooraanzicht en veranda", "x": 0, "z": 11, "d": "Je staat voor de Conferentiewoning nr. 115 op Sterkamp, met de veranda aan de voorzijde. Links en rechts liggen de kamers voor; in het midden ligt de woonkamer."}, {"t": "2 · Woonkamer", "x": 0, "z": 1.5, "d": "De woonkamer loopt door naar achteren, de uitbouw in, tot in de erker. Rechtsachter zit de hoekhaard."}, {"t": "3 · Erker", "x": 0, "z": -6.8, "d": "Aan het einde van de uitbouw ligt de erker, het verste punt van de woning vanaf de veranda."}, {"t": "4 · Kamer rechtsvoor en portaal", "x": 4.6, "z": 1.6, "d": "Rechtsvoor ligt een slaapkamer met vier bedden. Daarachter geeft het portaal toegang tot badkamer, WC en douchehoek."}, {"t": "5 · Keuken en achterdeur", "x": -3, "z": -2.3, "d": "Linksachter liggen keuken en kamer linksachter, met buitendeuren naar het achterportiek."}];
+try{const _s=JSON.parse(localStorage.getItem('conferentiewoning_stops')||'null');if(Array.isArray(_s)&&_s.length)STOPS=_s;}catch(_){}
+const HOTSPOTS=[{"t": "Veranda", "x": 0, "z": 5.2, "d": "De veranda aan de voorzijde, met de voordeur naar de woonkamer in het midden."}, {"t": "Woonkamer en erker", "x": 0, "z": -4, "d": "De woonkamer loopt door de uitbouw tot in de erker aan de achterzijde."}, {"t": "Achterportiek", "x": -3.5, "z": -5, "d": "Aan de achterzijde liggen keuken en kamer linksachter aan het achterportiek."}];
+const BRON='<div class="bron">Bron: plattegrond en geveltekening Conferentiewoning nr. 115, Sterkamp, Ommen · Reconstructie</div>';
+function showPanel(t,d){document.getElementById('panelStop').style.display=tourOn?'inline-block':'none';document.getElementById('panelInhoud').innerHTML='<h2>'+t+'</h2><p>'+d+'</p>'+BRON;document.getElementById('panel').style.display='block';}
+// hotspot sprites
+const hsGroup=new THREE.Group();scene.add(hsGroup);
+function makeHotspots(){
+ HOTSPOTS.forEach((h,i)=>{
+  const m=new THREE.Mesh(new THREE.SphereGeometry(1.1,16,16),new THREE.MeshBasicMaterial({color:0xffb020}));
+  m.position.set(h.x,3.2,h.z);m.userData.hot=i;hsGroup.add(m);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.8,0.12,8,32),new THREE.MeshBasicMaterial({color:0x9a3b2e}));
+  ring.position.copy(m.position);ring.rotation.x=Math.PI/2;hsGroup.add(ring);
+ });
+}
+makeHotspots();
+renderer.domElement.addEventListener('pointerdown',e=>{
+ if(e.target!==renderer.domElement)return;
+ if(pickStopMode){
+   const r=renderer.domElement.getBoundingClientRect();
+   const mx=((e.clientX-r.left)/r.width)*2-1,my=-((e.clientY-r.top)/r.height)*2+1;
+   const ray=new THREE.Raycaster();ray.setFromCamera({x:mx,y:my},camera);
+   const hit=ray.intersectObjects(scene.children.filter(o=>o!==hsGroup),true);
+   if(hit.length){addStopAtPoint(hit[0].point);}else{document.getElementById('beheerMsg').textContent='Geen punt geraakt — tik op het gebouw of de grond.';}
+   return;
+ }
+ const r=renderer.domElement.getBoundingClientRect();
+ const mx=((e.clientX-r.left)/r.width)*2-1,my=-((e.clientY-r.top)/r.height)*2+1;
+ const ray=new THREE.Raycaster();ray.setFromCamera({x:mx,y:my},camera);
+ const hit=ray.intersectObjects(hsGroup.children.filter(o=>o.userData.hot!==undefined));
+ if(hit.length){const h=HOTSPOTS[hit[0].object.userData.hot];showPanel(h.t,h.d);}
+});
+let tourIdx=-1,tourOn=false,tourT=0;
+function startTour(){sbsSet(false);exitOverzicht();tourOn=true;tourIdx=0;vlieg=false;document.getElementById('tourNav').style.display='flex';gotoStop(0);}
+function gotoStop(i){tourIdx=i;const s=STOPS[i];pos.set(s.x,0,s.z);yaw=0;showPanel(s.t,s.d);}
+let overzicht=false,overDist=28,overTarget=new THREE.Vector3(0,2,0),overYaw=Math.PI,overPitch=-0.55;
+let pinchDist=0,pinchMidX=0,pinchMidY=0;
+function setOverzichtUI(){document.getElementById('overCtrl').style.display=overzicht?'flex':'none';document.getElementById('sens').style.display=overzicht?'none':'';document.getElementById('joy').style.display=overzicht?'none':'block';}
+function exitOverzicht(){if(!overzicht)return;overzicht=false;setOverzichtUI();}
+function resetOverzicht(){overDist=28;overTarget.set(0,2,0);overYaw=Math.PI;overPitch=-0.55;}
+function overPan(dx,dy){const sin=Math.sin(overYaw),cos=Math.cos(overYaw);const f=overDist/500;const sp=Math.sin(overPitch)*Math.cos(overPitch);overTarget.x+=(cos*dx-sp*sin*dy)*f;overTarget.z+=(-sin*dx-sp*cos*dy)*f;}
+function setMenuActief(id){['mWalk','mWalk3D','mTour','mOver','mRuimtes','mInfo'].forEach(x=>document.getElementById(x).classList.toggle('actief',x===id));}
+function sluitMenu(){document.getElementById('menu').style.display='none';}
+function stopTour(){tourOn=false;document.getElementById('tourNav').style.display='none';document.getElementById('panel').style.display='none';document.getElementById('panelStop').style.display='none';}
+
+/* ===== Lopen-3D (smartphone + Xreal One) — kopie van Lopen, Vogelvlucht onaangeroerd ===== */
+let sbs3d=false, headYaw=0, headPitch=0, oriBase=null, oriCur=null, sbsIpd=0.064;
+function sbsSetIpd(mm){sbsIpd=mm/1000;const v=document.getElementById('sbsIpdVal');if(v)v.textContent=mm+' mm';}
+function sbsCalibreer(){ if(oriCur){oriBase={a:oriCur.a,b:oriCur.b,g:oriCur.g};} headYaw=0; headPitch=0; }
+function sbsOnOri(e){
+  if(e.alpha==null||e.beta==null) return;
+  oriCur={a:e.alpha,b:e.beta,g:e.gamma||0};
+  if(!oriBase){oriBase={...oriCur};return;}
+  let da=oriCur.a-oriBase.a;
+  da=((da+540)%360)-180;
+  const scr=(screen.orientation&&screen.orientation.angle)||0;
+  let hp=0;
+  if(scr===90||scr===270){ hp=(oriCur.g-oriBase.g); } else { hp=-(oriCur.b-oriBase.b); }
+  headYaw=THREE.MathUtils.degToRad(-da);
+  headPitch=THREE.MathUtils.clamp(THREE.MathUtils.degToRad(hp),-1.2,1.2);
+}
+async function sbsStartOri(){
+  try{ if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){ const r=await DeviceOrientationEvent.requestPermission(); if(r!=='granted') return false; } }catch(e){}
+  addEventListener('deviceorientation',sbsOnOri); return true;
+}
+function sbsStopOri(){ removeEventListener('deviceorientation',sbsOnOri); oriBase=null; oriCur=null; headYaw=0; headPitch=0; }
+function sbsSet(on){ sbs3d=on; document.body.classList.toggle('sbs3d',on); const b=document.getElementById('sbsBar'); if(b) b.style.display=on?'flex':'none'; if(!on){ sbsStopOri(); } }
+function doWalk3D(){
+  stopTour();exitOverzicht();vlieg=false;pos.copy(START.pos);yaw=START.yaw;pitch=START.pitch;
+  document.getElementById('ruimtes').style.display='none';setMenuActief('mWalk3D');sluitMenu();
+  sbsSet(true); sbsStartOri();
+  try{ if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }catch(e){}
+  try{ if(screen.orientation&&screen.orientation.lock) screen.orientation.lock('landscape').catch(()=>{}); }catch(e){}
+}
+function doWalk(){stopTour();exitOverzicht();vlieg=false;sbsSet(false);pos.copy(START.pos);yaw=START.yaw;pitch=START.pitch;
+document.getElementById('ruimtes').style.display='none';setMenuActief('mWalk');sluitMenu();}
+function doOver(){stopTour();sbsSet(false);overzicht=true;resetOverzicht();vlieg=true;setOverzichtUI();document.getElementById('ruimtes').style.display='none';setMenuActief('mOver');sluitMenu();}
+function doRuimtes(){const el=document.getElementById('ruimtes');el.style.display=el.style.display==='block'?'none':'block';renderRuimtes('');setMenuActief('mRuimtes');sluitMenu();}
+function doInfo(){showPanel('Over dit gebouw','De Conferentiewoning nr. 115 op Sterkamp bij Ommen, gereconstrueerd uit plattegrond, geveltekening en foto\'s. Het gebouw is 13,37 m breed en 7,86 m diep, met veranda aan de voorzijde, woonkamer met uitbouw en erker naar achteren, en kamers links en rechts. Oorsprong (0,0,0) = midden van het hoofdvolume op vloerpeil; de veranda wijst naar +Z.');setMenuActief('mInfo');sluitMenu();}
+document.getElementById('mWalk').onclick=doWalk;document.getElementById('mWalk3D').onclick=doWalk3D;document.getElementById('sbsStop').onclick=()=>{sbsSet(false);setMenuActief('mWalk');};document.getElementById('sbsCal').onclick=sbsCalibreer;document.getElementById('sbsIpd').oninput=e=>sbsSetIpd(+e.target.value);
+document.getElementById('mOver').onclick=doOver;
+document.getElementById('mRuimtes').onclick=doRuimtes;
+document.getElementById('mInfo').onclick=doInfo;
+document.getElementById('mTour').onclick=()=>{setMenuActief('mTour');sluitMenu();startTour();};
+document.getElementById('tNext').onclick=()=>gotoStop((tourIdx+1)%STOPS.length);
+document.getElementById('tPrev').onclick=()=>gotoStop((tourIdx-1+STOPS.length)%STOPS.length);
+document.getElementById('panelStop').onclick=()=>{stopTour();setMenuActief('mWalk');};
+document.getElementById('overIn').onclick=()=>{overDist=Math.max(8,overDist*0.85);};
+document.getElementById('overUit').onclick=()=>{overDist=Math.min(80,overDist*1.18);};
+document.getElementById('overReset').onclick=()=>resetOverzicht();
+function renderRuimtes(q){const list=document.getElementById('rlijst');const f=RUIMTES.filter(r=>(r.ruimte+' '+r.functie).toLowerCase().includes(q.toLowerCase())).slice(0,60);list.innerHTML=f.map(r=>'<div class="rrow" data-o="'+r.oost+'" data-n="'+r.noord+'"><b>'+r.ruimte+'</b> — '+r.functie+' · '+r.opp+' m² · vloer +'+r.vloer+' m</div>').join('')||'<div style="padding:8px;font-size:13px">Geen ruimte gevonden</div>';list.querySelectorAll('.rrow').forEach(el=>el.onclick=()=>{const o=parseFloat(el.dataset.o),n=parseFloat(el.dataset.n);pos.set(o,0,-n);yaw=0;showPanel(el.textContent,'Middelpunt van deze ruimte in lokale meters: oost '+o+', noord '+n+'.');document.getElementById('ruimtes').style.display='none';});}
+document.getElementById('zoek').oninput=e=>renderRuimtes(e.target.value);
+let joySens=1,lookSens=1,invertLook=true;
+document.getElementById('joySens').oninput=e=>joySens=parseFloat(e.target.value);
+document.getElementById('lookSens').oninput=e=>lookSens=parseFloat(e.target.value);
+// input
+addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyR'){pos.copy(START.pos);yaw=START.yaw;}if(e.code==='KeyC'){botsAan=!botsAan;(document.getElementById('status')||{}).textContent='Botsen '+(botsAan?'aan':'uit');}if(e.code==='KeyF'){vlieg=!vlieg;}if(e.code==='KeyI'&&interieur){interieur.visible=!interieur.visible;}});
+addEventListener('keyup',e=>keys[e.code]=false);
+let drag=false,lx=0,ly=0,botsAan=true,vlieg=false;
+renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag=true;lx=e.clientX;ly=e.clientY;});
+addEventListener('pointermove',e=>{if(!drag||e.pointerType!=='mouse')return;if(overzicht){if(e.shiftKey||e.buttons===2){overPan((e.clientX-lx)*0.6,(e.clientY-ly)*0.6);}else{overYaw+=(e.clientX-lx)*0.004*lookSens;overPitch+=(e.clientY-ly)*0.004*lookSens;overPitch=Math.max(-1.35,Math.min(0.2,overPitch));}lx=e.clientX;ly=e.clientY;return;}const dir=invertLook?1:-1;yaw+=dir*(e.clientX-lx)*0.004*lookSens;pitch+=dir*(e.clientY-ly)*0.004*lookSens;pitch=Math.max(-1.4,Math.min(1.4,pitch));lx=e.clientX;ly=e.clientY;});
+addEventListener('pointerup',()=>drag=false);
+addEventListener('pointercancel',()=>drag=false);
+renderer.domElement.addEventListener('contextmenu',e=>{if(overzicht)e.preventDefault();});
+let lookTouchId=null;
+renderer.domElement.addEventListener('touchstart',e=>{if(e.target!==renderer.domElement)return;if(overzicht&&e.touches.length===2){pinchDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);pinchMidX=(e.touches[0].clientX+e.touches[1].clientX)/2;pinchMidY=(e.touches[0].clientY+e.touches[1].clientY)/2;drag=false;lookTouchId=null;e.preventDefault();return;}const tt=e.changedTouches[0];lookTouchId=tt.identifier;drag=true;lx=tt.clientX;ly=tt.clientY;e.preventDefault();},{passive:false});
+renderer.domElement.addEventListener('touchmove',e=>{if(overzicht&&e.touches.length===2){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);const mx=(e.touches[0].clientX+e.touches[1].clientX)/2,my=(e.touches[0].clientY+e.touches[1].clientY)/2;const midDx=mx-pinchMidX,midDy=my-pinchMidY;const midMove=Math.hypot(midDx,midDy);const distDelta=d-pinchDist;if(pinchDist>0&&Math.abs(distDelta)>3&&Math.abs(distDelta)>midMove*0.6){overDist=Math.min(400,Math.max(50,overDist*pinchDist/Math.max(d,1)));}overPan(midDx,midDy);pinchDist=d;pinchMidX=mx;pinchMidY=my;return;}if(!drag)return;for(const tt of e.changedTouches){if(tt.identifier!==lookTouchId)continue;e.preventDefault();if(overzicht){overYaw+=(tt.clientX-lx)*0.004*lookSens;overPitch+=(tt.clientY-ly)*0.004*lookSens;overPitch=Math.max(-1.35,Math.min(0.2,overPitch));lx=tt.clientX;ly=tt.clientY;continue;}const dir=invertLook?1:-1;yaw+=dir*(tt.clientX-lx)*0.004*lookSens;pitch+=dir*(tt.clientY-ly)*0.004*lookSens;pitch=Math.max(-1.4,Math.min(1.4,pitch));lx=tt.clientX;ly=tt.clientY;}},{passive:false});
+function endLook(e){for(const tt of e.changedTouches){if(tt.identifier===lookTouchId){drag=false;lookTouchId=null;}}}
+renderer.domElement.addEventListener('touchend',endLook,{passive:false});
+renderer.domElement.addEventListener('touchcancel',endLook,{passive:false});
+// joystick
+let joyDX=0,joyDY=0,joyAct=false;
+const joy=document.getElementById('joy'),knob=document.getElementById('knob');
+let joyTouchId=null;
+joy.addEventListener('touchstart',e=>{const tt=e.changedTouches[0];joyTouchId=tt.identifier;joyAct=true;e.preventDefault();},{passive:false});
+joy.addEventListener('touchmove',e=>{for(const tt of e.changedTouches){if(tt.identifier!==joyTouchId)continue;e.preventDefault();const r=joy.getBoundingClientRect();let dx=(tt.clientX-(r.left+60))/50,dy=(tt.clientY-(r.top+60))/50;const l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l;}joyDX=dx;joyDY=dy;knob.style.left=(40+dx*30)+'px';knob.style.top=(40+dy*30)+'px';}},{passive:false});
+function endJoy(e){for(const tt of e.changedTouches){if(tt.identifier===joyTouchId){joyAct=false;joyTouchId=null;joyDX=joyDY=0;knob.style.left='40px';knob.style.top='40px';}}}
+joy.addEventListener('touchend',endJoy,{passive:false});
+joy.addEventListener('touchcancel',endJoy,{passive:false});
+
+// route line
+function drawRoute(){const pts=ROUTE.map(p=>new THREE.Vector3(p[0],0.6,p[1]));const g=new THREE.BufferGeometry().setFromPoints(pts);routeLine=new THREE.Line(g,new THREE.LineBasicMaterial({color:0x9a3b2e}));routeLine.visible=false;scene.add(routeLine);}
+// load GLB extern: model_deel1.glb + model_deel2.glb staan naast index.html (GitHub: elk < 25 MB)
+document.getElementById('laadtekst').textContent='Model laden…';
+try{
+ const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
+ let geladenDelen=0;
+ function onDeel(g){
+  scene.add(g.scene);g.scene.updateMatrixWorld(true); // Conferentiewoning: veranda wijst naar +Z
+  g.scene.traverse(o=>{if(o.name==='Interieur')interieur=o;if(!o.isMesh)return;const mat=(o.material&&o.material.name)||'';if(mat==='glas')return;if(mat==='binnendeur'||mat==='achterdeur')return;vloerMeshes.push(o);botsMeshes.push(o);});
+  g.scene.traverse(o=>{const x=o.userData;if(!x||x.type!=='deur')return;const blad=new THREE.Vector2(x.blad_richting[0],x.blad_richting[2]);const open=new THREE.Vector2(x.open_naar[0],x.open_naar[2]);const teken=(blad.y*open.x-blad.x*open.y)>0?1:-1;const midden=new THREE.Vector2((x.scharnier[0]+blad.x*x.breedte/2),(x.scharnier[2]+blad.y*x.breedte/2));deuren.push({node:o,midden,teken,open:0,target:0});});
+
+  if(++geladenDelen<1){ return; }
+  drawRoute();
+  document.getElementById('laden').style.display='none';
+  (document.getElementById('status')||{}).textContent='Model geladen · WASD lopen · klik op gele bollen voor verhalen';
+ }
+ ['output/oplevering/conferentiewoning_sterkamp_nr115_meshopt.glb'].forEach(function(f){ loader.load(f,onDeel,undefined,function(e){document.getElementById('laadtekst').textContent='Fout bij laden '+f+': '+(e&&e.message?e.message:e);}); });
+}catch(err){document.getElementById('laadtekst').textContent='Fout: '+err.message;}
+const down=new THREE.Raycaster(),forw=new THREE.Raycaster();
+const clock=new THREE.Clock();
+function vloerHoogte(x,z){down.set(new THREE.Vector3(x,50,z),new THREE.Vector3(0,-1,0));down.far=120;const hits=down.intersectObjects(vloerMeshes,false);if(!hits.length)return 0;let best=0;for(const h of hits){if(h.point.y<=pos.y+KNIE+1&&h.point.y>best-2){if(h.point.y>best)best=h.point.y;}}return best;}
+function botst(nx,nz){if(!botsAan)return false;const dir=new THREE.Vector3(nx-pos.x,0,nz-pos.z);const d=dir.length();if(d<0.001)return false;dir.normalize();forw.set(new THREE.Vector3(pos.x,pos.y+1.0,pos.z),dir);forw.far=d+STRAAL;const hits=forw.intersectObjects(botsMeshes,false);return hits.some(h=>Math.abs(h.point.y-(pos.y+1.0))<1.2);}
+
+let ingelogd=localStorage.getItem('conferentiewoning_login')||'';
+function updateLoginState(){document.getElementById('loginState').textContent=ingelogd?('Ingelogd: '+ingelogd):'';document.getElementById('loginMsg').textContent=ingelogd?('Ingelogd als '+ingelogd):'Nog niet ingelogd.';}
+function renderBeheer(){
+  const el=document.getElementById('beheerStops');
+  document.getElementById('beheerTourHint').textContent=ingelogd?'Pas titel, positie (x/z) en tekst per stop aan en sla op. De rondleiding gebruikt de opgeslagen versie.':'Log eerst in om de rondleiding te muteren.';
+  el.innerHTML=STOPS.map((s,i)=>'<div class="stop"><b>Stop '+(i+1)+'</b> <button class="sec" onclick="delStop('+i+')">Verwijder</button>'
+    +'<label>Titel<input data-i="'+i+'" data-k="t" value="'+s.t.replace(/"/g,'&quot;')+'"></label>'
+    +'<label>X<input data-i="'+i+'" data-k="x" type="number" step="0.1" value="'+s.x+'"></label>'
+    +'<label>Z (noord, + = noord)<input data-i="'+i+'" data-k="z" type="number" step="0.1" value="'+s.z+'"></label>'
+    +'<label>Tekst<textarea data-i="'+i+'" data-k="d">'+s.d+'</textarea></label></div>').join('');
+  el.querySelectorAll('input,textarea').forEach(inp=>inp.oninput=e=>{const i=+e.target.dataset.i,k=e.target.dataset.k;STOPS[i][k]=(k==='x'||k==='z')?parseFloat(e.target.value):e.target.value;});
+  document.getElementById('beheerTour').style.opacity=ingelogd?'1':'0.55';
+}
+function delStop(i){STOPS.splice(i,1);renderBeheer();}
+// Beeld: contrast & lichtsterkte (beheerder). Schuiven = live bekijken, Opslaan = bewaren.
+let beeldInst={contrast:110,licht:90};
+function laadBeeld(){try{const _b=JSON.parse(localStorage.getItem('conferentiewoning_beeld')||'null');if(_b&&typeof _b.contrast==='number'&&typeof _b.licht==='number')beeldInst=_b;}catch(_){}}
+laadBeeld();
+function applyBeeld(){
+  const f=beeldInst.licht/100;
+  renderer.domElement.style.filter='contrast('+(beeldInst.contrast/100)+')';
+  if(typeof zon!=='undefined')zon.intensity=1.6*f;
+  if(typeof hemi!=='undefined')hemi.intensity=0.6*f;
+  const c=document.getElementById('beeldContrast'),l=document.getElementById('beeldLicht');
+  if(c)c.value=beeldInst.contrast;if(l)l.value=beeldInst.licht;
+  const cv=document.getElementById('beeldContrastVal'),lv=document.getElementById('beeldLichtVal');
+  if(cv)cv.textContent=beeldInst.contrast+'%';if(lv)lv.textContent=beeldInst.licht+'%';
+}
+function saveBeeld(){localStorage.setItem('conferentiewoning_beeld',JSON.stringify(beeldInst));applyBeeld();document.getElementById('beeldMsg').textContent='Opgeslagen.';}
+document.getElementById('beeldContrast').oninput=e=>{beeldInst.contrast=+e.target.value;applyBeeld();document.getElementById('beeldMsg').textContent='Nog niet opgeslagen — klik Opslaan.';};
+document.getElementById('beeldLicht').oninput=e=>{beeldInst.licht=+e.target.value;applyBeeld();document.getElementById('beeldMsg').textContent='Nog niet opgeslagen — klik Opslaan.';};
+document.getElementById('beeldOpslaan').onclick=()=>saveBeeld();
+document.getElementById('beeldReset').onclick=()=>{beeldInst={contrast:100,licht:100};saveBeeld();};
+applyBeeld();
+// Beheer sluiten: altijd via sluitBeheer, zodat ook niet-opgeslagen beeldinstellingen netjes terugvallen.
+function sluitBeheer(){laadBeeld();applyBeeld();document.getElementById('beeldMsg').textContent='';document.getElementById('beheer').style.display='none';}
+document.getElementById('beheerSluit').onclick=()=>sluitBeheer();
+document.getElementById('beheerSluitX').onclick=()=>sluitBeheer();
+document.getElementById('burger').onclick=()=>{if(document.getElementById('beheer').style.display==='block'){sluitBeheer();return;}const m=document.getElementById('menu');m.style.display=m.style.display==='block'?'none':'block';};
+document.getElementById('menuSluit').onclick=()=>{document.getElementById('menu').style.display='none';sluitBeheer();};
+document.getElementById('menuLogin').onclick=()=>{document.getElementById('menu').style.display='none';document.getElementById('beheer').style.display='block';document.getElementById('beheerLogin').scrollIntoView();};
+document.getElementById('menuTour').onclick=()=>{document.getElementById('menu').style.display='none';document.getElementById('beheer').style.display='block';renderBeheer();document.getElementById('beheerTour').scrollIntoView();};
+document.getElementById('loginBtn').onclick=()=>{const u=document.getElementById('loginUser').value.trim();if(!u){document.getElementById('loginMsg').textContent='Vul een gebruikersnaam in.';return;}ingelogd=u;localStorage.setItem('conferentiewoning_login',u);updateLoginState();renderBeheer();document.getElementById('loginMsg').textContent='Ingelogd als '+u+'.';};
+document.getElementById('logoutBtn').onclick=()=>{ingelogd='';localStorage.removeItem('conferentiewoning_login');updateLoginState();renderBeheer();};
+document.getElementById('beheerAdd').onclick=()=>{if(!ingelogd){document.getElementById('beheerMsg').textContent='Log eerst in.';return;}STOPS.push({t:'Nieuwe stop',x:0,z:0,d:'Tekst van deze stop…'});renderBeheer();};
+document.getElementById('beheerSave').onclick=()=>{if(!ingelogd){document.getElementById('beheerMsg').textContent='Log eerst in.';return;}localStorage.setItem('conferentiewoning_stops',JSON.stringify(STOPS));localStorage.setItem('conferentiewoning_stops_ver','2');document.getElementById('beheerMsg').textContent='Opgeslagen. De rondleiding gebruikt nu deze versie.';};
+document.getElementById('beheerReset').onclick=()=>{if(!ingelogd){document.getElementById('beheerMsg').textContent='Log eerst in.';return;}localStorage.removeItem('conferentiewoning_stops');localStorage.removeItem('conferentiewoning_stops_ver');location.reload();};
+updateLoginState();
+let pickStopMode=false;
+function setPickMode(on){pickStopMode=on;document.getElementById('pickBanner').style.display=on?'flex':'none';if(on){document.getElementById('beheer').style.display='none';document.getElementById('menu').style.display='none';}}
+document.getElementById('beheerPick').onclick=()=>{if(!ingelogd){document.getElementById('beheerMsg').textContent='Log eerst in.';return;}setPickMode(true);};
+document.getElementById('pickCancel').onclick=()=>setPickMode(false);
+function addStopAtPoint(pt){
+  const n=STOPS.length+1;
+  STOPS.push({t:n+' · Nieuwe stop',x:Math.round(pt.x*10)/10,z:Math.round(pt.z*10)/10,d:'Tekst van deze stop…'});
+  localStorage.setItem('conferentiewoning_stops',JSON.stringify(STOPS));localStorage.setItem('conferentiewoning_stops_ver','2');
+  setPickMode(false);renderBeheer();
+  document.getElementById('beheer').style.display='block';
+  document.getElementById('beheerMsg').textContent='Stop toegevoegd op X '+STOPS[STOPS.length-1].x+', Z '+STOPS[STOPS.length-1].z+'. Pas titel en tekst aan en sla op.';
+  document.getElementById('beheerTour').scrollIntoView();
+}
+let controlsTimer=null;
+function pokeControls(){document.body.classList.remove('controls-hidden');if(controlsTimer)clearTimeout(controlsTimer);controlsTimer=setTimeout(()=>document.body.classList.add('controls-hidden'),3000);}
+pokeControls();
+['pointerdown','pointermove','touchstart','touchmove','wheel','keydown'].forEach(ev=>addEventListener(ev,pokeControls,{passive:true}));
+renderer.domElement.addEventListener('wheel',e=>{if(!overzicht)return;e.preventDefault();overDist=Math.min(80,Math.max(8,overDist*(1+e.deltaY*0.001)));},{passive:false});
+
+
+
+
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),0.05);
+ const speed=(keys['ShiftLeft']||keys['ShiftRight'])?REN:LOOP;
+ let mx=0,mz=0;
+ if(keys['KeyW']||keys['ArrowUp'])mz-=1;if(keys['KeyS']||keys['ArrowDown'])mz+=1;if(keys['KeyA']||keys['ArrowLeft'])mx-=1;if(keys['KeyD']||keys['ArrowRight'])mx+=1;
+ if(joyAct){mx+=joyDX;mz+=joyDY;}
+ const joyMag=joyAct?Math.min(1,Math.hypot(joyDX,joyDY)):1;
+ const l=Math.hypot(mx,mz);if(l>0){mx/=l;mz/=l;const joyFactor=joyAct?(0.15+0.85*joyMag)*joySens:1;const sin=Math.sin(yaw),cos=Math.cos(yaw);let wx=(mx*cos+mz*sin)*speed*joyFactor*dt,wz=(-mx*sin+mz*cos)*speed*joyFactor*dt;
+  if(!botst(pos.x+wx,pos.z)){pos.x+=wx;}if(!botst(pos.x,pos.z+wz)){pos.z+=wz;}
+  if(vlieg){if(keys['KeyQ'])pos.y-=speed*dt;if(keys['KeyE'])pos.y+=speed*dt;}
+ }
+ // deuren
+ deuren.forEach(d=>{const dist=Math.hypot(pos.x-d.midden.x,pos.z-d.midden.y);d.target=dist<2.2?1:0;d.open+=(d.target-d.open)*Math.min(1,dt*4);d.node.rotation.y=d.teken*d.open*Math.PI/2;});
+ // vloer
+ if(!vlieg){const fh=vloerHoogte(pos.x,pos.z);pos.y+=(fh-pos.y)*Math.min(1,dt*10);}
+ // ruimte
+ let best=null,bd=1e9;for(const r of RUIMTES){const d=Math.hypot(pos.x-r.oost,pos.z-(-r.noord));if(d<bd){bd=d;best=r;}}
+ if(best&&bd<4){(document.getElementById('ruimte')||{}).textContent='Je bent in: '+best.ruimte+' — '+best.functie+' · '+best.opp+' m² · vloer +'+best.vloer+' m';}
+ else{(document.getElementById('ruimte')||{}).textContent='Buiten / Binnenplein — Conferentiewoning Sterkamp';}
+ if(overzicht){let pmx=0,pmz=0;if(keys['KeyW']||keys['ArrowUp'])pmz-=1;if(keys['KeyS']||keys['ArrowDown'])pmz+=1;if(keys['KeyA']||keys['ArrowLeft'])pmx-=1;if(keys['KeyD']||keys['ArrowRight'])pmx+=1;if(pmx||pmz)overPan(pmx*overDist*0.004,pmz*overDist*0.004);}
+ // hotspots pulse
+ const t=clock.elapsedTime;hsGroup.children.forEach((o,i)=>{const s=1+Math.sin(t*3+i)*0.12;o.scale.setScalar(o.geometry&&o.geometry.type==='SphereGeometry'?s:1);});
+ if(overzicht){const fx=Math.sin(overYaw)*Math.cos(overPitch),fy=Math.sin(overPitch),fz=Math.cos(overYaw)*Math.cos(overPitch);camera.position.set(overTarget.x-fx*overDist,overTarget.y-fy*overDist,overTarget.z-fz*overDist);camera.lookAt(overTarget);}
+ else{
+    const hy=yaw+headYaw, hp2=pitch+headPitch;
+    if(sbs3d){
+      const w=innerWidth,hgt=innerHeight;
+      camera.aspect=(w/2)/hgt; camera.updateProjectionMatrix();
+      const rx=Math.cos(hy), rz=-Math.sin(hy); // rechts-vector bij yaw
+      renderer.setScissorTest(true);
+      for(let eye=0;eye<2;eye++){
+        const s=eye===0?-1:1;
+        camera.position.set(pos.x+rx*(s*sbsIpd/2), pos.y+OOG, pos.z-rz*(s*sbsIpd/2));
+        camera.rotation.set(hp2,hy,0);
+        renderer.setViewport(eye*(w/2),0,w/2,hgt);
+        renderer.setScissor(eye*(w/2),0,w/2,hgt);
+        renderer.render(scene,camera);
+      }
+      renderer.setScissorTest(false); renderer.setViewport(0,0,w,hgt);
+    } else {
+      camera.position.set(pos.x,pos.y+OOG,pos.z);camera.rotation.set(pitch,yaw,0);
+      renderer.render(scene,camera);
+    }
+  }
+}
+animate();
+addEventListener('resize',()=>{if(!sbs3d)camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(vliegPixelRatio());renderer.setSize(innerWidth,innerHeight);});
+
+// BRUG voor vogelvlucht.js — aan het EINDE van het hoofdscript, BINNEN het hoofdscript.
+try{
+if(typeof scene!=='undefined')window.scene=scene;
+if(typeof camera!=='undefined')window.camera=camera;
+if(typeof renderer!=='undefined')window.renderer=renderer;
+if(typeof pos!=='undefined')window.pos=pos;
+if(typeof OOG!=='undefined')window.OOG=OOG;
+if(typeof THREE!=='undefined')window.THREE=THREE;
+if(typeof setMenuActief!=='undefined')window.setMenuActief=setMenuActief;
+if(typeof sluitMenu!=='undefined')window.sluitMenu=sluitMenu;
+if(typeof stopTour!=='undefined')window.stopTour=stopTour;
+if(typeof exitOverzicht!=='undefined')window.exitOverzicht=exitOverzicht;
+if(typeof zetInfoBollen!=='undefined')window.zetInfoBollen=zetInfoBollen;
+if(typeof ingelogd!=='undefined')Object.defineProperty(window,'ingelogd',{configurable:true,get:()=>ingelogd,set:v=>{ingelogd=v;}});
+if(typeof yaw!=='undefined')Object.defineProperty(window,'yaw',{configurable:true,get:()=>yaw,set:v=>{yaw=v;}});
+if(typeof pitch!=='undefined')Object.defineProperty(window,'pitch',{configurable:true,get:()=>pitch,set:v=>{pitch=v;}});
+if(typeof vlieg!=='undefined')Object.defineProperty(window,'vlieg',{configurable:true,get:()=>vlieg,set:v=>{vlieg=v;}});
+if(typeof joyDX!=='undefined')Object.defineProperty(window,'joyDX',{configurable:true,get:()=>joyDX,set:v=>{joyDX=v;}});
+if(typeof joyDY!=='undefined')Object.defineProperty(window,'joyDY',{configurable:true,get:()=>joyDY,set:v=>{joyDY=v;}});
+if(typeof joyAct!=='undefined')Object.defineProperty(window,'joyAct',{configurable:true,get:()=>joyAct,set:v=>{joyAct=v;}});
+}catch(e){}
+
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});
+})();
+
+</script>
+
+<script src="vogelvlucht.js?v=20261219e" defer></script>
+
+<script>
+// BEHEER: echte login met registratie (vervangt het oude inloggen)
+// - Zonder inloggen: alleen bezoekersmenu + Inloggen. Niets te wijzigen.
+// - Eerste keer: registreer de beheerder. Daarna kan niemand anders meer registreren.
+// - Daarna: alleen met dat wachtwoord kom je erin. Willekeurige logins werken niet.
+// - Ingelogd: beheerfuncties onderaan in het menu, gescheiden door een lijn, in rood.
+(function(){
+  var ADMIN_KEY='conferentiewoning_admin';
+  var SESSIE_KEY='conferentiewoning_beheer_sessie';
+  var style=document.createElement('style');
+  style.textContent='#menu .beheerKnop{background:transparent;border:0;border-bottom:1px solid #e3ebf7;color:#1d4ed8}#menu .beheerLabel{font-size:12px;font-weight:700;color:#5b6b82;padding:10px 4px 2px;text-transform:uppercase;letter-spacing:1px}';
+  document.head.appendChild(style);
+  function admin(){try{return JSON.parse(localStorage.getItem(ADMIN_KEY)||'null');}catch(e){return null;}}
+  function sessie(){try{return localStorage.getItem(SESSIE_KEY)||'';}catch(e){return '';}}
+  function isIngelogd(){var a=admin();return !!(a&&sessie()&&sessie()===a.user);}
+  async function hash(pw){var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw));return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');}
+  function zetIngelogd(user){
+    try{if(user){localStorage.setItem(SESSIE_KEY,user);}else{localStorage.removeItem(SESSIE_KEY);}}catch(e){}
+    try{window.ingelogd=user||'';}catch(e){}
+    tekenAlles();
+  }
+  function bouwMenu(){
+    var menu=document.getElementById('menu');if(!menu)return;
+    var sluit=document.getElementById('menuSluit');
+    var sep=document.getElementById('beheerSep');
+    if(!sep){sep=document.createElement('hr');sep.id='beheerSep';menu.insertBefore(sep,sluit);}
+    var label=document.getElementById('beheerLabel');
+    if(!label){label=document.createElement('div');label.id='beheerLabel';label.className='beheerLabel';label.textContent='Beheer';menu.insertBefore(label,sluit);}
+    ['menuTour','mVliegBeheer'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el){el.classList.add('beheerKnop');menu.insertBefore(el,sluit);}
+    });
+    var uit=document.getElementById('menuUitloggen');
+    if(!uit){
+      uit=document.createElement('button');uit.id='menuUitloggen';uit.className='beheerKnop';uit.textContent='⎋ Uitloggen';
+      uit.onclick=function(){zetIngelogd('');};
+      menu.insertBefore(uit,sluit);
+    }
+  }
+  function tekenMenu(){
+    var aan=isIngelogd();
+    var login=document.getElementById('menuLogin');
+    if(login)login.style.display=aan?'none':'';
+    ['beheerSep','beheerLabel','menuTour','mVliegBeheer','menuUitloggen'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el)el.style.display=aan?'block':'none';
+    });
+    var label=document.getElementById('beheerLabel');
+    if(label&&aan)label.textContent='Beheer · '+sessie();
+    var ls=document.getElementById('loginState');
+    if(ls)ls.textContent=aan?('Ingelogd: '+sessie()):'';
+  }
+  function tekenBeheerKaarten(){
+    var aan=isIngelogd();
+    var beheer=document.getElementById('beheer');
+    if(beheer){
+      beheer.querySelectorAll('.card').forEach(function(card){
+        if(!card.id||card.id.indexOf('beheer')!==0)return;
+        if(card.id==='beheerLogin')return;
+        card.style.display=aan?'':'none';
+      });
+    }
+    var vb=document.getElementById('vliegBeheer');
+    if(vb&&!aan)vb.style.display='none';
+  }
+  function tekenLoginKaart(){
+    var kaart=document.getElementById('beheerLogin');if(!kaart)return;
+    var a=admin();
+    if(isIngelogd()){
+      kaart.innerHTML='<h2>🔑 Beheer</h2><p style="font-size:13px">Ingelogd als <b>'+sessie()+'</b>.</p><button id="loginBtn">Uitloggen</button><div id="loginMsg" style="font-size:13px;margin-top:6px"></div>';
+      document.getElementById('loginBtn').onclick=function(){zetIngelogd('');};
+      return;
+    }
+    if(!a){
+      kaart.innerHTML='<h2>🔑 Beheerder registreren</h2><p style="font-size:13px;color:#555">Nog geen beheerder. Registreer nu — daarna kan niemand anders meer registreren.</p><label>Gebruikersnaam<input id="loginUser" placeholder="gebruikersnaam"></label><label>Wachtwoord<input id="loginPass" type="password" placeholder="wachtwoord (min. 6 tekens)"></label><label>Herhaal wachtwoord<input id="loginPass2" type="password" placeholder="nogmaals"></label><button id="loginBtn" style="margin-top:8px">Registreren</button><div id="loginMsg" style="font-size:13px;margin-top:6px"></div>';
+      document.getElementById('loginBtn').onclick=async function(){
+        var u=document.getElementById('loginUser').value.trim();
+        var p1=document.getElementById('loginPass').value;
+        var p2=document.getElementById('loginPass2').value;
+        var msg=document.getElementById('loginMsg');
+        if(!u){msg.textContent='Vul een gebruikersnaam in.';return;}
+        if(p1.length<6){msg.textContent='Wachtwoord moet minstens 6 tekens hebben.';return;}
+        if(p1!==p2){msg.textContent='De wachtwoorden zijn niet gelijk.';return;}
+        if(admin()){msg.textContent='Er is al een beheerder. Log in.';tekenLoginKaart();return;}
+        localStorage.setItem(ADMIN_KEY,JSON.stringify({user:u,hash:await hash(p1)}));
+        zetIngelogd(u);
+      };
+      return;
+    }
+    kaart.innerHTML='<h2>🔑 Inloggen</h2><label>Gebruikersnaam<input id="loginUser" placeholder="gebruikersnaam"></label><label>Wachtwoord<input id="loginPass" type="password" placeholder="wachtwoord"></label><button id="loginBtn" style="margin-top:8px">Inloggen</button><div id="loginMsg" style="font-size:13px;margin-top:6px"></div>';
+    document.getElementById('loginBtn').onclick=async function(){
+      var u=document.getElementById('loginUser').value.trim();
+      var p=document.getElementById('loginPass').value;
+      var msg=document.getElementById('loginMsg');
+      var a2=admin();
+      if(!a2||u!==a2.user||(await hash(p))!==a2.hash){msg.textContent='Verkeerde gebruikersnaam of wachtwoord.';return;}
+      zetIngelogd(u);
+    };
+  }
+  function tekenAlles(){bouwMenu();tekenMenu();tekenLoginKaart();tekenBeheerKaarten();}
+  function start(){
+    try{localStorage.removeItem('conferentiewoning_login');}catch(e){}
+    try{window.ingelogd=isIngelogd()?sessie():'';}catch(e){}
+    tekenAlles();
+    var ml=document.getElementById('menuLogin');
+    if(ml)ml.addEventListener('click',function(){setTimeout(tekenAlles,150);});
+  }
+  if(document.readyState==='complete'){setTimeout(start,100);}
+  else{window.addEventListener('load',function(){setTimeout(start,100);});}
+})();
+</script>
+
+<script>
+// ORANJE BOLLEN aan/uit — de oranje verhalenbollen in het model
+// (Dit is NIET de Bollen-knop uit de Vogelvlucht-beheer: die schakelt de
+// puntbollen van de vliegroute. Deze knop schakelt de oranje info-bollen.)
+(function(){
+  var KEY='conferentiewoning_bollen';
+  function beheerIngelogd(){
+    try{
+      var a=JSON.parse(localStorage.getItem('conferentiewoning_admin')||'null');
+      var s=localStorage.getItem('conferentiewoning_beheer_sessie')||'';
+      return !!(a&&s&&s===a.user);
+    }catch(e){return false;}
+  }
+  function bollenAan(){ return localStorage.getItem(KEY)!=='uit'; }
+  function vindBollen(){
+    if(window.hsGroup) return window.hsGroup;
+    if(!window.scene) return null;
+    var gevonden=null;
+    window.scene.traverse(function(o){
+      if(gevonden) return;
+      if(o.isGroup && o.children && o.children.some(function(c){return c.userData && c.userData.hot!==undefined;})) gevonden=o;
+    });
+    return gevonden;
+  }
+  function pasToe(){
+    var g=vindBollen();
+    if(!g) return false;
+    var aan=bollenAan();
+    g.visible=aan;
+    g.traverse(function(o){
+      if(!o.isMesh) return;
+      if(!aan){
+        if(!o.userData._raycast) o.userData._raycast=o.raycast;
+        o.raycast=function(){};
+      }else if(o.userData._raycast){
+        o.raycast=o.userData._raycast;
+        delete o.userData._raycast;
+      }
+    });
+    return true;
+  }
+  function tekenKnop(){
+    var knop=document.getElementById('bollenKnop');
+    var msg=document.getElementById('bollenMsg');
+    if(knop) knop.textContent = bollenAan() ? '🟠 Oranje bollen: aan' : '⚪ Oranje bollen: uit';
+    if(msg) msg.textContent = bollenAan() ? 'De oranje bollen zijn zichtbaar.' : 'De oranje bollen zijn verborgen (ook niet meer aanklikbaar).';
+  }
+  function tekenKaart(){
+    var kaart=document.getElementById('beheerBollen');
+    if(kaart) kaart.style.display = beheerIngelogd() ? '' : 'none';
+  }
+  function start(){
+    var beheer=document.getElementById('beheer');
+    if(!beheer) return;
+    var kaart=document.getElementById('beheerBollen');
+    if(!kaart){
+      kaart=document.createElement('div');
+      kaart.id='beheerBollen';
+      kaart.className='card';
+      kaart.innerHTML='<h2>🟠 Oranje bollen</h2><p style="font-size:13px;color:#555">De oranje bollen met de verhalen in het model.</p><button id="bollenKnop"></button><div id="bollenMsg" style="font-size:13px;margin-top:6px"></div>';
+      var loginKaart=document.getElementById('beheerLogin');
+      if(loginKaart && loginKaart.nextSibling) beheer.insertBefore(kaart, loginKaart.nextSibling);
+      else beheer.appendChild(kaart);
+      document.getElementById('bollenKnop').onclick=function(){
+        localStorage.setItem(KEY, bollenAan() ? 'uit' : 'aan');
+        pasToe();
+        tekenKnop();
+      };
+    }
+    tekenKnop();
+    tekenKaart();
+    // Het model laadt iets later dan deze knop; blijf het even proberen
+    // tot de bollen gevonden zijn, dan wordt de opgeslagen stand toegepast.
+    var pogingen=0;
+    var timer=setInterval(function(){
+      if(pasToe() || ++pogingen>20){ clearInterval(timer); }
+    },500);
+    ['loginBtn','menuUitloggen','menuLogin'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) el.addEventListener('click', function(){ setTimeout(function(){ tekenKaart(); tekenKnop(); }, 200); });
+    });
+  }
+  if(document.readyState==='complete'){ setTimeout(start,100); }
+  else{ window.addEventListener('load', function(){ setTimeout(start,100); }); }
+})();
+</script>
+
+<script>
+// MENU + VOGELVLUCHT: bollen in openbaar menu, oude inlog spiegelen, knoppen opschonen
+// Vervangt het vorige BOLLEN-blok (dat maakte een kaartje in Beheer; dit blok ruimt dat zelf op).
+(function(){
+  // ---------- 1) ORANJE BOLLEN als optie in het openbare menu ----------
+  var BOLLEN_KEY='conferentiewoning_bollen';
+  function bollenAan(){ return localStorage.getItem(BOLLEN_KEY)!=='uit'; }
+  function vindBollen(){
+    if(window.hsGroup) return window.hsGroup;
+    if(!window.scene) return null;
+    var gevonden=null;
+    window.scene.traverse(function(o){
+      if(gevonden) return;
+      if(o.isGroup && o.children && o.children.some(function(c){return c.userData && c.userData.hot!==undefined;})) gevonden=o;
+    });
+    return gevonden;
+  }
+  function pasBollenToe(){
+    var g=vindBollen();
+    if(!g) return false;
+    var aan=bollenAan();
+    g.visible=aan;
+    g.traverse(function(o){
+      if(!o.isMesh) return;
+      if(!aan){
+        if(!o.userData._raycast) o.userData._raycast=o.raycast;
+        o.raycast=function(){};
+      }else if(o.userData._raycast){
+        o.raycast=o.userData._raycast;
+        delete o.userData._raycast;
+      }
+    });
+    return true;
+  }
+  function tekenBollenKnop(){
+    var knop=document.getElementById('menuBollen');
+    if(knop) knop.textContent = bollenAan() ? '🟠 Oranje bollen: aan' : '⚪ Oranje bollen: uit';
+  }
+  function bouwBollenKnop(){
+    var menu=document.getElementById('menu'); if(!menu) return;
+    var knop=document.getElementById('menuBollen');
+    if(!knop){
+      knop=document.createElement('button');
+      knop.id='menuBollen';
+      knop.onclick=function(){
+        localStorage.setItem(BOLLEN_KEY, bollenAan() ? 'uit' : 'aan');
+        pasBollenToe();
+        tekenBollenKnop();
+        // menu blijft open, zodat je de knop ziet omschakelen
+      };
+      var anker=document.getElementById('beheerSep') || document.getElementById('menuSluit');
+      if(anker) menu.insertBefore(knop, anker);
+      else menu.appendChild(knop);
+    }
+    tekenBollenKnop();
+  }
+
+  // ---------- 2) Nieuwe inlog spiegelen naar oude sleutel ----------
+  // Vogelvlucht-beheer kijkt nog naar de oude inlog-sleutel. Die vullen we hier
+  // mee in, zodat dat venster je gewoon als ingelogd herkent.
+  function spiegelLogin(){
+    try{
+      var a=JSON.parse(localStorage.getItem('conferentiewoning_admin')||'null');
+      var s=localStorage.getItem('conferentiewoning_beheer_sessie')||'';
+      if(a && s && s===a.user){ localStorage.setItem('conferentiewoning_login', s); }
+      else { localStorage.removeItem('conferentiewoning_login'); }
+    }catch(e){}
+  }
+
+  // ---------- 2b/3/4/5) Vogelvlucht-beheer opschonen ----------
+  function verbergEl(el){
+    if(!el) return;
+    el.style.display='none';
+    var p=el.parentElement;
+    if(p && p.id!=='vliegBeheer' && p.textContent.trim()==='') p.style.display='none';
+  }
+  function fixVliegBeheer(){
+    var panel=document.getElementById('vliegBeheer'); if(!panel) return;
+    // Inlog-gedeelte in dit venster heeft geen nut meer (hoofdlogin regelt het)
+    panel.querySelectorAll('button').forEach(function(b){
+      if(b.textContent.trim()==='Inloggen') b.style.display='none';
+    });
+    panel.querySelectorAll('input').forEach(function(inp){
+      var ph=(inp.placeholder||'')+' '+(inp.id||'')+' '+(inp.name||'');
+      if(/wachtwoord|gebruikersnaam|password|login/i.test(ph)){
+        verbergEl(inp);
+        var lb=panel.querySelector('label[for="'+inp.id+'"]');
+        if(lb) lb.style.display='none';
+        if(inp.closest('label')) inp.closest('label').style.display='none';
+      }
+    });
+    // "Geen account"-regel verbergen
+    var cands=[];
+    panel.querySelectorAll('*').forEach(function(el){
+      if(el.textContent.indexOf('Geen account')!==-1) cands.push(el);
+    });
+    cands.filter(function(el){
+      return !Array.from(el.children).some(function(ch){return ch.textContent.indexOf('Geen account')!==-1;});
+    }).forEach(function(el){ verbergEl(el); });
+
+    // 3) "Bollen aan" heeft geen functie -> verbergen
+    panel.querySelectorAll('label').forEach(function(lb){
+      if(lb.textContent.indexOf('Bollen')!==-1){
+        lb.style.display='none';
+        var inp=lb.querySelector('input');
+        if(inp) inp.style.display='none';
+        if(lb.htmlFor){ var ref=document.getElementById(lb.htmlFor); if(ref) ref.style.display='none'; }
+      }
+    });
+    panel.querySelectorAll('input').forEach(function(inp){
+      if(/bollen/i.test(inp.id||'')){
+        inp.style.display='none';
+        var lb2=panel.querySelector('label[for="'+inp.id+'"]');
+        if(lb2) lb2.style.display='none';
+      }
+    });
+    panel.querySelectorAll('button').forEach(function(b){
+      if(b.textContent.indexOf('Bollen')!==-1) b.style.display='none';
+    });
+
+    // 4) "Opslaan + vliegen" -> "vliegen"; "Vliegen met nummers" weg
+    panel.querySelectorAll('button').forEach(function(b){
+      var t=b.textContent;
+      if(t.indexOf('Opslaan + vliegen')!==-1 && t!=='▶ vliegen') b.textContent='▶ vliegen';
+      else if(t.indexOf('Vliegen met nummers')!==-1) b.style.display='none';
+    });
+
+    // 5) "Punt hier toevoegen" + "Punt invoegen" -> alleen "Punt invoegen"
+    panel.querySelectorAll('button').forEach(function(b){
+      var t=b.textContent.trim();
+      if(t.indexOf('Punt hier toevoegen')!==-1) b.style.display='none';
+      else if(t.indexOf('Punt invoegen')!==-1 && t!=='Punt invoegen') b.textContent='Punt invoegen';
+    });
+  }
+
+  function start(){
+    // Oude Bollen-kaart uit Beheer opruimen (als het oude blok er nog staat)
+    var oud=document.getElementById('beheerBollen');
+    if(oud) oud.remove();
+    bouwBollenKnop();
+    spiegelLogin();
+    fixVliegBeheer();
+    // Bollen-stand toepassen zodra het model geladen is
+    var pogingen=0;
+    var timer=setInterval(function(){
+      if(pasBollenToe() || ++pogingen>20){ clearInterval(timer); }
+    },500);
+    // Na in-/uitloggen en bij openen van Vogelvlucht-beheer opnieuw
+    ['loginBtn','menuUitloggen','menuLogin','mVliegBeheer'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) el.addEventListener('click', function(){ setTimeout(function(){ spiegelLogin(); fixVliegBeheer(); tekenBollenKnop(); }, 400); });
+    });
+    var panel=document.getElementById('vliegBeheer');
+    if(panel && window.MutationObserver){
+      var mo=new MutationObserver(function(){ fixVliegBeheer(); });
+      mo.observe(panel, {childList:true, subtree:true});
+    }
+  }
+  if(document.readyState==='complete'){ setTimeout(start,100); }
+  else{ window.addEventListener('load', function(){ setTimeout(start,100); }); }
+})();
+</script>
+
+
+<script>
+(function(){
+  try{ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); } }catch(e){}
+  var SLEUTEL='conferentiewoning_pwa_install';
+  function staat(){ try{ return localStorage.getItem(SLEUTEL)||''; }catch(e){ return 'ja'; } }
+  function zet(v){ try{ localStorage.setItem(SLEUTEL,v); }catch(e){} }
+  function isGeinstalleerd(){ return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
+  if(isGeinstalleerd()){ zet('geinstalleerd'); return; }
+  if(staat()) return;
+  var uitgesteld=null, getoond=false;
+  function toonBalk(tekst, knopTekst, bijKlik){
+    if(getoond) return; getoond=true;
+    var b=document.createElement('div');
+    b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#1d4ed8;color:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 4px 24px rgba(0,0,0,.35);font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap';
+    b.innerHTML='<span style="flex:1;min-width:180px">'+tekst+'</span>';
+    var ja=document.createElement('button'); ja.textContent=knopTekst; ja.style.cssText='background:#fff;color:#1d4ed8;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer';
+    var nee=document.createElement('button'); nee.textContent='Niet nu'; nee.style.cssText='background:transparent;color:#fff;border:1px solid #fff;border-radius:8px;padding:8px 12px;cursor:pointer';
+    ja.onclick=function(){ b.remove(); bijKlik(); };
+    nee.onclick=function(){ zet('afgewezen'); b.remove(); };
+    b.appendChild(ja); b.appendChild(nee); document.body.appendChild(b);
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    uitgesteld=e;
+    if(staat()) return;
+    toonBalk('App op je telefoon zetten? Dan opent Conferentiewoning voortaan als app, zonder adresbalk.', 'Installeren', function(){
+      zet('getoond');
+      if(uitgesteld){ uitgesteld.prompt(); uitgesteld.userChoice.then(function(){ zet('getoond'); uitgesteld=null; }); }
+    });
+  });
+  window.addEventListener('appinstalled', function(){ zet('geinstalleerd'); });
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  if(isIOS && !staat()){
+    setTimeout(function(){
+      if(staat() || isGeinstalleerd()) return;
+      toonBalk('App op je iPhone zetten? Tik op Delen en dan op “Zet op beginscherm”.', 'Begrepen', function(){ zet('getoond'); });
+    }, 3000);
+  }
+})();
+</script>
+</body></html>
